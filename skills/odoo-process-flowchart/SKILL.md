@@ -4,7 +4,7 @@ description: Use this skill when producing an interactive swimlane map of an Odo
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. The bundled scripts require Node.js 20+; checks and PNG export also require Playwright with Google Chrome or Chromium.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: OCloud
   status: experimental
   risk: read-only
@@ -54,7 +54,10 @@ Unknown roles, branches, or menu paths are questions for the user, not guesses. 
    - Move coordinates or shorten text until it reports 0 problems.
    - `--export` writes both themes: `png/light/<chapter>.png` and `png/dark/<chapter>.png` (`--theme=light|dark|both`, default both). Light is the one to use on light slides and videos.
 5. Open the light overview PNG, one chapter per section, and a few dark ones. Confirm that arrows run the right way and that each highlight sits on the step its chapter describes.
-6. Deliver the folder (`index.html`, `process.js`, `png/light/`, `png/dark/`, `markers.json`). The page has a light/dark button; it follows the OS until the button is used and then remembers the choice (`?theme=light|dark` forces one). Optionally add `media.js` for a screenshot and a video start time per chapter.
+6. Deliver the folder (`index.html`, `process.js`, `png/light/`, `png/dark/`, `markers.json`). The page has a light/dark button; it follows the OS until the button is used and then remembers the choice (`?theme=light|dark` forces one).
+   - It also has a "☰ Index" button (or the I key) that shows or hides a clickable chapter list grouped by section, with the current chapter marked. Its name comes from `labels.index`.
+   - Optionally add `media.js` for a screenshot and a video start time per chapter. The ▶ button appears only when `_video` is set, so a screenshots-only `media.js` is fine.
+   - When several maps are published together, `home: {href, label}` in `process.json` adds a link back to the site's homepage.
 
 ## Decision rules
 

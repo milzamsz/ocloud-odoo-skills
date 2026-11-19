@@ -8,6 +8,12 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-process-flowchart` 0.2.0: a show/hide chapter Index ("☰ Index" button or the I key,
+  grouped by section, current chapter marked, state remembered, `labels.index`); an optional
+  `home: {href, label}` header link for several maps published behind one homepage; the ▶
+  video button now appears only when `media.js` sets `_video`. `references/publishing.md`
+  covers a multi-map site and project setup with a private object-storage binding.
+
 - Odoo 20 lessons from an 18 Enterprise → 19 → 20 Community upgrade rehearsal and a
   theme + shop build on the result (reference updates only):
   `odoo-version-upgrade` 1.1.1 (reserved `studio_customization` name, dropped selection
