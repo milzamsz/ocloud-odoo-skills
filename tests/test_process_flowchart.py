@@ -60,6 +60,16 @@ def test_template_has_light_and_dark_theme():
         assert fixed not in html.split("</style>", 1)[1], fixed
 
 
+def test_template_has_index_home_and_optional_video():
+    html = TEMPLATE.read_text(encoding="utf-8")
+    script = html.split("</style>", 1)[1]
+    assert 'toc.id = "toc"' in script and 'L.index || "Index"' in script
+    assert 'localStorage.setItem("pf-index"' in script
+    assert "if (P.home)" in script
+    # the ▶ button needs a video; screenshots-only media.js shows no button
+    assert 'MEDIA._video && med.t != null ? `<button class="watch"' in script
+
+
 def test_shoot_exports_both_themes():
     js = SHOOT.read_text(encoding="utf-8")
     assert "--theme=light|dark|both" in js
