@@ -37,6 +37,16 @@ Traps that earlier changes hit. Check this page before you finish.
 - OpenUpgrade 19→20 leaves wire transfer and COD providers without payment methods; checkout hides them. See the `odoo-version-upgrade` Odoo 20 reference.
 - Owl `t-inherit` xpaths fail only in the browser; install, upgrade, and view validation all pass.
 - `request.website`, `ir.config_parameter.get_param`, and raw `bytes` for binary fields are gone. Use `request.env.website`, typed getters, and `BinaryBytes`.
+- `account.tax._reduce_base_lines_to_target_amount` accepts `document_tax_mode` but never uses it.
+  A `fixed` target is always the tax-included total, so a "fixed amount off the untaxed amount"
+  discount must convert the amount first (typed amount × included ÷ excluded of the discountable lines).
+- A tax with `price_include_override` set ignores the document Tax Excl. / Tax Incl. toggle. A test of the
+  toggle needs taxes with the override left empty.
+- A wizard `Selection` whose labels come from the action context did not show those labels in the browser
+  form (tried `default_*` and a custom key). Python `fields_get` tests passed, so only a browser test caught it.
+  Show a dynamic label with a non-stored computed `Char` field instead.
+- A multi-line `#:` reference block in a `.po` file needs `#:` at the start of every line. Otherwise the
+  language load fails with `Syntax error in po file`, and every test that activates that language fails.
 
 ## Local Odoo environments
 
