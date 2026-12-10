@@ -14,7 +14,7 @@ Review: line 110 (−150.00, open payable line, no bill linked).
 
 ## 1. Map = Odoo
 
-Ids, counts and totals equal Odoo's statement-line population: 10 posted (sum 8,650.00), 1 cancelled (line 107). OK.
+Ids, counts and totals equal Odoo's statement-line population: 10 posted (sum 8,650.00), 1 cancelled (line 107, +2,000.00, excluded from ledger movement and from bank matching). OK.
 
 ## 2. Roll-forward of the bank account
 
@@ -36,7 +36,7 @@ The cancelled line 107 (duplicate of 103) is excluded from matching.
 
 ## Correction proposals (none executed)
 
-1. Lines 104–106: Finance confirms whether these receipts reached another account. If not on any account: undo their reconciliation, cancel the three entries, cancel MISC/2025/02/0007. Journal impact: bank −4,500.00 and +4,500.00 (net 0), outstanding receipts −4,500.00, invoices INV/2025/0013–0015 open again. Approvals: Finance, accountant, owner; simulate on a restore first.
+1. Lines 104–106: Finance confirms whether these receipts reached another account. If not on any account: undo their reconciliation, cancel the three entries, cancel MISC/2025/02/0007. Journal impact: bank −4,500.00 and +4,500.00 (net 0), outstanding receipts −4,500.00, invoices INV/2025/0013–0015 open again. Approvals: Finance, accountant, owner; the execution procedure simulates it on a restore first.
 2. Row 7: add the missing fee line (bank charges expense, −80.00). Approval: accountant.
 3. Lines 108/109: ask the bank whether a second 250.00 deposit exists; no proposal until it answers.
 4. Line 111 (suspense, +900.00, "INCOMING TRANSFER 7781"): origin unknown; no invoice proposed until Finance confirms it is a new sale and not a transfer, refund or loan.

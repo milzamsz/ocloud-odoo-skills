@@ -24,6 +24,8 @@ Typical source shapes:
 
 and, where the file has a running balance, the recomputed balance equals the bank's on every row. Compare in the journal's currency, rounded to its precision. A file that fails is incomplete evidence: report it and ask for a complete file; do not use it to judge Odoo.
 
+The roll-forward proves the file is consistent, not that it is complete. Also check coverage: the file's statement period (or first and last row dates) must cover the whole period being tied out, and consecutive files must join without a gap in dates or balance. A file that stops early covers only its dates: Odoo lines after its last date are "not covered", not "missing from the bank".
+
 ## Month-end anchor
 
 After the roll-forward passes, walk back from the closing balance:
@@ -50,8 +52,8 @@ List the second group (manual offsets, opening entries, misposted entries). It e
 
 Match each statement line to an evidence row, each row used once:
 
-1. on the stable reference (bank reference, wallet transaction id) when both sides carry it;
-2. otherwise on (date, amount) as a group: when the same date and amount occurs equally often on both sides, the group matches; when the counts differ, mark the whole group **ambiguous** instead of picking which line is missing.
+1. on the stable reference (bank reference, wallet transaction id) when both sides carry it, and only when the reference is unique on each side and amount and currency also agree. A reference that repeats, or that matches with a different amount, is a **conflict**: report it (possible duplicate import or edited amount) and do not fall back to date and amount for it;
+2. only for lines and rows without a comparable reference, on (date, amount) as a group: when the same date and amount occurs equally often on both sides, the group matches; when the counts differ, mark the whole group **ambiguous** instead of picking which line is missing.
 
 Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.
 
@@ -59,7 +61,7 @@ Report, per journal and month:
 
 - Odoo lines not on the bank file (with ids and sum);
 - bank rows not in Odoo (with source rows and sum);
-- ambiguous matches;
+- ambiguous matches and reference conflicts;
 - Odoo month-end balance vs the anchored bank balance.
 
 A month can tie at the balance while gaps in both directions cancel each other out; the two-way list is what proves it does not.

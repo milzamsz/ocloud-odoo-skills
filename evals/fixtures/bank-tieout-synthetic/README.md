@@ -6,6 +6,7 @@ Synthetic input for `odoo-bank-statement-tieout` outcome cases; no real company,
 - Journal BNK1, bank account "Bank A 001" (account id 50). Period: February 2025; opening balance 1,000.00 on both sides.
 - Clearing accounts by role: outstanding receipts = account id 61, internal transfer = 62, suspense = 63.
 - `bank_BNK1_2025-02.csv`: the bank's export (opening and closing in the header rows).
+- `bank_BNK1_2025-02_incomplete.csv`: the same export with its last row missing and the header unchanged (fails the roll-forward; used by case `-002`).
 - `odoo_statement_lines.csv`: every BNK1 statement line in Odoo for the period, posted and cancelled, with its classification facts.
 - `odoo_bank_entries_without_statement_line.csv`: posted entries on account 50 that have no statement line.
 

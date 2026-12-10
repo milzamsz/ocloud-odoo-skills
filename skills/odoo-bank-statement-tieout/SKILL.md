@@ -78,7 +78,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 ## Safety rules
 
 - Production is read-only for this skill. Any production action, including a dump, needs the user's explicit yes for that exact action.
-- This skill never creates, posts, resets, cancels, unreconciles or deletes records in any database other than a disposable restore, and on that restore only to simulate a proposal.
+- This skill never creates, posts, resets, cancels, unreconciles or deletes records, or changes schema, in any database, a restore included. Simulating a proposal on a restore belongs to the separate execution procedure.
 - No "dry run" on production that writes and rolls back; production previews are read-only queries.
 - Bank files, workbooks and dumps never go into Git. Commit scripts only when the user asks.
 

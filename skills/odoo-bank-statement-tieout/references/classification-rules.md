@@ -17,6 +17,8 @@ Each bank statement line has one journal entry with a liquidity part and one or 
 | 9 | counter-line on an account that is neither receivable, payable nor clearing (expense, income, equity, loan) | Matched | the entry itself: the line was classified directly |
 | 10 | anything else (open line on receivable or payable) | Review | the entry |
 
+"Reconciled" in rules 3 to 8 means linked through `account.partial.reconcile`, not the `reconciled` flag: Odoo sets that flag only when the residual is zero in both company and line currency, so a partly linked line has the flag off. Apply rule 7 before the clearing rules 4 to 6 when a clearing counter-line already has a partial link, and compare residuals in the line's own currency.
+
 Rule 9 matters: without it, every line booked straight to an expense or income account lands in Review and the Review sheet becomes useless. Rule 7 checks the residual on both sides (`amount_residual` of the counter-line and of the linked documents); a counter-line can be partly reconciled while the document looks paid.
 
 ## Following reconciliations

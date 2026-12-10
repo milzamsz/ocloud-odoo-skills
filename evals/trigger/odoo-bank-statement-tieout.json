@@ -27,7 +27,7 @@
   {
     "query": "Prepare draft invoices and vendor bills for the bank lines still sitting on suspense, but don't post anything.",
     "should_trigger": true,
-    "notes": "Drafts for suspense lines."
+    "notes": "Boundary case: the skill triggers and hands over invoice and bill proposals for suspense lines whose origin is confirmed; it creates no records."
   },
   {
     "query": "Our wallet journal in Odoo has 6,800 lines this year but the platform export only has 3,600. Work out what the extra lines are.",

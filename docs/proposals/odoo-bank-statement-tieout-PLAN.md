@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (verdict CHANGES; see §13); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (verdicts CHANGES, then CHANGES on re-review; see §13 and §14); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -77,6 +77,8 @@ output_contract: map workbook (sheet per journal, summary/checks, how-to EN + op
 
 1. **Discover.** Version/edition (`odoo-context-discovery`). Confirm the connector or DB is the right one: compare company, journal codes, max move id with what the user calls production. (Lesson: an MCP instance named "*-prod" pointed at an older, different database.)
 2. **Get a faithful copy.** Ask before touching production in any way, a dump included. Dump → restore as a new local DB so ids equal production (prod URL and local URL use the same id). If the local Odoo core is older than production's schema, add missing columns on the copy only, or read with plain SQL; never upgrade modules on the only copy.
+> Superseded: steps 5 and 7 below describe the first draft. The current workflow is in `skills/odoo-bank-statement-tieout/SKILL.md` (read-only, proposals only; see §13 and §14).
+
 3. **Collect bank evidence.** One normalized file per journal: date, label, reference, signed amount, running balance, source row. Anchor = the bank's **closing balance**; month-end balance = closing − movements after month end. Never trust spreadsheet running balances.
 4. **Classify each statement line** by its counter-line account and reconciliation state: Matched / Matched (partial, show residual) / Transfer / Transfer open (proposed pair: same amount, other journal, ≤ N days; flag equal-distance ties) / Receipt unmatched (candidate open invoice) / Suspense (rule-suggested account + confidence) / Cancelled / Review. Lines without a statement line on a cash clearing account get their own sheet.
 5. **Two-layer self-check, reported separately.**
@@ -178,3 +180,16 @@ Verdict CHANGES: 3 blockers, 7 majors, 2 minors. Resolved in the revision:
 - **Standard first:** workflow step 0 checks Odoo's own statement and reconciliation reports before custom extraction.
 - **Evals:** synthetic input fixture separated from the answer; outcome cases assert two-way ids, posted/cancelled split, roll-forward offset, ambiguous match, refusal to execute in production, and a stop on an incomplete bank file; 3 trigger cases added (audit plus production mutation, two near misses).
 - **Portability:** runtime use is marked untested on Codex, OMP and Hermes in the frontmatter; smoke test per harness after the pin bump.
+
+## 14. Codex re-review (2026-12-10) and changes made
+
+Verdict CHANGES: 1 blocker, 5 majors, 2 minors. Resolved:
+
+- **No writes at all:** the skill changes no records or schema in any database, a restore included; simulation moved to the separate execution procedure; the "add columns to load the ORM" advice was removed; the first-draft workflow in §5 is marked superseded.
+- **Reference matching:** unique reference with equal amount and currency only; repeated or conflicting references are reported as conflicts; date-and-amount fallback only without a comparable reference.
+- **Partial links:** "reconciled" means linked through `account.partial.reconcile`, residuals compared in the line currency, partial before the clearing rules.
+- **Balance basis:** the whole bank account for the verified company, including entries posted from other journals; currency checked before summing `amount_currency`.
+- **Evidence coverage:** besides the roll-forward, the file's dates must cover the period and consecutive files must join; Odoo lines after a file's last date are "not covered".
+- **Evals:** separate incomplete bank file for case `-002`; cancelled total shown in the example report; the draft-request trigger case is a boundary case (proposals, no records).
+
+Not added: an outcome case for a partly linked clearing line (the synthetic fixture has none); worth adding with phase 2.

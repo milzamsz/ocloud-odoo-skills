@@ -37,9 +37,9 @@ Do not assume "every line not on `default_account_id` is a counter-line". Odoo s
     FROM account_move_line l
     WHERE l.account_id = %(bank_account_id)s AND l.company_id = %(company_id)s
       AND l.parent_state = 'posted' AND l.date <= %(period_end)s
-    GROUP BY 1 ORDER BY 1;          -- cumulate in code; use amount_currency for a foreign-currency journal
+    GROUP BY 1 ORDER BY 1;          -- cumulate in code; use amount_currency only after checking every line has the journal's currency_id
 
-When several journals share one bank account, split by `move.journal_id` and say so in the report.
+Take the balance from the whole bank account for the verified company, not from the statement journal alone: entries on the bank account posted from other journals (manual offsets in a miscellaneous journal) belong to the roll-forward. Show the source journal per entry. When several statement journals share one bank account, report the split by `move.journal_id` and mark attributions that are not proven.
 
 ## Links
 
@@ -50,4 +50,4 @@ The statement line opens through its move. On a local restore of a production du
 
 ## Schema mismatch
 
-A production dump restored under an older or different core and addon set may not load in the ORM. Restore on a matching core and addons. If that is impossible, read with plain SQL from the schema as it is; adding columns to make the ORM load is a last resort on a disposable copy, and its results must be treated as unverified.
+A production dump restored under an older or different core and addon set may not load in the ORM. Restore on a matching core and addons. If that is impossible, read with plain SQL from the schema as it is. Do not add columns or run upgrades to make the ORM load: that changes the copy, and its results would no longer describe production.
