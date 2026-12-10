@@ -18,7 +18,7 @@ Ids, counts and totals equal Odoo's statement-line population: 10 posted (sum 8,
 
 ## 2. Roll-forward of the bank account
 
-Ledger movement 4,150.00 = posted statement lines 8,650.00 + entries without a statement line −4,500.00.
+Ledger movement from the bank-account extract (all journals): 4,150.00 (closing 5,150.00). Posted statement lines 8,650.00 + entries without a statement line −4,500.00 = 4,150.00. OK.
 Entry without a statement line: MISC/2025/02/0007 "Receipts entered by hand not on the bank", Dr outstanding receipts / Cr bank 4,500.00.
 
 ## 3. Odoo = bank files

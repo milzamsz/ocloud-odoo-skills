@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (three Codex reviews; see §13 to §15); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (four Codex reviews; see §13 to §16); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -203,3 +203,11 @@ Verdict CHANGES: 1 blocker, 4 majors. Resolved:
 - **References:** same reference with different amount or currency is a conflict; different trusted references never match on date and amount; fallback only when one side lacks a trusted reference.
 - **FX residuals:** `amount_residual_currency` and the partial's currency amounts are checked on both sides, each rounded to its currency.
 - **Currency basis:** `currency_id` is checked on every posted line of the bank account in the main method; a mixed basis makes the month-end balance "unverified".
+
+## 16. Codex fourth review (2026-12-10) and changes made
+
+Verdict CHANGES: 3 majors, no blocker. Resolved:
+
+- **Fallback groups:** a (date, amount, currency) group present on one side only is a gap, not ambiguous; pairs with differing trusted references are removed before grouping.
+- **Balance scope:** bank and ledger scopes must match; journals for different bank accounts sharing one ledger account are compared as a sum, and per-journal comparisons are "unverified" unless attribution is proven.
+- **Independent ledger in the fixture:** `odoo_bank_account_ledger.csv` holds every posted line on the bank account; case `-001` checks the roll-forward against it (movement 4,150.00, closing 5,150.00).

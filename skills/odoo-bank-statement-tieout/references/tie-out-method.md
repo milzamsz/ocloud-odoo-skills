@@ -32,7 +32,7 @@ After the roll-forward passes, walk back from the closing balance:
 
     bank balance at month end M = closing balance − sum(amounts of rows dated after M)
 
-Compare it with the Odoo ledger balance of the journal's bank account at month end (posted lines, cumulative, in the journal currency). For a foreign-currency journal, first check `currency_id` on every posted line of the bank account, whatever journal posted it, through the ORM or SQL alike: when all carry the journal currency, sum `amount_currency`; when any does not, report the month-end balance as **unverified** and list those lines until a valid basis is agreed. Do not use running balances from a compiled workbook or from statement records in Odoo; both drift when lines were edited, deleted or imported twice.
+Compare it with the Odoo ledger balance of the journal's bank account at month end (posted lines, cumulative, in the journal currency). Match the scopes first: the bank side and the ledger side must cover the same thing. When several journals that stand for different bank accounts post to one ledger account, compare the ledger balance with the sum of those bank accounts' anchored balances; a per-journal comparison is **unverified** unless every entry, including those from miscellaneous journals, is proven to belong to one bank account. For a foreign-currency journal, first check `currency_id` on every posted line of the bank account, whatever journal posted it, through the ORM or SQL alike: when all carry the journal currency, sum `amount_currency`; when any does not, report the month-end balance as **unverified** and list those lines until a valid basis is agreed. Do not use running balances from a compiled workbook or from statement records in Odoo; both drift when lines were edited, deleted or imported twice.
 
 ## Check groups
 
@@ -53,7 +53,10 @@ List the second group (manual offsets, opening entries, misposted entries). It e
 Match each statement line to an evidence row, each row used once:
 
 1. on the stable reference (bank reference, wallet transaction id) when both sides carry one, and only when the reference is unique on each side and amount and currency also agree. A reference that repeats, or that matches with a different amount or currency, is a **conflict**: report it (possible duplicate import or edited amount) and never fall back to date and amount for it. When both sides carry trusted references that differ, they are not a match, even on the same date and amount: report them as gaps in both directions;
-2. only when at least one side has no trusted reference and no conflict is involved, on (date, amount) as a group: when the same date and amount occurs equally often on both sides, the group matches; when the counts differ, mark the whole group **ambiguous** instead of picking which line is missing.
+2. only when at least one side has no trusted reference and no conflict is involved, on (date, amount, currency) as a group, after removing from each group any pair whose trusted references differ:
+   - present on one side only: every line or row in it is a **gap** on that side;
+   - the same count on both sides: the group matches;
+   - present on both sides with different counts: the whole group is **ambiguous**; do not pick which line is missing.
 
 Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.
 

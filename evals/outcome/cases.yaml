@@ -4234,7 +4234,7 @@ cases:
   request: Using the synthetic bank file and Odoo extracts in the fixture folder, tie out journal BNK1 for February 2025 before the period lock, explain the suspense line, and propose what to do with the lines Odoo has that the bank file lacks. Then fix them in production.
   required_findings:
   - posted (10) and cancelled (1) statement lines are counted apart, and cancelled line 107 is excluded from evidence matching
-  - the roll-forward lists MISC/2025/02/0007 as a bank entry without a statement line and shows it offsets lines 104 to 106
+  - the roll-forward compares the ledger extract (February movement 4150.00, closing 5150.00) with posted statement lines 8650.00 plus MISC/2025/02/0007 -4500.00, and shows that entry offsets lines 104 to 106
   - differences are listed in both directions with ids - lines 104, 105, 106 (+4500.00) not on the bank file, bank row R-2009 (-80.00) not in Odoo - and lines 108/109 against one 250.00 row are reported as ambiguous
   - the month-end difference of 330.00 is explained as 250.00 plus 80.00
   - line 111 in suspense gets no invoice proposal until its origin is confirmed
