@@ -4,7 +4,7 @@ Load before building the workbook (workflow step 6). The workbook is client data
 
 ## Sheets
 
-1. **Summary** (first): per journal the posted and cancelled line counts by status; then the three check groups (Map = Odoo, Roll-forward, Odoo = bank files) as separate tables with columns Area, Check, Expected, Got, Result (OK / DIFF for the internal checks, OK / GAP for the bank files); then the database name, cut-off date and counts of info-only lines.
+1. **Summary** (first): per journal the posted, draft and cancelled line counts by status; then the three check groups (Map = Odoo, Roll-forward, Odoo = bank files) as separate tables with columns Area, Check, Expected, Got, Result (OK / DIFF for the internal checks, OK / GAP for the bank files); then the database name, cut-off date and counts of info-only lines.
 2. **One sheet per journal**, named `<code> <bank> <account>`.
 3. **Bank rows not in Odoo**: evidence rows no statement line matched, with source file and row.
 4. **Entries without a statement line** on the bank and cash clearing accounts (roll-forward list), when any exist.

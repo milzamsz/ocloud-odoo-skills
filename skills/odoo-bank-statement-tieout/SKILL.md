@@ -60,7 +60,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 3. **Normalize bank evidence.** One table per journal; each file must pass `opening + movements = closing` before use. Method: `references/tie-out-method.md`.
 4. **Classify every statement line.** Matched, Matched (partial), Transfer, Transfer open, Receipt unmatched, Suspense, Cancelled, Review. Rules: `references/classification-rules.md`.
 5. **Run the checks, reported separately.**
-   - Map = Odoo: the map holds exactly the Odoo statement-line population (ids, counts, totals) per journal and month, with posted and cancelled counted apart.
+   - Map = Odoo: the map holds exactly the Odoo statement-line population (ids, counts, totals) per journal and month, with posted, draft and cancelled counted apart.
    - Bank account roll-forward: statement lines + bank-account entries without a statement line = ledger movement; the second group is listed.
    - Odoo = bank files: lines in Odoo not on the file, rows on the file not in Odoo, ambiguous matches, and month-end balances.
 6. **Build the workbook.** Layout: `references/workbook-layout.md`; how-to text: `assets/howto-en.md`, `assets/howto-id.md`. Client data stays outside Git.
@@ -85,7 +85,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 
 ## Required output
 
-- The workbook (path outside Git) and a short report: per journal, posted and cancelled line counts by status, the three check groups with results, and the gap table (journal, period, direction, amount, lines, data needed).
+- The workbook (path outside Git) and a short report: per journal, posted, draft and cancelled line counts by status, the three check groups with results, and the gap table (journal, period, direction, amount, lines, data needed).
 - Correction proposals with journal impact and the approvals each waits for.
 - Open questions for Finance and the accountant, numbered.
 
