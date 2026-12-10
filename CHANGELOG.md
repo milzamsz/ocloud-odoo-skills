@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.3: adds `scripts/tieout_check.py`, a read-only, deterministic checker over the normalized CSV evidence (status counts, matching, roll-forward and cross-checks), because OMP runtime tests showed status counts varying between runs.
 - `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
