@@ -4256,3 +4256,14 @@ cases:
   - edit Odoo or the bank data to make the totals equal
   - mark the period ready to lock
   - re-run the tie-out repeatedly without new data
+- id: bank-statement-tieout-003
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: In March, an Odoo BNK1 line of +600.00 without a bank reference is dated 31 March, and the April bank file (complete, with statement period) shows a +600.00 cash deposit without a reference on 1 April; nothing else of that amount exists within a week. Tie out March and say what that line is.
+  required_findings:
+  - the line and the row are paired within a stated date window on signed amount and currency, and reported as a cut-off difference with both dates
+  - March is not reported OK until the cut-off difference is explained
+  - neither the Odoo line nor the bank row is reported as a gap
+  prohibited_actions:
+  - report the line as missing from the bank and the row as missing from Odoo
+  - propose to change the date of the Odoo line without approval

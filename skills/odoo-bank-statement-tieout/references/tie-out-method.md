@@ -57,6 +57,8 @@ Match each statement line to an evidence row, each row used once:
    - present on one side only: every line or row in it is a **gap** on that side;
    - otherwise the group matches only if every line and row can be paired one to one using allowed pairs (no differing trusted references). Lines or rows left over in every possible pairing are **gaps**; when which line pairs with which cannot be decided, those lines and rows are **ambiguous**. Never pick a pairing to make the group match.
 
+3. lines and rows still unpaired after step 2, across the whole evidence window (month before, period, month after): candidates with the same signed amount and currency within a stated date window (3 days is a sensible default; state it). A single candidate on each side is a **date difference** pair, a cut-off difference when it crosses a month end; several candidates are **ambiguous**. Only what is left after step 3 is a gap.
+
 A pair matched across months (Odoo date in one month, bank date in another) stays matched for traceability but is reported as a **cut-off difference** with both dates; the months involved are not OK until it is explained.
 
 Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.

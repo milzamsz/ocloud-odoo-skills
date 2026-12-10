@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (eight Codex reviews; see §13 to §20); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (nine Codex reviews; see §13 to §21); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -241,3 +241,7 @@ Verdict CHANGES: 2 majors. Resolved:
 
 - **Period boundary:** evidence for the month before is required too; unpaired lines near the boundary without neighbouring evidence are "cut-off unverified", not gaps.
 - **Formula injection:** text from bank files and Odoo goes into the workbook as explicit text cells; formulas and hyperlinks only from values the map produced.
+
+## 21. Codex ninth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: after same-date matching, unpaired lines and rows across the whole evidence window are paired on signed amount and currency within a stated date window (date difference, or cut-off across a month end; several candidates are ambiguous). Outcome case `-003` covers a deposit without a reference crossing a month end.
