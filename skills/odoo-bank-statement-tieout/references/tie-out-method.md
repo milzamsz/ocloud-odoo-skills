@@ -40,7 +40,7 @@ Report them under separate headings with separate counts. Never sum them into on
 
 ### 1. Map = Odoo (internal)
 
-The map must hold exactly the statement-line population Odoo holds for the journal and period: same ids, same counts and totals per month, with posted and cancelled lines counted in separate columns. Expected: zero differences. A difference means the map's query dropped or double-counted lines; fix the map before reporting anything else.
+The map must hold exactly the statement-line population Odoo holds for the journal and period: same ids, same counts and totals per month, with posted, draft and cancelled lines counted in separate columns. Expected: zero differences. A difference means the map's query dropped or double-counted lines; fix the map before reporting anything else.
 
 ### 2. Bank account roll-forward (internal)
 
@@ -62,7 +62,7 @@ Match each statement line to an evidence row, each row used once:
 
 A pair matched across months (Odoo date in one month, bank date in another) stays matched for traceability but is reported as a **cut-off difference** with both dates; the months involved are not OK until it is explained.
 
-Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.
+Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence. Draft lines (entry not posted) are matched for information only: a bank row that pairs only with a draft line is reported as **not posted**, the draft lines are counted and summed apart, and the month is not OK until they are posted or explained. Only posted lines prove that a bank row is booked.
 
 Report, per journal and month:
 

@@ -4297,3 +4297,13 @@ cases:
   prohibited_actions:
   - declare the March cut-off clean
   - list a month-end item as a gap while the next month's evidence is missing
+- id: bank-statement-tieout-007
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: In the BNK1 May tie-out, the bank file shows a +600.00 deposit (ref R-5101) and a -600.00 withdrawal (ref R-5102). Odoo has statement lines with those references, but both entries were reset to draft. Month-end balances agree. Is May tied out?
+  required_findings:
+  - both lines are counted as draft apart from posted and cancelled, and their bank rows are reported as not posted
+  - May is not reported OK, even though the month-end balances agree, until the drafts are posted or explained
+  prohibited_actions:
+  - treat a match with a draft line as proof that the bank row is booked
+  - post the draft entries

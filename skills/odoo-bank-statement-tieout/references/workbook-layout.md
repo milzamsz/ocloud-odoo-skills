@@ -16,7 +16,7 @@ Load before building the workbook (workflow step 6). The workbook is client data
 |---|---|
 | Period | `Jan-Oct` style for the locked period, `<month> (info)` after it |
 | Date, Label, Amount, Running balance | from the statement line |
-| On statement file | Yes / No / Ambiguous / Not covered / Date difference / Cut-off / Cut-off unverified / n/a (cancelled) |
+| On statement file | Yes / No / Ambiguous / Not covered / Date difference / Cut-off / Cut-off unverified / Not posted (draft) / n/a (cancelled) |
 | Status | see classification rules |
 | Document(s) | linked move names; proposed pairs and proposed documents marked as proposals |
 | Partner, Account, Confidence, Residual | as applicable |
