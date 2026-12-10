@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (twenty Codex reviews; see §13 to §32); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (twenty Codex reviews and one OMP review; see §13 to §33); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -289,3 +289,10 @@ Verdict CHANGES: 1 major. Resolved with a general rule instead of another specia
 ## 32. Codex twentieth review (2026-12-11) and changes made
 
 Verdict CHANGES: 1 major. Resolved: unpaired items with a trusted reference are "cut-off unverified" anywhere in the period while the other side's neighbouring-month evidence is missing, because reference matching has no date window. Case `-006` has the variant.
+
+## 33. OMP review (2026-12-11) while Codex was at its usage limit
+
+Codex's 21st review was cut off by its usage limit (until 2026-12-13 21:08) before a verdict; it surfaced CRLF line endings in the ledger fixture, fixed. OMP then reviewed read-only (no verdict line returned), 2 majors:
+
+- **Pattern B preconditions (adopted):** before proposing to cancel a line and its offset, the reconciliation and the exact counterpart are traced and the per-entry account movements shown; otherwise the finding is reported without a cancellation proposal.
+- **Example arithmetic (rejected as stated, clarified):** the reviewer read the MISC credit to bank as raising the bank balance; a credit to an asset account lowers it, so the example's net-zero bank impact was right. The example now shows the impact per entry and the trace.
