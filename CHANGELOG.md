@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
 ### Added
@@ -25,6 +26,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-process-flowchart` 0.2.0: a show/hide chapter Index ("☰ Index" button or the I key,
   grouped by section, current chapter marked, state remembered, `labels.index`); an optional
   `home: {href, label}` header link for several maps published behind one homepage; the ▶
@@ -44,6 +46,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
 ### Added
@@ -221,6 +224,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - Corrected the Hermes tap identifier to `milzamsz/ocloud-odoo-skills` in the
   README and Hermes integration guide; refreshed `MANIFEST.md` counts (24
   skills, 24 trigger datasets, 146 outcome cases, Odoo 20 Community cell).
@@ -274,6 +278,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - Promoted all eight Phase 1 skills to stable with an Odoo 18 Community
   evidence baseline; Odoo 17/19 and Enterprise remain advisory.
 - Strengthened context evidence, OCA contribution, and 17 → 18 upgrade
@@ -281,6 +286,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
 ### Added
@@ -300,6 +306,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
 ### Added
@@ -320,6 +327,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - Deepened `odoo-context-discovery` with evidence rules observed from the
   read-only `erp-ocloud` and `erp-ca` layouts, an ambiguous near-miss fixture,
   8 positive/8 negative triggers, and stricter outcome evidence.
