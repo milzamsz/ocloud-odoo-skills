@@ -4,7 +4,7 @@ description: Use this skill when tying out Odoo bank or wallet journals against 
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; references/schema-notes.md was checked against Odoo 20.0 Community and lists what differs on 17 to 19. Needs a restorable copy of the target database or approved exports, plus the bank's statement files. Runtime use is untested on Codex, OMP and Hermes (static format only).
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   author: OCloud
   status: experimental
   risk: read-only
@@ -67,9 +67,19 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 7. **Write correction proposals, then stop.** For each finding: proposed correction, full journal impact, preconditions, approvals. Contract: `references/fix-proposals.md`. Execution is a separate, approved procedure.
 8. **Stop on external blockers.** When the remaining gaps need data only the client has (missing statement rows, a full wallet export), report the gap table and the exact data needed once, and stop. Do not re-run, re-word or edit data to close a gap.
 
+## Script
+
+`scripts/tieout_check.py` (read-only; reads CSV files only, never a database) classifies every statement line, matches Odoo lines to bank rows, and runs the three check groups and the cross-checks with code, so the numbers do not vary between runs.
+
+- When: after step 3, once the bank file and the Odoo extracts are in this normalized CSV form (bank file with `# Statement period`, `# Opening balance`, `# Closing balance` header lines; statement lines with `state`, `counter_account`, `reconciled_with`, `residual`; every posted line on the bank account, any journal, opening included).
+- Arguments: `--bank`, `--lines`, `--ledger`, `--period-start`, `--period-end`; optional `--window` (days, default 3), `--ref-pattern`, `--neighbours-complete` (only when the month before and after are complete on both sides), `--json`.
+- Output: Markdown (or JSON) with status counts, totals, roll-forward, month-end difference, gap lists and the cross-checks.
+- Failure: exit 1 on bad input; exit 2 when a cross-check fails, which means the evidence is inconsistent (an incomplete bank file, a missing ledger line): fix the evidence first, never the numbers.
+- Effect on the workflow: its numbers are the report's numbers. The script decides counts and pairings; judgement (what a gap is, which proposal fits) stays with the reviewer. It maps the counter-account to a role by name (`suspense`, `outstanding receipts`, `transfer`, `receivable`, `payable`); rename the column values to those words when the chart of accounts uses other names.
+
 ## Decision rules
 
-- Compute every count, sum and balance with code (a script, SQL or a spreadsheet formula over the data), never by mental arithmetic, and keep the computation with the report.
+- Compute every count, sum and balance with code (a script, SQL or a spreadsheet formula over the data), never by mental arithmetic, and keep the computation with the report. When the evidence is in the normalized CSV form, run `scripts/tieout_check.py` and report its numbers.
 - The bank's closing balance, after its own roll-forward check, outranks any spreadsheet or Odoo running balance.
 - Match on a trusted reference first; fall back to date and amount when at least one side lacks a trusted reference and no reference conflict is involved, in clusters, flagging ties (`references/tie-out-method.md`).
 - A line Odoo has and the bank file lacks is reported with its evidence; the user decides what it is.
