@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (six Codex reviews; see §13 to §18); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (seven Codex reviews; see §13 to §19); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -227,3 +227,10 @@ Verdict CHANGES: 2 majors. Resolved:
 
 - **Differing references:** they cannot pair with each other but may still pair with a line without a reference; gaps are set only after all allowed pairs are tried.
 - **Double booking:** before proposing to add a bank row Odoo lacks, every posted item on the bank account is searched; an existing or candidate entry holds the proposal. The example report shows the search.
+
+## 19. Codex seventh review (2026-12-11) and changes made
+
+Verdict CHANGES: 2 majors. Resolved:
+
+- **Combined entries:** the double-booking search also looks for combined or split entries that could include the missing row.
+- **Cut-off:** a pair matched across months is reported as a cut-off difference with both dates; those months are not OK until explained.

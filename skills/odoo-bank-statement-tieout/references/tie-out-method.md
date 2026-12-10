@@ -57,6 +57,8 @@ Match each statement line to an evidence row, each row used once:
    - present on one side only: every line or row in it is a **gap** on that side;
    - otherwise the group matches only if every line and row can be paired one to one using allowed pairs (no differing trusted references). Lines or rows left over in every possible pairing are **gaps**; when which line pairs with which cannot be decided, those lines and rows are **ambiguous**. Never pick a pairing to make the group match.
 
+A pair matched across months (Odoo date in one month, bank date in another) stays matched for traceability but is reported as a **cut-off difference** with both dates; the months involved are not OK until it is explained.
+
 Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.
 
 Report, per journal and month:

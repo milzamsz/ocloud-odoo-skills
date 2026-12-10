@@ -19,7 +19,7 @@ Undoing a reconciliation is not neutral in Odoo: it can remove exchange-differen
 
 ## Before proposing a new entry
 
-For a bank row Odoo lacks, search every posted journal item on the bank account (any journal, nearby dates, same amount) before proposing to add it. A miscellaneous entry may already book it. If one exists or is a candidate, report it and hold the proposal until Finance confirms; adding it again would book the amount twice.
+For a bank row Odoo lacks, search every posted journal item on the bank account (any journal, nearby dates) before proposing to add it: same amount, and also combined or split entries whose label, reference or counter-lines could include it (one credit of 100.00 booking fees of 80.00 and 20.00). A miscellaneous entry may already book it. If one exists or is a candidate, report it and hold the proposal until Finance confirms; adding it again would book the amount twice.
 
 ## Patterns
 
