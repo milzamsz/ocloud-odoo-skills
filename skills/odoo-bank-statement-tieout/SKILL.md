@@ -4,7 +4,7 @@ description: Use this skill when tying out Odoo bank or wallet journals against 
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; references/schema-notes.md was checked against Odoo 20.0 Community and lists what differs on 17 to 19. Needs a restorable copy of the target database or approved exports, plus the bank's statement files. Runtime use is untested on Codex, OMP and Hermes (static format only).
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   author: OCloud
   status: experimental
   risk: read-only

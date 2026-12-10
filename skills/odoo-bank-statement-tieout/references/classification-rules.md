@@ -19,6 +19,8 @@ Each bank statement line has one journal entry with a liquidity part and one or 
 
 "Reconciled" in rules 3 to 8 means linked through `account.partial.reconcile`, not the `reconciled` flag: Odoo sets that flag only when the residual is zero in both company and line currency, so a partly linked line has the flag off. Apply rule 7 before the clearing rules 4 to 6 when a clearing counter-line already has a partial link, and check both residuals on each side, `amount_residual` (company currency) and `amount_residual_currency` (line currency), each rounded to its currency.
 
+Status describes the Odoo side only (how the line is booked and linked). Whether the line is on the bank file goes in the "On statement file" column and the gap table, never into the status: a line reconciled with its invoice but missing from the bank file stays Matched, with "On statement file = No".
+
 Rule 9 matters: without it, every line booked straight to an expense or income account lands in Review and the Review sheet becomes useless. Rule 7 checks the residual on both sides (`amount_residual` of the counter-line and of the linked documents); a counter-line can be partly reconciled while the document looks paid.
 
 ## Following reconciliations
