@@ -37,7 +37,7 @@ The cancelled line 107 (duplicate of 103) is excluded from matching.
 ## Correction proposals (none executed)
 
 1. Lines 104–106: Finance confirms whether these receipts reached another account. If not on any account: undo their reconciliation, cancel the three entries, cancel MISC/2025/02/0007. Journal impact: bank −4,500.00 and +4,500.00 (net 0), outstanding receipts −4,500.00, invoices INV/2025/0013–0015 open again. Approvals: Finance, accountant, owner; the execution procedure simulates it on a restore first.
-2. Row 7: add the missing fee line (bank charges expense, −80.00). Approval: accountant.
+2. Row 7: add the missing fee line. Journal impact: Dr bank charges expense 80.00 / Cr Bank A 001 80.00. Approvals: Finance confirms the fee, the accountant approves the account, the owner authorizes production.
 3. Lines 108/109: ask the bank whether a second 250.00 deposit exists; no proposal until it answers.
 4. Line 111 (suspense, +900.00, "INCOMING TRANSFER 7781"): origin unknown; no invoice proposed until Finance confirms it is a new sale and not a transfer, refund or loan.
 

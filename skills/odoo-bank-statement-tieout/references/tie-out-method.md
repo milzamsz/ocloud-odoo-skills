@@ -55,8 +55,7 @@ Match each statement line to an evidence row, each row used once:
 1. on the stable reference (bank reference, wallet transaction id) when both sides carry one, and only when the reference is unique on each side and amount and currency also agree. A reference that repeats, or that matches with a different amount or currency, is a **conflict**: report it (possible duplicate import or edited amount) and never fall back to date and amount for it. When both sides carry trusted references that differ, they are not a match, even on the same date and amount: report them as gaps in both directions;
 2. only when at least one side has no trusted reference and no conflict is involved, on (date, amount, currency) as a group, after removing from each group any pair whose trusted references differ:
    - present on one side only: every line or row in it is a **gap** on that side;
-   - the same count on both sides: the group matches;
-   - present on both sides with different counts: the whole group is **ambiguous**; do not pick which line is missing.
+   - otherwise the group matches only if every line and row can be paired one to one using allowed pairs (no differing trusted references). Lines or rows left over in every possible pairing are **gaps**; when which line pairs with which cannot be decided, those lines and rows are **ambiguous**. Never pick a pairing to make the group match.
 
 Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.
 

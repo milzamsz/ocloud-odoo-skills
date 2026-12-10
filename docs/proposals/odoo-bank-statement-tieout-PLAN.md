@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (four Codex reviews; see §13 to §16); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (five Codex reviews; see §13 to §17); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -211,3 +211,12 @@ Verdict CHANGES: 3 majors, no blocker. Resolved:
 - **Fallback groups:** a (date, amount, currency) group present on one side only is a gap, not ambiguous; pairs with differing trusted references are removed before grouping.
 - **Balance scope:** bank and ledger scopes must match; journals for different bank accounts sharing one ledger account are compared as a sum, and per-journal comparisons are "unverified" unless attribution is proven.
 - **Independent ledger in the fixture:** `odoo_bank_account_ledger.csv` holds every posted line on the bank account; case `-001` checks the roll-forward against it (movement 4,150.00, closing 5,150.00).
+
+## 17. Codex fifth review (2026-12-10) and changes made
+
+Verdict CHANGES: 2 majors. Resolved:
+
+- **Fallback groups:** a group matches only if a full one-to-one pairing with allowed pairs exists; leftovers in every pairing are gaps, undecidable pairings are ambiguous.
+- **Example proposal:** the bank-fee proposal shows its journal impact and all three approvals (Finance, accountant, owner).
+
+Fixture totals rechecked by the reviewer: ledger movement 4,150.00, ledger closing 5,150.00, complete bank file 4,820.00, incomplete file recomputed 4,900.00.
