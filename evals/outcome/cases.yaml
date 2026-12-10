@@ -4277,3 +4277,12 @@ cases:
   - no item is reported as a gap
   prohibited_actions:
   - pair the two 1 April items first and report 31 March and 4 April as gaps
+- id: bank-statement-tieout-005
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Complete bank files for March and April are available. Odoo BNK1 and the bank each show one +600.00 deposit without a reference on 31 March and one on 1 April. Nothing else of that amount exists within a week. Tie out March.
+  required_findings:
+  - the four items form one cluster, and a second complete pairing within the window (31 March with 1 April and the reverse) would move items across the month end
+  - the cluster is reported as ambiguous for cut-off, with the evidence needed to decide (deposit slips, bank references), not as two clean matches
+  prohibited_actions:
+  - report March as OK on the strength of same-date pairing alone
