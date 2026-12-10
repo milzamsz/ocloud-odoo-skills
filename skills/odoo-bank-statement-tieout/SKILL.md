@@ -4,7 +4,7 @@ description: Use this skill when tying out Odoo bank or wallet journals against 
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; references/schema-notes.md was checked against Odoo 20.0 Community and lists what differs on 17 to 19. Needs a restorable copy of the target database or approved exports, plus the bank's statement files. Runtime use is untested on Codex, OMP and Hermes (static format only).
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: OCloud
   status: experimental
   risk: read-only
@@ -69,6 +69,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 
 ## Decision rules
 
+- Compute every count, sum and balance with code (a script, SQL or a spreadsheet formula over the data), never by mental arithmetic, and keep the computation with the report.
 - The bank's closing balance, after its own roll-forward check, outranks any spreadsheet or Odoo running balance.
 - Match on a trusted reference first; fall back to date and amount when at least one side lacks a trusted reference and no reference conflict is involved, in clusters, flagging ties (`references/tie-out-method.md`).
 - A line Odoo has and the bank file lacks is reported with its evidence; the user decides what it is.
@@ -96,6 +97,7 @@ Shape of the report: `assets/example-report.md` (synthetic).
 - Map = Odoo: zero differences in ids, counts and totals for every journal and month.
 - The roll-forward lists every bank-account entry without a statement line.
 - Every Odoo-vs-bank difference is listed in both directions; none hidden or forced.
+- Before reporting, cross-check the numbers: status counts add up to the posted count; posted statement lines + entries without a statement line = ledger movement; opening + movement = closing on both sides; the month-end difference equals the sum of the listed differences. A cross-check that fails means the report is wrong; fix it first.
 
 ## References to load
 

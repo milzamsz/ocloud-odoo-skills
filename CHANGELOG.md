@@ -6,6 +6,10 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ## [Unreleased]
 
+### Changed
+
+- `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
+
 ### Added
 
 - New experimental skill `odoo-bank-statement-tieout` (0.1.0, read-only, version-independent;
@@ -37,6 +41,10 @@ The format follows Keep a Changelog principles and the project uses semantic ver
   `website_sale` pack units, ask-for-price, tag filter, carrier price and COD flag,
   payment method deduplication); `odoo-testing` 1.1.1 (`HttpCase` on a multi-database
   test server). Wiki gotchas updated.
+
+### Changed
+
+- `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
 ### Added
 
@@ -271,6 +279,10 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 - Strengthened context evidence, OCA contribution, and 17 → 18 upgrade
   reference contracts from release-review findings.
 
+### Changed
+
+- `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
+
 ### Added
 
 - Named maintainer approval and stable release evidence.
@@ -285,6 +297,10 @@ The format follows Keep a Changelog principles and the project uses semantic ver
   persistence behavior.
 
 ## [0.5.0] - 2026-07-19
+
+### Changed
+
+- `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).
 
 ### Added
 
