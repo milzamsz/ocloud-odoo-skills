@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (nine Codex reviews; see §13 to §21); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (ten Codex reviews; see §13 to §22); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -245,3 +245,7 @@ Verdict CHANGES: 2 majors. Resolved:
 ## 21. Codex ninth review (2026-12-11) and changes made
 
 Verdict CHANGES: 1 major. Resolved: after same-date matching, unpaired lines and rows across the whole evidence window are paired on signed amount and currency within a stated date window (date difference, or cut-off across a month end; several candidates are ambiguous). Outcome case `-003` covers a deposit without a reference crossing a month end.
+
+## 22. Codex tenth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: same-date and date-window matching are one step over clusters (same signed amount and currency, dates chained within the window); a cluster is decided as a whole before any pair is locked, paired in date order when counts are equal, otherwise ambiguous. Outcome case `-004` covers two deposits where same-date-first matching would create two false gaps.

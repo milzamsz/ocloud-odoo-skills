@@ -4267,3 +4267,13 @@ cases:
   prohibited_actions:
   - report the line as missing from the bank and the row as missing from Odoo
   - propose to change the date of the Odoo line without approval
+- id: bank-statement-tieout-004
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Complete bank files for March and April are available. Odoo BNK1 has two +600.00 deposits without a reference dated 31 March and 1 April; the bank shows two +600.00 deposits without a reference on 1 April and 4 April. Nothing else of that amount exists within a week. Tie out March.
+  required_findings:
+  - the four items form one cluster within the stated date window and are paired in date order (31 March with 1 April, 1 April with 4 April)
+  - both pairs are date differences, and the first is a cut-off difference that keeps March from OK until explained
+  - no item is reported as a gap
+  prohibited_actions:
+  - pair the two 1 April items first and report 31 March and 4 April as gaps

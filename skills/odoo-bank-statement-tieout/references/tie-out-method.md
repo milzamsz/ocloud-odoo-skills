@@ -52,12 +52,13 @@ List the second group (manual offsets, opening entries, misposted entries). It e
 
 Match each statement line to an evidence row, each row used once:
 
-1. on the stable reference (bank reference, wallet transaction id) when both sides carry one, and only when the reference is unique on each side and amount and currency also agree. A reference that repeats, or that matches with a different amount or currency, is a **conflict**: report it (possible duplicate import or edited amount) and never fall back to date and amount for it. Two trusted references that differ can never pair with each other, even on the same date and amount; each of them may still pair with a line or row without a reference in step 2, and only what is left after step 2 is a gap;
-2. only when at least one side has no trusted reference and no conflict is involved, on (date, amount, currency) as a group, after removing from each group any pair whose trusted references differ:
-   - present on one side only: every line or row in it is a **gap** on that side;
-   - otherwise the group matches only if every line and row can be paired one to one using allowed pairs (no differing trusted references). Lines or rows left over in every possible pairing are **gaps**; when which line pairs with which cannot be decided, those lines and rows are **ambiguous**. Never pick a pairing to make the group match.
+1. on the stable reference (bank reference, wallet transaction id) when both sides carry one, and only when the reference is unique on each side and amount and currency also agree. A reference that repeats, or that matches with a different amount or currency, is a **conflict**: report it (possible duplicate import or edited amount) and never fall back to date and amount for it. Two trusted references that differ can never pair with each other, even on the same date and amount; each of them may still pair with a line or row without a reference in step 2;
+2. everything not paired in step 1 and not in a conflict, across the whole evidence window (month before, period, month after), in **clusters**: lines and rows with the same signed amount and currency whose dates chain within a stated window (3 days is a sensible default; state it). Two items whose trusted references differ never pair. Per cluster, decide before locking any pair:
+   - items on one side only: each is a **gap** on that side;
+   - the same count on both sides and the pairing in date order uses only allowed pairs: all match; pairs with different dates are **date differences** (a **cut-off difference** when they cross a month end);
+   - anything else: the whole cluster is **ambiguous**, unless an item cannot pair in any one-to-one pairing, which is a gap. Never pick a pairing to make the cluster match.
 
-3. lines and rows still unpaired after step 2, across the whole evidence window (month before, period, month after): candidates with the same signed amount and currency within a stated date window (3 days is a sensible default; state it). A single candidate on each side is a **date difference** pair, a cut-off difference when it crosses a month end; several candidates are **ambiguous**. Only what is left after step 3 is a gap.
+  Matching on the same date first and then looking for date differences is wrong: an early same-date pair can leave two false gaps.
 
 A pair matched across months (Odoo date in one month, bank date in another) stays matched for traceability but is reported as a **cut-off difference** with both dates; the months involved are not OK until it is explained.
 
