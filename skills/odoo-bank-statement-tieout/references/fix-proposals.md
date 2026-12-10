@@ -17,6 +17,10 @@ Load at workflow step 7, or when the user asks for corrections. This skill write
 
 Undoing a reconciliation is not neutral in Odoo: it can remove exchange-difference entries, reverse cash-basis tax entries, and leave payments without a counterpart. Creating or editing a statement line can post its entry automatically. List these per proposal after checking them on the target version's source; if unsure, say so, and the separate procedure's simulation must show them.
 
+## Before proposing a new entry
+
+For a bank row Odoo lacks, search every posted journal item on the bank account (any journal, nearby dates, same amount) before proposing to add it. A miscellaneous entry may already book it. If one exists or is a candidate, report it and hold the proposal until Finance confirms; adding it again would book the amount twice.
+
 ## Patterns
 
 **A. Documents for suspense lines.** Only when the origin is confirmed as a new sale or purchase: a customer invoice (money in) or vendor bill (money out) for the bank amount, dated on the bank date, on the account the accountant confirms. Unknown counterparties share one placeholder partner, and the document is not posted while the placeholder remains. Key each proposal by company and statement line id (for example `ref = STL-<statement line id>`) so a later run cannot propose or create a second one. Tax only when the company is tax-registered and the accountant confirmed it. Transfers, refunds, loans and payments of existing invoices are not documents: propose a transfer pair, a refund match, a loan account or a reconciliation instead.

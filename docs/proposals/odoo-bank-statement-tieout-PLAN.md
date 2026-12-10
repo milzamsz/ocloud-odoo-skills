@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (five Codex reviews; see §13 to §17); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (six Codex reviews; see §13 to §18); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -220,3 +220,10 @@ Verdict CHANGES: 2 majors. Resolved:
 - **Example proposal:** the bank-fee proposal shows its journal impact and all three approvals (Finance, accountant, owner).
 
 Fixture totals rechecked by the reviewer: ledger movement 4,150.00, ledger closing 5,150.00, complete bank file 4,820.00, incomplete file recomputed 4,900.00.
+
+## 18. Codex sixth review (2026-12-11) and changes made
+
+Verdict CHANGES: 2 majors. Resolved:
+
+- **Differing references:** they cannot pair with each other but may still pair with a line without a reference; gaps are set only after all allowed pairs are tried.
+- **Double booking:** before proposing to add a bank row Odoo lacks, every posted item on the bank account is searched; an existing or candidate entry holds the proposal. The example report shows the search.
