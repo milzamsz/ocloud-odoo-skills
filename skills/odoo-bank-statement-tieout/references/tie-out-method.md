@@ -79,4 +79,4 @@ Typical causes of Odoo lines not on the file, in the order to check them:
 
 ## Period boundary
 
-Map the locked period in full; show the following month as information only, because its statements are usually incomplete. Checks for the information month are reported but do not block.
+Map the locked period in full; show the following month as information only, because its statements are usually incomplete. Checks for the information month are reported but do not block. Match against the month before and the month after as well: a line booked on one side of the period boundary and the bank row on the other is a cut-off difference, not a gap. When the neighbouring month's evidence is missing, lines within a few days of the boundary that found no pair are "cut-off unverified", not "No".

@@ -16,7 +16,7 @@ Load before building the workbook (workflow step 6). The workbook is client data
 |---|---|
 | Period | `Jan-Oct` style for the locked period, `<month> (info)` after it |
 | Date, Label, Amount, Running balance | from the statement line |
-| On statement file | Yes / No / Ambiguous / Not covered / n/a (cancelled) |
+| On statement file | Yes / No / Ambiguous / Not covered / Cut-off / Cut-off unverified / n/a (cancelled) |
 | Status | see classification rules |
 | Document(s) | linked move names; proposed pairs and proposed documents marked as proposals |
 | Partner, Account, Confidence, Residual | as applicable |
@@ -24,6 +24,8 @@ Load before building the workbook (workflow step 6). The workbook is client data
 | Prod URL, Local URL | link to the move; format by version in `schema-notes.md` |
 | DECISION | empty for Finance: Confirm / Change / Reject (data validation list) |
 | Note | free text, required when DECISION = Change |
+
+Write every value that comes from a bank file or from Odoo text fields (labels, references, partner names) as an explicit text cell, so a value starting with `=`, `+`, `-` or `@` is never stored as a formula. Build formulas and hyperlinks only from values the map produced itself (ids, base URLs).
 
 Freeze the header row, filter on every column, colour Status and "On statement file = No". Sort by date, then statement line id.
 

@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (seven Codex reviews; see §13 to §19); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (eight Codex reviews; see §13 to §20); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -234,3 +234,10 @@ Verdict CHANGES: 2 majors. Resolved:
 
 - **Combined entries:** the double-booking search also looks for combined or split entries that could include the missing row.
 - **Cut-off:** a pair matched across months is reported as a cut-off difference with both dates; those months are not OK until explained.
+
+## 20. Codex eighth review (2026-12-11) and changes made
+
+Verdict CHANGES: 2 majors. Resolved:
+
+- **Period boundary:** evidence for the month before is required too; unpaired lines near the boundary without neighbouring evidence are "cut-off unverified", not gaps.
+- **Formula injection:** text from bank files and Odoo goes into the workbook as explicit text cells; formulas and hyperlinks only from values the map produced.

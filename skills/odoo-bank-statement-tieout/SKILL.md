@@ -48,7 +48,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 - Odoo version and edition (`odoo-context-discovery`).
 - Approved exports, or an isolated restore prepared as in workflow step 2.
 - Identity of the target database: company (and its root company), journals, highest move id. Compare them with what the user calls production before trusting any read; a connector named "prod" can point at another database.
-- Per journal: the bank's statement files for the whole period plus one month after, with opening and closing balances, and the journal currency.
+- Per journal: the bank's statement files for one month before the period, the whole period and one month after, with opening and closing balances, and the journal currency.
 - The company's clearing accounts by role: suspense, outstanding receipts, outstanding payments, internal transfer, cash-without-statement. The user names them; never guess.
 - Tax registration status, lock dates, and who confirms (Finance), approves (accountant) and authorizes production (owner).
 
