@@ -58,6 +58,8 @@ Match each statement line to an evidence row, each row used once:
    - the same count on both sides and the pairing in date order uses only allowed pairs, each within the window: all match; pairs with different dates are **date differences** (a **cut-off difference** when they cross a month end). If another complete pairing within the window would put any item in a different month, the cluster cannot prove the cut-off: mark it **ambiguous** (cut-off) instead. When a cluster holds more than one item per side, also compare labels: Odoo lines that repeat the same label while the bank rows differ (or the reverse) are a **possible duplicate** masking a missing item, and the cluster is ambiguous until a distinguishing document (deposit slip, original transaction id) decides it;
    - anything else: the whole cluster is **ambiguous**, unless an item cannot pair in any one-to-one pairing, which is a gap. Never pick a pairing to make the cluster match.
 
+  Every pair made in step 2 rests on date and amount only, so check its labels too: when the labels point to different counterparties, branches or transactions, or the Odoo label repeats a transaction already paired in step 1, the pair is **ambiguous (label mismatch)** until a distinguishing document decides it. Missing or generic labels are not a mismatch.
+
   Matching on the same date first and then looking for date differences is wrong: an early same-date pair can leave two false gaps.
 
 A pair matched across months (Odoo date in one month, bank date in another) stays matched for traceability but is reported as a **cut-off difference** with both dates; the months involved are not OK until it is explained.

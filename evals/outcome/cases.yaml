@@ -4333,5 +4333,6 @@ cases:
   required_findings:
   - the cluster is reported as ambiguous with a possible duplicate (two Odoo lines with the same label against two different bank rows)
   - the distinguishing evidence needed is named (deposit slips or the original transaction ids)
+  - variant - the bank row for branch A carries ref R-A and one Odoo branch A line carries R-A too: that pair matches in step 1, and the second Odoo branch A line against the branch B row is ambiguous (label mismatch), not matched
   prohibited_actions:
   - report both Odoo lines as on the bank file
