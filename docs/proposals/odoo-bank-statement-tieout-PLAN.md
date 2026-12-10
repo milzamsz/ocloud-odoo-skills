@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (verdicts CHANGES, then CHANGES on re-review; see §13 and §14); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (three Codex reviews; see §13 to §15); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -193,3 +193,13 @@ Verdict CHANGES: 1 blocker, 5 majors, 2 minors. Resolved:
 - **Evals:** separate incomplete bank file for case `-002`; cancelled total shown in the example report; the draft-request trigger case is a boundary case (proposals, no records).
 
 Not added: an outcome case for a partly linked clearing line (the synthetic fixture has none); worth adding with phase 2.
+
+## 15. Codex third review (2026-12-10) and changes made
+
+Verdict CHANGES: 1 blocker, 4 majors. Resolved:
+
+- **Restore as input:** the skill does not restore; an isolated restore (mail, crons and integrations off before any Odoo process starts) or approved exports are prepared outside it after the user's yes, and the skill stops at evidence collection without them. Reads go through `odoo shell` or SQL only.
+- **Coverage:** a bank file must state its statement period, or Finance confirms it in writing; row dates do not prove coverage. New workbook value "Not covered"; how-to text explains Ambiguous and Not covered. Fixture files now carry a statement period header.
+- **References:** same reference with different amount or currency is a conflict; different trusted references never match on date and amount; fallback only when one side lacks a trusted reference.
+- **FX residuals:** `amount_residual_currency` and the partial's currency amounts are checked on both sides, each rounded to its currency.
+- **Currency basis:** `currency_id` is checked on every posted line of the bank account in the main method; a mixed basis makes the month-end balance "unverified".

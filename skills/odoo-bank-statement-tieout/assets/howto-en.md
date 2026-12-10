@@ -15,7 +15,7 @@ One sheet per bank. Status column:
   Cancelled = entry cancelled in Odoo; no effect on the ledger.
   Review = fits none of the above; look at it in Odoo.
 
-Column "On statement file": Yes = the line is in the bank's file; No = the line is in Odoo but not in the bank's file (for example a payment typed by hand as a bank line). Check the "No" lines first.
+Column "On statement file": Yes = the line is in the bank's file; No = the line is in Odoo but not in the bank's file (for example a payment typed by hand as a bank line). Check the "No" lines first. Ambiguous = same date and amount appear a different number of times in Odoo and the bank's file. Not covered = the bank's file does not cover that date; ask for the file before judging the line.
 
 Links: Prod URL opens the entry on production; Local URL opens the local copy (same id, because the copy is a restore of the production dump).
 

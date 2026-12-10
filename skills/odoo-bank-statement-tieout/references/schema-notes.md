@@ -17,8 +17,8 @@ With a matching restore, read through the ORM in the approved company context (`
 |---|---|---|
 | `account_bank_statement_line` | `id`, `move_id`, `amount`, `payment_ref`, `is_reconciled`, `company_id` | journal and date come from the move |
 | `account_move` | `id`, `name`, `ref`, `date`, `state`, `journal_id`, `move_type`, `company_id` | `state = 'cancel'` for cancelled entries |
-| `account_move_line` | `move_id`, `account_id`, `balance`, `amount_currency`, `currency_id`, `amount_residual`, `reconciled`, `parent_state`, `partner_id`, `name` | `parent_state = 'posted'` for ledger sums |
-| `account_partial_reconcile` | `debit_move_id`, `credit_move_id`, `amount` | follow both sides |
+| `account_move_line` | `move_id`, `account_id`, `balance`, `amount_currency`, `currency_id`, `amount_residual`, `amount_residual_currency`, `reconciled`, `parent_state`, `partner_id`, `name` | `parent_state = 'posted'` for ledger sums |
+| `account_partial_reconcile` | `debit_move_id`, `credit_move_id`, `amount`, `debit_amount_currency`, `credit_amount_currency` | follow both sides; check company and line-currency residuals on each side, rounded to each currency |
 | `account_journal` | `id`, `code`, `company_id`, `default_account_id`, `suspense_account_id`, `currency_id` | |
 | `account_account` | `id`, `account_type` and the code (below) | |
 

@@ -46,6 +46,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 ## Required inputs
 
 - Odoo version and edition (`odoo-context-discovery`).
+- Approved exports, or an isolated restore prepared as in workflow step 2.
 - Identity of the target database: company (and its root company), journals, highest move id. Compare them with what the user calls production before trusting any read; a connector named "prod" can point at another database.
 - Per journal: the bank's statement files for the whole period plus one month after, with opening and closing balances, and the journal currency.
 - The company's clearing accounts by role: suspense, outstanding receipts, outstanding payments, internal transfer, cash-without-statement. The user names them; never guess.
@@ -55,7 +56,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 
 0. **Standard first.** Check what Odoo already shows on the target version: statement balances and their warnings, the bank reconciliation view, journal item exports filtered by journal and period. Use them when they answer the question; build a custom extraction only for what they cannot give (line-by-line comparison with the bank file, status per line), and say why.
 1. **Discover and confirm identity.** Version, edition, company, journals, clearing accounts, currencies. Write unknowns down as questions.
-2. **Get a faithful copy.** Ask before touching production in any way, a dump included. Restore it as a new database on a core and addon set that matches production, so record ids are equal. When the schema does not match, read with plain SQL from the verified schema instead of the ORM; do not run module upgrades on the copy to make it load.
+2. **Get a faithful copy as input.** The input is either approved exports or an isolated restore of a production dump, prepared outside this skill (`odoo-deployment-operations`) after the user's explicit yes: a new database on a core and addon set that matches production, with outgoing mail, crons and integrations disabled before any Odoo process starts on it. If neither exists, ask for it and stop at evidence collection. Read the restore through `odoo shell` or SQL only, never by running the web server against it. When the schema does not match, read with plain SQL from the verified schema; do not run module upgrades to make it load.
 3. **Normalize bank evidence.** One table per journal; each file must pass `opening + movements = closing` before use. Method: `references/tie-out-method.md`.
 4. **Classify every statement line.** Matched, Matched (partial), Transfer, Transfer open, Receipt unmatched, Suspense, Cancelled, Review. Rules: `references/classification-rules.md`.
 5. **Run the checks, reported separately.**

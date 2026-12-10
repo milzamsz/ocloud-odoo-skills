@@ -1,4 +1,5 @@
 # Bank A account 001 statement export
+# Statement period,2025-02-01,2025-02-28
 # Opening balance,1000.00
 # Closing balance,4820.00
 date,reference,description,debit,credit,balance

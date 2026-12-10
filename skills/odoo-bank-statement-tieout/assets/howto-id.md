@@ -15,7 +15,7 @@ Satu sheet per bank. Kolom Status:
   Cancelled = entri dibatalkan di Odoo, tidak berpengaruh ke buku besar.
   Review = tidak cocok dengan pola di atas; periksa langsung di Odoo.
 
-Kolom "On statement file": Yes = baris ada di file bank; No = baris ada di Odoo tetapi tidak ada di file bank (misalnya pembayaran yang diketik manual sebagai baris bank). Periksa baris "No" lebih dulu.
+Kolom "On statement file": Yes = baris ada di file bank; No = baris ada di Odoo tetapi tidak ada di file bank (misalnya pembayaran yang diketik manual sebagai baris bank). Periksa baris "No" lebih dulu. Ambiguous = tanggal dan nominal yang sama muncul dengan jumlah berbeda di Odoo dan di file bank. Not covered = file bank tidak mencakup tanggal itu; minta filenya sebelum menilai baris tersebut.
 
 Link: Prod URL membuka entri di produksi; Local URL membuka salinan lokal (id sama, karena salinan lokal adalah restore dari dump produksi).
 
