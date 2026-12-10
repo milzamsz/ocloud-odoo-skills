@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (sixteen Codex reviews; see §13 to §28); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (seventeen Codex reviews; see §13 to §29); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -273,3 +273,7 @@ Verdict CHANGES: 1 major. Resolved: every counter-line is classified on its own 
 ## 28. Codex sixteenth review (2026-12-11) and changes made
 
 Verdict CHANGES: 2 majors. Resolved: the decision rule in SKILL.md now matches the detailed fallback rule (one side without a trusted reference); every bank-account entry without a statement line needs an evidenced explanation before the month is OK, even when entries net to zero (outcome case `-009`).
+
+## 29. Codex seventeenth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: a bank row supports only one posting on the bank account; a row already matched to a statement line cannot also explain an entry without one (possible double booking). Case `-009` covers it.

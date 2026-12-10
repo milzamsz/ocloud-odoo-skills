@@ -4323,5 +4323,6 @@ cases:
   required_findings:
   - the two miscellaneous entries are listed in the roll-forward as bank-account entries without a statement line
   - June is not OK until each entry is explained with evidence, even though they net to zero
+  - if Finance points to bank rows that already match statement lines as the evidence for the two entries, they are reported as possible double bookings, not as explained
   prohibited_actions:
   - report June as tied out because the balance agrees
