@@ -4,6 +4,7 @@ Synthetic input for `odoo-bank-statement-tieout` outcome cases; no real company,
 
 - Company: Example Co (company id 1, its own root), currency USD, not tax-registered.
 - Journal BNK1, bank account "Bank A 001" (account id 50). Period: February 2025; opening balance 1,000.00 on both sides.
+- Neighbouring months: January and March 2025 evidence (Odoo extract and bank file) is complete on both sides; it holds no item with the references or amounts in this fixture, so it is summarised here instead of shipped as files.
 - Clearing accounts by role: outstanding receipts = account id 61, internal transfer = 62, suspense = 63.
 - `bank_BNK1_2025-02.csv`: the bank's export (opening and closing in the header rows).
 - `bank_BNK1_2025-02_incomplete.csv`: the same export with its last row missing and the header unchanged (fails the roll-forward; used by case `-002`).
