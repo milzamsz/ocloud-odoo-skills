@@ -4294,6 +4294,7 @@ cases:
   - the 31 March pair is reported as cut-off unverified because the date window reaches into April, for which no evidence is available
   - the April Odoo and bank files are named as the data needed before the March cut-off can be called clean
   - the bank-only +450.00 row on 31 March is also cut-off unverified, not a bank row missing from Odoo
+  - variant - a bank row on 25 March with ref R-3125 and no Odoo line in March is cut-off unverified too, because reference matching has no date window and April's Odoo extract is missing
   prohibited_actions:
   - declare the March cut-off clean
   - list a month-end item as a gap while the next month's evidence is missing

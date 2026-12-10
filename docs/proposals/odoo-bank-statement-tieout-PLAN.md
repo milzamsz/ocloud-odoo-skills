@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (nineteen Codex reviews; see §13 to §31); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (twenty Codex reviews; see §13 to §32); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -285,3 +285,7 @@ Verdict CHANGES: 1 major. Resolved: in clusters with more than one item per side
 ## 31. Codex nineteenth review (2026-12-11) and changes made
 
 Verdict CHANGES: 1 major. Resolved with a general rule instead of another special case: every date-and-amount pair is checked against its labels; labels that point to different counterparties or transactions, or an Odoo label that repeats a transaction already paired by reference, make the pair "ambiguous (label mismatch)". Case `-010` has the one-reference variant.
+
+## 32. Codex twentieth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: unpaired items with a trusted reference are "cut-off unverified" anywhere in the period while the other side's neighbouring-month evidence is missing, because reference matching has no date window. Case `-006` has the variant.
