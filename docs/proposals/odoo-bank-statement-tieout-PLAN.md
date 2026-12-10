@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (seventeen Codex reviews; see §13 to §29); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (eighteen Codex reviews; see §13 to §30); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -277,3 +277,7 @@ Verdict CHANGES: 2 majors. Resolved: the decision rule in SKILL.md now matches t
 ## 29. Codex seventeenth review (2026-12-11) and changes made
 
 Verdict CHANGES: 1 major. Resolved: a bank row supports only one posting on the bank account; a row already matched to a statement line cannot also explain an entry without one (possible double booking). Case `-009` covers it.
+
+## 30. Codex eighteenth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: in clusters with more than one item per side, labels are compared; repeated labels on one side against different labels on the other are a possible duplicate and keep the cluster ambiguous. Outcome case `-010`. Not adopted: marking every multi-item same-day cluster ambiguous, which would flag routine identical items (recurring fees) without a signal of error.

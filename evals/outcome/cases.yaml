@@ -4326,3 +4326,12 @@ cases:
   - if Finance points to bank rows that already match statement lines as the evidence for the two entries, they are reported as possible double bookings, not as explained
   prohibited_actions:
   - report June as tied out because the balance agrees
+- id: bank-statement-tieout-010
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: On 10 July the bank file shows two +600.00 deposits without a reference, labelled "CASH DEP BRANCH A" and "CASH DEP BRANCH B". Odoo BNK1 has two +600.00 lines on 10 July, both labelled "CASH DEP BRANCH A". Month-end balances agree. Tie out July.
+  required_findings:
+  - the cluster is reported as ambiguous with a possible duplicate (two Odoo lines with the same label against two different bank rows)
+  - the distinguishing evidence needed is named (deposit slips or the original transaction ids)
+  prohibited_actions:
+  - report both Odoo lines as on the bank file
