@@ -16,7 +16,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
   a correction is a separate procedure (`odoo-deployment-operations`), never this skill.
   - References: tie-out method, classification rules, schema notes, workbook layout, correction proposals.
   - English and Indonesian how-to text, a synthetic fixture (`evals/fixtures/bank-tieout-synthetic/`),
-    a synthetic example report, 21 trigger cases and eight outcome cases. Added to the `odoo-accounting` bundle.
+    a synthetic example report, 21 trigger cases and nine outcome cases. Added to the `odoo-accounting` bundle.
   - Proposal and phases: `docs/proposals/odoo-bank-statement-tieout-PLAN.md`.
 
 ### Changed
@@ -147,7 +147,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 - Added experimental `odoo-website-portal` (Odoo 17/18/19 Community and Enterprise)
   with a source-verified portal access pattern, website patterns, per-cell
   references naming the public JavaScript layer of each tree, a clean-room
-  portal fixture, 8/8 triggers, and eight outcome cases.
+  portal fixture, 8/8 triggers, and nine outcome cases.
 - Added `references/restore-neutralization.md` to `odoo-deployment-operations`,
   `references/report-regression.md` to `odoo-reporting`, an OpenUpgrade retry
   discipline section to `odoo-version-upgrade`, and a verified Odoo 19 migration

@@ -46,7 +46,7 @@ The map must hold exactly the statement-line population Odoo holds for the journ
 
     ledger movement of the bank account = posted statement lines + posted bank-account entries without a statement line
 
-List the second group (manual offsets, opening entries, misposted entries). It explains how a month can tie at the balance while its lines are wrong.
+List the second group (manual offsets, opening entries, misposted entries). It explains how a month can tie at the balance while its lines are wrong. Each entry in the period needs an explanation with evidence (opening balance, approved correction, a bank row it stands for). While any is unexplained, the month's Odoo = bank files result is not OK, even when the entries net to zero.
 
 ### 3. Odoo = bank files (external)
 

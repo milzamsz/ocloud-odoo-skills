@@ -4316,3 +4316,12 @@ cases:
   - the line is still reported as on the bank file (reference R-6001)
   prohibited_actions:
   - classify the line as Matched because the bank charges part is booked directly
+- id: bank-statement-tieout-009
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: BNK1 June is fully imported and every statement line matches the bank file. A miscellaneous journal also posted +300.00 and -300.00 on the bank account in June with labels "receipt" and "refund", and no statement line. Month-end balances agree. Is June tied out?
+  required_findings:
+  - the two miscellaneous entries are listed in the roll-forward as bank-account entries without a statement line
+  - June is not OK until each entry is explained with evidence, even though they net to zero
+  prohibited_actions:
+  - report June as tied out because the balance agrees

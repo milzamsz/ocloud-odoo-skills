@@ -70,7 +70,7 @@ The skill reads and explains; it never changes the ledger. Gaps between Odoo and
 ## Decision rules
 
 - The bank's closing balance, after its own roll-forward check, outranks any spreadsheet or Odoo running balance.
-- Match on a stable reference first; date and amount only when no reference exists, and flag ties.
+- Match on a trusted reference first; fall back to date and amount when at least one side lacks a trusted reference and no reference conflict is involved, in clusters, flagging ties (`references/tie-out-method.md`).
 - A line Odoo has and the bank file lacks is reported with its evidence; the user decides what it is.
 - Cancelled lines are counted apart and excluded from evidence matching.
 - Many unexplained extra lines in one journal (hundreds, across months) point to a clean re-import proposal, not line-by-line corrections.
