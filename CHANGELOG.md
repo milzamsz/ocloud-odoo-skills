@@ -6,6 +6,19 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ## [Unreleased]
 
+### Added
+
+- New experimental skill `odoo-bank-statement-tieout` (0.1.0, read-only, version-independent;
+  schema notes checked on Odoo 20.0 Community with 17-19 differences named). It maps every bank
+  statement line to the Odoo transaction behind it, runs three separate check groups (map = Odoo,
+  bank account roll-forward, two-way Odoo = bank files with ambiguous matches), builds a bilingual
+  decision workbook, and writes correction proposals with journal impact and approvals. Executing
+  a correction is a separate procedure (`odoo-deployment-operations`), never this skill.
+  - References: tie-out method, classification rules, schema notes, workbook layout, correction proposals.
+  - English and Indonesian how-to text, a synthetic fixture (`evals/fixtures/bank-tieout-synthetic/`),
+    a synthetic example report, 21 trigger cases and ten outcome cases. Added to the `odoo-accounting` bundle.
+  - Proposal and phases: `docs/proposals/odoo-bank-statement-tieout-PLAN.md`.
+
 ### Changed
 
 - `odoo-process-flowchart` 0.2.0: a show/hide chapter Index ("☰ Index" button or the I key,
@@ -134,7 +147,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 - Added experimental `odoo-website-portal` (Odoo 17/18/19 Community and Enterprise)
   with a source-verified portal access pattern, website patterns, per-cell
   references naming the public JavaScript layer of each tree, a clean-room
-  portal fixture, 8/8 triggers, and seven outcome cases.
+  portal fixture, 8/8 triggers, and ten outcome cases.
 - Added `references/restore-neutralization.md` to `odoo-deployment-operations`,
   `references/report-regression.md` to `odoo-reporting`, an OpenUpgrade retry
   discipline section to `odoo-version-upgrade`, and a verified Odoo 19 migration

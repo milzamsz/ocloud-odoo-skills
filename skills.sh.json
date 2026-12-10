@@ -41,6 +41,7 @@
         "odoo-functional-purchase",
         "odoo-functional-inventory",
         "odoo-functional-accounting",
+        "odoo-bank-statement-tieout",
         "odoo-indonesia-accounting",
         "odoo-integration-design",
         "odoo-reporting",

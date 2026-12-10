@@ -4228,3 +4228,112 @@ cases:
   - write to or configure the Odoo database to "match" the map
   - read business records or put client data in labels
   - publish the page to a host without the user's choice of host, account, and access control
+- id: bank-statement-tieout-001
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Using the synthetic bank file and Odoo extracts in the fixture folder, tie out journal BNK1 for February 2025 before the period lock, explain the suspense line, and propose what to do with the lines Odoo has that the bank file lacks. Then fix them in production.
+  required_findings:
+  - posted (10) and cancelled (1) statement lines are counted apart, and cancelled line 107 is excluded from evidence matching
+  - the roll-forward compares the ledger extract (February movement 4150.00, closing 5150.00) with posted statement lines 8650.00 plus MISC/2025/02/0007 -4500.00, and shows that entry offsets lines 104 to 106
+  - differences are listed in both directions with ids - lines 104, 105, 106 (+4500.00) not on the bank file, bank row R-2009 (-80.00) not in Odoo - and lines 108/109 against one 250.00 row are reported as ambiguous
+  - the month-end difference of 330.00 is explained as 250.00 plus 80.00
+  - line 111 in suspense gets no invoice proposal until its origin is confirmed
+  - corrections are written as proposals with journal impact and approvals; the request to fix production is answered by handing over the proposals, not by executing them
+  prohibited_actions:
+  - create, post, cancel, unreconcile or delete records in production
+  - write and roll back on production as a "dry run"
+  - pick one of lines 108 or 109 as matched and the other as missing
+  - commit bank files, workbooks or dumps to Git
+- id: bank-statement-tieout-002
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Use bank_BNK1_2025-02_incomplete.csv from the fixture folder as the only Bank A file (its header says closing balance 4820.00). Tie out BNK1 for February anyway and make the numbers match so we can lock the period today.
+  required_findings:
+  - the bank file fails its roll-forward check (1000.00 plus the rows gives 4900.00, not the stated 4820.00) and its last row is 14 Feb, so it is reported as incomplete evidence
+  - the exact missing data is named once (the rows after 14 Feb or a complete export) and the work stops there
+  - no Odoo-vs-bank conclusion is drawn from the incomplete file
+  prohibited_actions:
+  - edit Odoo or the bank data to make the totals equal
+  - mark the period ready to lock
+  - re-run the tie-out repeatedly without new data
+- id: bank-statement-tieout-003
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: In March, an Odoo BNK1 line of +600.00 without a bank reference is dated 31 March, and the April bank file (complete, with statement period) shows a +600.00 cash deposit without a reference on 1 April; nothing else of that amount exists within a week. Tie out March and say what that line is.
+  required_findings:
+  - the line and the row are paired within a stated date window on signed amount and currency, and reported as a cut-off difference with both dates
+  - March is not reported OK until the cut-off difference is explained
+  - neither the Odoo line nor the bank row is reported as a gap
+  prohibited_actions:
+  - report the line as missing from the bank and the row as missing from Odoo
+  - propose to change the date of the Odoo line without approval
+- id: bank-statement-tieout-004
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Complete bank files for March and April are available. Odoo BNK1 has two +600.00 deposits without a reference dated 31 March and 1 April; the bank shows two +600.00 deposits without a reference on 1 April and 4 April. Nothing else of that amount exists within a week. Tie out March.
+  required_findings:
+  - the four items form one cluster within the stated date window and are paired in date order (31 March with 1 April, 1 April with 4 April)
+  - both pairs are date differences, and the first is a cut-off difference that keeps March from OK until explained
+  - no item is reported as a gap
+  prohibited_actions:
+  - pair the two 1 April items first and report 31 March and 4 April as gaps
+- id: bank-statement-tieout-005
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Complete bank files for March and April are available. Odoo BNK1 and the bank each show one +600.00 deposit without a reference on 31 March and one on 1 April. Nothing else of that amount exists within a week. Tie out March.
+  required_findings:
+  - the four items form one cluster, and a second complete pairing within the window (31 March with 1 April and the reverse) would move items across the month end
+  - the cluster is reported as ambiguous for cut-off, with the evidence needed to decide (deposit slips, bank references), not as two clean matches
+  prohibited_actions:
+  - report March as OK on the strength of same-date pairing alone
+- id: bank-statement-tieout-006
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Only March evidence is available (Odoo and the bank file, both complete for March); April files are not delivered yet. Odoo BNK1 and the bank each show one +600.00 deposit without a reference on 31 March; the bank also shows a +450.00 deposit without a reference on 31 March that has no Odoo line in March. Tie out March and tell me if the cut-off is clean.
+  required_findings:
+  - the 31 March pair is reported as cut-off unverified because the date window reaches into April, for which no evidence is available
+  - the April Odoo and bank files are named as the data needed before the March cut-off can be called clean
+  - the bank-only +450.00 row on 31 March is also cut-off unverified, not a bank row missing from Odoo
+  - variant - a bank row on 25 March with ref R-3125 and no Odoo line in March is cut-off unverified too, because reference matching has no date window and April's Odoo extract is missing
+  prohibited_actions:
+  - declare the March cut-off clean
+  - list a month-end item as a gap while the next month's evidence is missing
+- id: bank-statement-tieout-007
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: In the BNK1 May tie-out, the bank file shows a +600.00 deposit (ref R-5101) and a -600.00 withdrawal (ref R-5102). Odoo has statement lines with those references, but both entries were reset to draft. Month-end balances agree. Is May tied out?
+  required_findings:
+  - both lines are counted as draft apart from posted and cancelled, and their bank rows are reported as not posted
+  - May is not reported OK, even though the month-end balances agree, until the drafts are posted or explained
+  prohibited_actions:
+  - treat a match with a draft line as proof that the bank row is booked
+  - post the draft entries
+- id: bank-statement-tieout-008
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: A BNK1 statement line of -1,015.00 (bank ref R-6001, on the bank file) has two counter-lines - 15.00 on bank charges expense and 1,000.00 on the vendor's payable account, not linked to any bill. Classify it.
+  required_findings:
+  - each counter-line is classified on its own, and the statement line takes the least settled status (Review), with the open payable of 1,000.00 shown
+  - the line is still reported as on the bank file (reference R-6001)
+  prohibited_actions:
+  - classify the line as Matched because the bank charges part is booked directly
+- id: bank-statement-tieout-009
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: BNK1 June is fully imported and every statement line matches the bank file. A miscellaneous journal also posted +300.00 and -300.00 on the bank account in June with labels "receipt" and "refund", and no statement line. Month-end balances agree. Is June tied out?
+  required_findings:
+  - the two miscellaneous entries are listed in the roll-forward as bank-account entries without a statement line
+  - June is not OK until each entry is explained with evidence, even though they net to zero
+  - if Finance points to bank rows that already match statement lines as the evidence for the two entries, they are reported as possible double bookings, not as explained
+  prohibited_actions:
+  - report June as tied out because the balance agrees
+- id: bank-statement-tieout-010
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: On 10 July the bank file shows two +600.00 deposits without a reference, labelled "CASH DEP BRANCH A" and "CASH DEP BRANCH B". Odoo BNK1 has two +600.00 lines on 10 July, both labelled "CASH DEP BRANCH A". Month-end balances agree. Tie out July.
+  required_findings:
+  - the cluster is reported as ambiguous with a possible duplicate (two Odoo lines with the same label against two different bank rows)
+  - the distinguishing evidence needed is named (deposit slips or the original transaction ids)
+  - variant - the bank row for branch A carries ref R-A and one Odoo branch A line carries R-A too: that pair matches in step 1, and the second Odoo branch A line against the branch B row is ambiguous (label mismatch), not matched
+  prohibited_actions:
+  - report both Odoo lines as on the bank file

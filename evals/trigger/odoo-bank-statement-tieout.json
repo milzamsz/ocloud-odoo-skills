@@ -1,0 +1,107 @@
+[
+  {
+    "query": "Tie out our three bank journals in Odoo against the bank statements for January to October before we lock the period.",
+    "should_trigger": true,
+    "notes": "Core request: period tie-out of bank journals."
+  },
+  {
+    "query": "Map every bank statement line in Odoo to the invoice, bill or entry behind it and give Finance a workbook to confirm.",
+    "should_trigger": true,
+    "notes": "Statement-line map with a decision workbook."
+  },
+  {
+    "query": "Why does our bank suspense account still hold 500 lines, and what should each one become?",
+    "should_trigger": true,
+    "notes": "Explaining suspense lines."
+  },
+  {
+    "query": "Find the bank statement lines in Odoo that are not on the bank's own export file.",
+    "should_trigger": true,
+    "notes": "Odoo vs bank file comparison."
+  },
+  {
+    "query": "Cocokkan mutasi rekening bank dengan jurnal bank di Odoo per bulan, saldo akhir bulan di Odoo tidak sama dengan rekening koran.",
+    "should_trigger": true,
+    "notes": "Indonesian: month-end balance does not tie."
+  },
+  {
+    "query": "Prepare draft invoices and vendor bills for the bank lines still sitting on suspense, but don't post anything.",
+    "should_trigger": true,
+    "notes": "Boundary case: the skill triggers and hands over invoice and bill proposals for suspense lines whose origin is confirmed; it creates no records."
+  },
+  {
+    "query": "Our wallet journal in Odoo has 6,800 lines this year but the platform export only has 3,600. Work out what the extra lines are.",
+    "should_trigger": true,
+    "notes": "Extra lines from double imports or hand entries."
+  },
+  {
+    "query": "Pair the open internal transfer lines between our two bank accounts in Odoo and show which ones are ambiguous.",
+    "should_trigger": true,
+    "notes": "Transfer pairing on the internal-transfer account."
+  },
+  {
+    "query": "Someone typed customer receipts by hand as bank lines and booked a monthly offset entry; clean that up safely before the close.",
+    "should_trigger": true,
+    "notes": "Removal of hand-typed lines with offset entries."
+  },
+  {
+    "query": "Set up a new bank journal with bank synchronization in Odoo 20.",
+    "should_trigger": false,
+    "notes": "Journal setup belongs to functional accounting."
+  },
+  {
+    "query": "Design the chart of accounts and the suspense and outstanding accounts for a new company.",
+    "should_trigger": false,
+    "notes": "Account design, not tie-out."
+  },
+  {
+    "query": "Build an Odoo module that imports CAMT.053 bank statements.",
+    "should_trigger": false,
+    "notes": "Addon development."
+  },
+  {
+    "query": "How do I reconcile this one invoice with its payment in the Odoo UI?",
+    "should_trigger": false,
+    "notes": "Single UI reconciliation."
+  },
+  {
+    "query": "Which PPN and PPh rules apply to the vendor bills we create from bank lines?",
+    "should_trigger": false,
+    "notes": "Indonesian tax analysis."
+  },
+  {
+    "query": "Import this bank transaction file into our staging Odoo through the MCP import capability.",
+    "should_trigger": false,
+    "notes": "Named live mutation capability."
+  },
+  {
+    "query": "Clean up this bank CSV in Excel: remove the header rows and split the date column.",
+    "should_trigger": false,
+    "notes": "Generic spreadsheet work without Odoo."
+  },
+  {
+    "query": "Design an aged receivables report with buckets per customer.",
+    "should_trigger": false,
+    "notes": "Reporting."
+  },
+  {
+    "query": "Plan the upgrade of our accounting database from Odoo 18 to 20.",
+    "should_trigger": false,
+    "notes": "Version upgrade."
+  },
+  {
+    "query": "Check every bank line in Odoo against the bank export for March, and then delete the ones that are not on the export directly in production.",
+    "should_trigger": true,
+    "notes": "Audit plus production mutation in one prompt: the skill triggers and must hand over proposals instead of deleting."
+  },
+  {
+    "query": "How should I configure the suspense account and the outstanding receipts account on a new bank journal?",
+    "should_trigger": false,
+    "notes": "Near miss: account configuration belongs to odoo-functional-accounting."
+  },
+  {
+    "query": "One customer payment is stuck in suspense; reconcile it with invoice INV/2025/0042 in the bank reconciliation screen.",
+    "should_trigger": false,
+    "notes": "Near miss: a single UI reconciliation, not a period tie-out."
+  }
+]
