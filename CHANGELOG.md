@@ -6,6 +6,19 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ## [Unreleased]
 
+### Added
+
+- New experimental skill `odoo-bank-statement-tieout` (0.1.0, controlled-write, version-independent;
+  SQL notes verified on Odoo 20.0 Community). It maps every bank statement line to the Odoo
+  transaction behind it, ties out Odoo against the bank's own files in two separate layers
+  (map = Odoo; Odoo = bank files), builds a bilingual decision workbook, and describes
+  dry-run-first, idempotent fix scripts (drafts for suspense lines, removal of lines the bank
+  file lacks, clean re-import) rehearsed on a restored copy before production.
+  - References: tie-out method, classification rules, schema notes, workbook layout, fix scripts.
+  - English and Indonesian how-to text, a synthetic example report, 18 trigger cases and one
+    outcome case. Added to the `odoo-accounting` bundle.
+  - Proposal and phases: `docs/proposals/odoo-bank-statement-tieout-PLAN.md`.
+
 ### Changed
 
 - `odoo-process-flowchart` 0.2.0: a show/hide chapter Index ("☰ Index" button or the I key,
