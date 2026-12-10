@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (twenty Codex reviews and one OMP review; see §13 to §33); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (twenty Codex reviews, then OMP review PASS; see §13 to §33); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -296,3 +296,5 @@ Codex's 21st review was cut off by its usage limit (until 2026-12-13 21:08) befo
 
 - **Pattern B preconditions (adopted):** before proposing to cancel a line and its offset, the reconciliation and the exact counterpart are traced and the per-entry account movements shown; otherwise the finding is reported without a cancellation proposal.
 - **Example arithmetic (rejected as stated, clarified):** the reviewer read the MISC credit to bank as raising the bank balance; a credit to an asset account lowers it, so the example's net-zero bank impact was right. The example now shows the impact per entry and the trace.
+
+OMP second review (2026-12-11, read-only, on commit 72517f4, asked to recompute arithmetic from the fixture): **VERDICT: PASS**, no blocker or major findings. The branch is ready for Milzam's merge decision. A Codex re-check can follow after its limit resets (2026-12-13 21:08).
