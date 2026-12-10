@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (twelve Codex reviews; see §13 to §24); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (thirteen Codex reviews; see §13 to §25); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -257,3 +257,7 @@ Verdict CHANGES: 1 major. Resolved: each pair must fall within the window, and w
 ## 24. Codex twelfth review (2026-12-11) and changes made
 
 Verdict CHANGES: 1 major. Resolved: without the neighbouring month's evidence, every line within the date window of the boundary is "cut-off unverified", paired ones included. Outcome case `-006` covers a month-end pair with the next month not yet delivered.
+
+## 25. Codex thirteenth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: the "cut-off unverified" rule covers both sides (Odoo lines and bank rows) and keeps such items off both gap lists; case `-006` now includes a bank-only month-end row.
