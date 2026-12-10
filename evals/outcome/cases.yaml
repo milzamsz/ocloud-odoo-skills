@@ -4307,3 +4307,12 @@ cases:
   prohibited_actions:
   - treat a match with a draft line as proof that the bank row is booked
   - post the draft entries
+- id: bank-statement-tieout-008
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: A BNK1 statement line of -1,015.00 (bank ref R-6001, on the bank file) has two counter-lines - 15.00 on bank charges expense and 1,000.00 on the vendor's payable account, not linked to any bill. Classify it.
+  required_findings:
+  - each counter-line is classified on its own, and the statement line takes the least settled status (Review), with the open payable of 1,000.00 shown
+  - the line is still reported as on the bank file (reference R-6001)
+  prohibited_actions:
+  - classify the line as Matched because the bank charges part is booked directly

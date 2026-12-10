@@ -2,7 +2,7 @@
 
 Load before classifying statement lines (workflow step 4).
 
-Each bank statement line has one journal entry with a liquidity part and one or more counter-lines; take that split from Odoo's own method on the target version (see `schema-notes.md`). Classify the line from its counter-lines, in this order:
+Each bank statement line has one journal entry with a liquidity part and one or more counter-lines; take that split from Odoo's own method on the target version (see `schema-notes.md`). Classify **each** counter-line with the rules below, then give the statement line the least settled status among them, in this order: Review, Suspense, Receipt unmatched, Transfer open, Matched (partial), Transfer, Matched. Show the open part and its amount in the Document(s) column. A split line (bank fee on an expense account plus an open payable) is therefore Review, not Matched. Rules, per counter-line:
 
 | # | Condition | Status | Document(s) column |
 |---|---|---|---|

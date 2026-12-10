@@ -1,6 +1,6 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built and revised after the Codex review of 2026-12-10 (fourteen Codex reviews; see §13 to §26); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (fifteen Codex reviews; see §13 to §27); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
 Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
@@ -265,3 +265,7 @@ Verdict CHANGES: 1 major. Resolved: the "cut-off unverified" rule covers both si
 ## 26. Codex fourteenth review (2026-12-11) and changes made
 
 Verdict CHANGES: 1 major. Resolved: draft statement lines are counted apart; a bank row that pairs only with a draft line is "not posted", and the month is not OK until drafts are posted or explained. Outcome case `-007` covers two offsetting drafts.
+
+## 27. Codex fifteenth review (2026-12-11) and changes made
+
+Verdict CHANGES: 1 major. Resolved: every counter-line is classified on its own and the statement line takes the least settled status, with the open part shown. Outcome case `-008` covers a vendor payment split with a bank fee.
