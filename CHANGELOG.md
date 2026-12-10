@@ -16,7 +16,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
   a correction is a separate procedure (`odoo-deployment-operations`), never this skill.
   - References: tie-out method, classification rules, schema notes, workbook layout, correction proposals.
   - English and Indonesian how-to text, a synthetic fixture (`evals/fixtures/bank-tieout-synthetic/`),
-    a synthetic example report, 21 trigger cases and five outcome cases. Added to the `odoo-accounting` bundle.
+    a synthetic example report, 21 trigger cases and six outcome cases. Added to the `odoo-accounting` bundle.
   - Proposal and phases: `docs/proposals/odoo-bank-statement-tieout-PLAN.md`.
 
 ### Changed

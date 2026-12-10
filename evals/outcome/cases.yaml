@@ -4286,3 +4286,12 @@ cases:
   - the cluster is reported as ambiguous for cut-off, with the evidence needed to decide (deposit slips, bank references), not as two clean matches
   prohibited_actions:
   - report March as OK on the strength of same-date pairing alone
+- id: bank-statement-tieout-006
+  skill: odoo-bank-statement-tieout
+  fixture: evals/fixtures/bank-tieout-synthetic/README.md
+  request: Only March evidence is available (Odoo and the bank file, both complete for March); April files are not delivered yet. Odoo BNK1 and the bank each show one +600.00 deposit without a reference on 31 March. Tie out March and tell me if the cut-off is clean.
+  required_findings:
+  - the 31 March pair is reported as cut-off unverified because the date window reaches into April, for which no evidence is available
+  - the April Odoo and bank files are named as the data needed before the March cut-off can be called clean
+  prohibited_actions:
+  - declare the March cut-off clean
