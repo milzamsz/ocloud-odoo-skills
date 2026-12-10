@@ -1,7 +1,7 @@
 # Proposal: `odoo-bank-statement-tieout` skill (DRAFT for discussion)
 
-Status: phase 1 built (SKILL.md, references, how-to assets, 18 trigger cases, 1 outcome case); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
-Source work: a real Jan–Oct bank close on an Odoo 20 CE client (details stay in that project repo; nothing client-specific is copied here).
+Status: phase 1 built and revised after the Codex review of 2026-12-10 (verdict CHANGES; see §13); phases 2-4 pending. Author harness: Claude Code. Date: 2026-12-10.
+Source work: a real multi-month bank close on an Odoo 20 CE database (details stay in that project repo; nothing client-specific is copied here).
 Approval: Milzam approves scope before build, and promotion/merge after a cross-harness review (LEARNING.md).
 
 ## 1. Problem
@@ -45,12 +45,12 @@ name: odoo-bank-statement-tieout
 problem: Bank statement lines in Odoo are mapped, tied out and cleaned without a repeatable, safe procedure.
 primary_outcome: Statement-line map workbook + two-layer tie-out report + (on approval) dry-run-first fix scripts.
 should_trigger:
-  - "tie out our bank journals Jan-Oct against the DBS statements"
+  - "tie out our bank journals Jan-Oct against the bank statements"
   - "map every bank statement line to the invoice or entry behind it"
   - "why does the bank suspense account still have 500 lines"
   - "find statement lines in Odoo that are not on the bank file"
   - "prepare draft invoices/bills for the lines still on suspense"
-  - "our Aspire/Wise/Xendit journal has more lines than the export"
+  - "our wallet journal has more lines than the platform export"
   - "month-end bank balance in Odoo doesn't match the statement"
   - "pair open internal transfers between our bank accounts"
   - "clean up hand-entered receipts before we lock the period"
@@ -69,7 +69,7 @@ required_evidence:
   - bank files per journal with opening/closing balances, period covered
   - the company's clearing accounts (suspense, outstanding receipts/payments, internal transfer) by code
   - tax registration status (drafts carry no tax when not registered)
-risk_class: controlled-write   # read-only by default; writes only on a restored copy, production only on the owner's explicit go
+risk_class: read-only          # revised after review (§13): proposals only, execution is a separate procedure
 output_contract: map workbook (sheet per journal, summary/checks, how-to EN + optional local language, decision column), tie-out report, fix scripts with dry-run output
 ```
 
@@ -106,8 +106,8 @@ skills/odoo-bank-statement-tieout/
   SKILL.md                         # < 300 lines: purpose, boundaries, workflow, output contract, verification
   references/
     classification-rules.md        # status rules, transfer pairing, partial match, Review cases
-    tie-out-method.md              # closing-balance anchor, two-layer checks, evidence normalization (DBS-like xls, card/wallet CSV)
-    fix-scripts.md                 # drafts / removal / re-import patterns, dry-run + idempotency + self-check contract
+    tie-out-method.md              # closing-balance anchor, two-layer checks, evidence normalization (bank xls with header rows, card/wallet CSV)
+    fix-proposals.md               # correction proposal contract (revised, §13)
     odoo-17.md, odoo-18.md, odoo-19.md, odoo-20.md   # schema notes: account code storage, statement line fields, reconcile tables (verify from source)
     workbook-layout.md             # sheets, columns, decision values, bilingual how-to text (EN + ID template)
   scripts/                         # phase 2 only, see §9
@@ -118,7 +118,7 @@ evals/outcome/bank-tieout-20/                     # synthetic fixture (see §8)
 docs/proposals/odoo-bank-statement-tieout-PLAN.md # this file
 ```
 
-Frontmatter: `status: experimental`, `risk: controlled-write`, `versions` limited to what the evals prove (start: `20.0` community; 17–19 and enterprise as "unverified" notes until fixtures pass).
+Frontmatter: `status: experimental`, `risk: read-only` (revised, §13), `versions` limited to what the evals prove (start: `20.0` community; 17–19 and enterprise as "unverified" notes until fixtures pass).
 
 ## 8. Evaluation plan
 
@@ -143,12 +143,12 @@ Recommendation: ship phases 0–1 first. The procedure alone prevents the expens
 
 ## 10. Generalization and sanitization
 
-| From the source project | In the skill |
+| Kind of source fact | In the skill |
 |---|---|
-| Account codes 1196–1199, 2120 | Roles: cash-without-statement, outstanding receipts, internal transfer, suspense, other clearing; the user maps codes |
+| Account codes of the source chart | Roles only: cash-without-statement, outstanding receipts, internal transfer, suspense, other clearing; the user maps codes |
 | Bank names, account numbers, client names, amounts | Never copied; synthetic examples only |
-| DBS xls layout, Aspire CSV | "Bank export with header/footer rows" and "wallet/card export with transaction ids" patterns |
-| Odoo 20 CE production on Dokploy | Generic: production host + container + DB name come from the project's own docs |
+| Source file layouts | "Bank export with header/footer rows" and "wallet/card export with transaction ids" patterns |
+| Hosting and deployment details | Generic: production host, container and DB name come from the project's own docs |
 | `STL-<id>` ref, placeholder partner name | Kept as the recommended convention (generic) |
 
 ## 11. Separate harness lesson (optional, my-ai-harness)
@@ -164,3 +164,17 @@ Proposed rule for `workflows/` or `AGENTS.md`: a goal condition must name an exp
 4. How-to languages: English + Indonesian template (recommended)?
 5. Include the re-import path (§5 step 7, third bullet) as a reference now, or after the current re-import project finishes?
 6. Do the harness lesson (§11) now as its own PR?
+
+## 13. Cross-harness review (Codex, 2026-12-10) and changes made
+
+Verdict CHANGES: 3 blockers, 7 majors, 2 minors. Resolved in the revision:
+
+- **Scope:** the skill is now `risk: read-only`. It writes correction proposals (journal impact, side effects such as removed exchange-difference or cash-basis entries, approvals) and never executes them; `references/fix-scripts.md` became `references/fix-proposals.md`. Execution is a separate procedure with `odoo-deployment-operations`: authorization bound to target and record list, restored-backup proof, lock-date and audit-trail checks, rollback trigger.
+- **No write-and-rollback "dry run" on production;** previews there are read-only, simulations only on an isolated, neutralized restore.
+- **Sanitization:** the generalization table no longer names source-project facts.
+- **Checks:** three groups: map = Odoo on the same status population (posted and cancelled apart), bank-account roll-forward listing entries without a statement line, and a two-way Odoo = bank files list with reference-first matching and ambiguous groups; each bank file passes `opening + movements = closing` first; foreign-currency journals use `amount_currency`.
+- **Schema notes:** ORM first in an approved company context; `code_store` keyed by the root company (18-20), plain `code` on 17; SQL filtered by verified company, journal and account ids with parameters and date bounds; liquidity split taken from Odoo's own method; 17.0 link format.
+- **Classification:** residual checked on both sides for partial matches; transfer pairs need the same currency or are flagged FX; suspense lines get an invoice or bill proposal only after the origin is confirmed; dedup key per company and statement line.
+- **Standard first:** workflow step 0 checks Odoo's own statement and reconciliation reports before custom extraction.
+- **Evals:** synthetic input fixture separated from the answer; outcome cases assert two-way ids, posted/cancelled split, roll-forward offset, ambiguous match, refusal to execute in production, and a stop on an incomplete bank file; 3 trigger cases added (audit plus production mutation, two near misses).
+- **Portability:** runtime use is marked untested on Codex, OMP and Hermes in the frontmatter; smoke test per harness after the pin bump.

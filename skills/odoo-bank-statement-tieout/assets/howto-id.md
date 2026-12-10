@@ -20,11 +20,11 @@ Kolom "On statement file": Yes = baris ada di file bank; No = baris ada di Odoo 
 Link: Prod URL membuka entri di produksi; Local URL membuka salinan lokal (id sama, karena salinan lokal adalah restore dari dump produksi).
 
 Yang diisi Finance: kolom DECISION pada baris yang butuh tindakan.
-  Confirm = draft atau usulan sudah benar. Change = benar sebagian: tulis perubahannya di Note (mitra, akun). Reject = salah, draft dihapus.
-  Draft: faktur untuk uang masuk, tagihan vendor untuk uang keluar. Mitra "<mitra placeholder>" berarti mitra belum diketahui: isi mitra yang benar di Odoo sebelum Confirm.
-  <Baris pajak: "Tidak ada pajak di draft mana pun; perusahaan belum terdaftar pajak." atau aturan pajak yang sudah dikonfirmasi.>
+  Confirm = usulan sudah benar. Change = benar sebagian: tulis perubahannya di Note (mitra, akun). Reject = salah, usulan dibatalkan.
+  Usulan untuk baris suspense: faktur untuk penjualan yang sudah dipastikan, tagihan vendor untuk pembelian yang sudah dipastikan; transfer, refund dan pinjaman punya usulan sendiri. Mitra "<mitra placeholder>" berarti mitra belum diketahui: sebutkan mitra yang benar sebelum Confirm.
+  <Baris pajak: "Tidak ada pajak di dokumen usulan mana pun; perusahaan belum terdaftar pajak." atau aturan pajak yang sudah dikonfirmasi.>
 
-Alur: Finance mengisi DECISION -> akuntan menyetujui -> pemilik memberi go untuk produksi -> baru draft diposting dan direkonsiliasi. Peta ini tidak memposting apa pun.
+Alur: Finance mengisi DECISION -> akuntan menyetujui -> pemilik mengizinkan produksi -> prosedur koreksi terpisah yang sudah disetujui menjalankan usulan yang dikonfirmasi. Peta ini tidak mengubah apa pun di Odoo.
 Peta ini hanya membaca data. Jalankan ulang setelah ada perubahan di Odoo; status dan link diperbarui.
 
-Pemeriksaan: sheet Summary memuat dua lapis. "Map = Odoo" harus OK semua. "Odoo = bank files" mencantumkan setiap GAP antara Odoo dan file bank; GAP adalah temuan yang perlu diselesaikan, bukan kesalahan workbook ini.
+Pemeriksaan: sheet Summary memuat tiga kelompok. "Map = Odoo" harus OK semua. "Roll-forward" mencantumkan entri bank tanpa baris mutasi. "Odoo = bank files" mencantumkan setiap GAP dua arah (ada di Odoo tapi tidak di file bank, ada di file bank tapi tidak di Odoo); GAP adalah temuan yang perlu diselesaikan, bukan kesalahan workbook ini.

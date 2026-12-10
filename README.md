@@ -65,7 +65,7 @@ OCloud Odoo Skills creates a controlled layer that is:
 | `odoo-functional-purchase` | Design procure-to-pay processes through vendor bill matching readiness. |
 | `odoo-functional-inventory` | Design warehouses, routes, stock documents, and valuation impact flags. |
 | `odoo-functional-accounting` | Design accounting controls, posting, reconciliation, and closing. |
-| `odoo-bank-statement-tieout` | Map every bank statement line to its Odoo transaction, tie out Odoo against the bank's files, and prepare dry-run-first fixes. |
+| `odoo-bank-statement-tieout` | Map every bank statement line to its Odoo transaction, tie out Odoo against the bank's files, and write correction proposals for approval (read-only). |
 | `odoo-indonesia-accounting` | Assess Indonesian localization with assumption-bound tax and PSAK analysis. |
 | `odoo-integration-design` | Design external-system boundaries, idempotency, and recovery contracts. |
 | `odoo-reporting` | Choose and design Odoo report mechanisms with access and performance controls. |

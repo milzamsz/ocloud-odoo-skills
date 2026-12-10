@@ -1,13 +1,13 @@
 ---
 name: odoo-bank-statement-tieout
-description: Use this skill when tying out Odoo bank or wallet journals against the bank's own statement files for a period - mapping every bank statement line to the invoice, bill, payment, transfer or entry behind it, finding lines Odoo has that the bank file does not (hand-typed or double-imported), explaining suspense, outstanding-receipt or internal-transfer balances, and preparing dry-run-first draft or removal fixes before a period lock. Do not use it to configure bank journals or synchronization, design a chart of accounts, build an import addon, reconcile a single document in the UI, or import one file through a live MCP capability.
+description: Use this skill when tying out Odoo bank or wallet journals against the bank's own statement files for a period - mapping every bank statement line to the invoice, bill, payment, transfer or entry behind it, finding lines Odoo has that the bank file does not (hand-typed or double-imported) and bank rows Odoo lacks, explaining suspense, outstanding-receipt or internal-transfer balances, and writing correction proposals for accountant and owner approval before a period lock. Do not use it to configure bank journals or synchronization, design a chart of accounts, build an import addon, reconcile a single document in the UI, or execute corrections in a live database.
 license: MIT
-compatibility: Hermes Agent and Agent Skills compatible clients. Procedure is version-independent; the SQL notes in references/schema-notes.md were verified on Odoo 20.0 Community only. Requires a restorable copy of the target database and the bank's statement files.
+compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; references/schema-notes.md was checked against Odoo 20.0 Community and lists what differs on 17 to 19. Needs a restorable copy of the target database or approved exports, plus the bank's statement files. Runtime use is untested on Codex, OMP and Hermes (static format only).
 metadata:
   version: "0.1.0"
   author: OCloud
   status: experimental
-  risk: controlled-write
+  risk: read-only
   odoo:
     versions: []
     editions: []
@@ -22,91 +22,91 @@ metadata:
 Produce, for one company, a set of bank / wallet journals and a period:
 
 1. a reviewable map of every statement line to the Odoo transaction behind it;
-2. a two-layer tie-out: the map equals Odoo, and Odoo equals the bank's files;
-3. only on explicit approval, dry-run-first fix scripts, rehearsed on a restored copy before production.
+2. a two-way tie-out: Odoo lines missing from the bank file, and bank rows missing from Odoo;
+3. correction proposals (what, why, journal impact, approvals needed), not their execution.
 
-The map explains the ledger; it never changes it. Gaps between Odoo and the bank are findings to report, not numbers to force to zero.
+The skill reads and explains; it never changes the ledger. Gaps between Odoo and the bank are findings, not numbers to force to zero.
 
 ## Use when
 
 - a period close needs proof that every bank journal ties to the bank, line by line and month by month;
 - a suspense, outstanding-receipt or internal-transfer account holds lines nobody can explain;
-- Odoo shows more lines than the bank export (double imports, hand-typed receipts, old migration lines);
-- Finance needs a workbook to decide, line by line, what each unmatched line is;
-- drafts (invoices, bills) must be prepared for unclassified lines, or wrong lines removed, before the lock.
+- Odoo shows more lines than the bank export (double imports, hand-typed receipts, old migration lines), or fewer;
+- Finance needs a workbook to decide, line by line, what each unmatched line is.
 
 ## Do not use when
 
 - setting up bank journals, payment methods or bank synchronization, or designing accounts: `odoo-functional-accounting`;
-- Indonesian tax treatment of the drafts: `odoo-indonesia-accounting`;
+- Indonesian tax treatment of proposed documents: `odoo-indonesia-accounting`;
 - building or fixing a statement import module: `odoo-addon-development`;
 - importing one file into development or staging through a named MCP capability: `odoo-live-mutation`;
+- executing an approved correction: write a separate procedure with `odoo-deployment-operations` (see `references/fix-proposals.md`);
 - a one-off reconciliation of a single invoice in the UI.
 
 ## Required inputs
 
-- Odoo version and edition (`odoo-context-discovery`). Schema details differ by version: read `references/schema-notes.md`.
-- Identity of the target database: company, journal codes, highest move id. Compare them with what the user calls production before trusting any read (a connector named "prod" can point at another database).
-- Per journal: the bank's statement files for the whole period plus one month after, with opening and closing balances.
-- The company's clearing accounts by role: suspense, outstanding receipts, outstanding payments, internal transfer, cash-without-statement. The user names the codes; never guess them.
-- Tax registration status (drafts carry no tax when the company is not registered).
-- Who confirms (Finance), who approves (accountant), who gives the production go (owner).
+- Odoo version and edition (`odoo-context-discovery`).
+- Identity of the target database: company (and its root company), journals, highest move id. Compare them with what the user calls production before trusting any read; a connector named "prod" can point at another database.
+- Per journal: the bank's statement files for the whole period plus one month after, with opening and closing balances, and the journal currency.
+- The company's clearing accounts by role: suspense, outstanding receipts, outstanding payments, internal transfer, cash-without-statement. The user names them; never guess.
+- Tax registration status, lock dates, and who confirms (Finance), approves (accountant) and authorizes production (owner).
 
 ## Workflow
 
-1. **Discover and confirm identity.** Version, edition, company, journals, clearing accounts. Write unknowns down as questions.
-2. **Get a faithful copy.** Ask before touching production in any way, a dump included. Restore the dump as a new local database so record ids equal production. If the local Odoo core is older than the production schema, add the missing columns on the copy only or read with plain SQL; never run a module upgrade on the only copy.
-3. **Normalize bank evidence.** One table per journal: date, label, reference, signed amount, running balance, source file and row. Anchor every month-end on the bank's closing balance. Method: `references/tie-out-method.md`.
-4. **Classify every statement line** by its counter-line account and reconciliation: Matched, Matched (partial), Transfer, Transfer open, Receipt unmatched, Suspense, Cancelled, Review. Rules: `references/classification-rules.md`.
-5. **Run both check layers and report them separately.**
-   - Map = Odoo: line counts and monthly sums per journal equal the ledger. Any difference is a bug in the map; fix the map.
-   - Odoo = bank files: each line found on the statement file or not; month-end balance against the bank. Differences are findings.
-6. **Build the workbook.** Sheet per journal, a summary with both check layers, how-to sheets (English plus the team's language), a decision column, production and local links. Layout: `references/workbook-layout.md`; how-to text: `assets/howto-en.md`, `assets/howto-id.md`. Client data stays outside Git.
-7. **Propose fixes, then stop for approval.** Drafts for suspense lines, removal of lines not on the bank file, or a clean re-import of the period. Contract and patterns: `references/fix-scripts.md`. Order: local rehearsal, production dry run, owner's explicit go, fresh backup, apply, re-run the map on a new dump.
-8. **Stop on external blockers.** When the remaining gaps need data only the client has (missing statement rows, a full wallet export), report the gap table and the exact data needed, once, and stop. Do not re-run, re-word or edit data to close the gap.
+0. **Standard first.** Check what Odoo already shows on the target version: statement balances and their warnings, the bank reconciliation view, journal item exports filtered by journal and period. Use them when they answer the question; build a custom extraction only for what they cannot give (line-by-line comparison with the bank file, status per line), and say why.
+1. **Discover and confirm identity.** Version, edition, company, journals, clearing accounts, currencies. Write unknowns down as questions.
+2. **Get a faithful copy.** Ask before touching production in any way, a dump included. Restore it as a new database on a core and addon set that matches production, so record ids are equal. When the schema does not match, read with plain SQL from the verified schema instead of the ORM; do not run module upgrades on the copy to make it load.
+3. **Normalize bank evidence.** One table per journal; each file must pass `opening + movements = closing` before use. Method: `references/tie-out-method.md`.
+4. **Classify every statement line.** Matched, Matched (partial), Transfer, Transfer open, Receipt unmatched, Suspense, Cancelled, Review. Rules: `references/classification-rules.md`.
+5. **Run the checks, reported separately.**
+   - Map = Odoo: the map holds exactly the Odoo statement-line population (ids, counts, totals) per journal and month, with posted and cancelled counted apart.
+   - Bank account roll-forward: statement lines + bank-account entries without a statement line = ledger movement; the second group is listed.
+   - Odoo = bank files: lines in Odoo not on the file, rows on the file not in Odoo, ambiguous matches, and month-end balances.
+6. **Build the workbook.** Layout: `references/workbook-layout.md`; how-to text: `assets/howto-en.md`, `assets/howto-id.md`. Client data stays outside Git.
+7. **Write correction proposals, then stop.** For each finding: proposed correction, full journal impact, preconditions, approvals. Contract: `references/fix-proposals.md`. Execution is a separate, approved procedure.
+8. **Stop on external blockers.** When the remaining gaps need data only the client has (missing statement rows, a full wallet export), report the gap table and the exact data needed once, and stop. Do not re-run, re-word or edit data to close a gap.
 
 ## Decision rules
 
-- The bank's closing balance outranks any spreadsheet running balance.
-- A line Odoo has and the bank file lacks is not deleted because a check fails; it is listed with its evidence and the user decides.
-- Cancelled lines are excluded from evidence matching, or a cancelled duplicate consumes the real line's match.
-- Many unexplained extra lines in one journal (hundreds, across months) point to a clean re-import, not line-by-line edits.
-- One draft per statement line, keyed by `STL-<statement line id>` in `ref`; a re-run never creates a second one.
-- Partners that cannot be identified get one shared placeholder partner, never one partner per code.
+- The bank's closing balance, after its own roll-forward check, outranks any spreadsheet or Odoo running balance.
+- Match on a stable reference first; date and amount only when no reference exists, and flag ties.
+- A line Odoo has and the bank file lacks is reported with its evidence; the user decides what it is.
+- Cancelled lines are counted apart and excluded from evidence matching.
+- Many unexplained extra lines in one journal (hundreds, across months) point to a clean re-import proposal, not line-by-line corrections.
+- A suspense line gets an invoice or bill proposal only after its origin is confirmed as a new sale or purchase; transfers, refunds, loans and payments of existing documents get their own proposal.
 
 ## Safety rules
 
-- Production is read-only unless the user gives an explicit yes for that exact action; a dump counts as touching production.
-- Never post an entry, never unlink a posted entry, never edit a posted line to make a check pass. Removal means unreconcile, reset to draft, cancel.
-- Every fix script is a dry run unless `APPLY=1`, rolls back when its self-check fails, and is rehearsed on a restored copy first.
-- Take and name a backup before any production apply, and state the rollback path.
+- Production is read-only for this skill. Any production action, including a dump, needs the user's explicit yes for that exact action.
+- This skill never creates, posts, resets, cancels, unreconciles or deletes records in any database other than a disposable restore, and on that restore only to simulate a proposal.
+- No "dry run" on production that writes and rolls back; production previews are read-only queries.
 - Bank files, workbooks and dumps never go into Git. Commit scripts only when the user asks.
 
 ## Required output
 
-- The workbook (path outside Git) and a short report: per journal, line counts by status, both check layers with their results, and the gap table (journal, period, amount, lines, data needed).
-- For each proposed fix: what it changes, its dry-run output, its self-check, and the approval it waits for.
+- The workbook (path outside Git) and a short report: per journal, posted and cancelled line counts by status, the three check groups with results, and the gap table (journal, period, direction, amount, lines, data needed).
+- Correction proposals with journal impact and the approvals each waits for.
 - Open questions for Finance and the accountant, numbered.
 
 Shape of the report: `assets/example-report.md` (synthetic).
 
 ## Verification
 
-- Map = Odoo: zero differences in line counts and monthly sums for every journal.
-- Odoo = bank files: every difference listed with its lines; none hidden or forced.
-- After any applied fix: the map re-run on a fresh dump shows the expected change and nothing else (month-end bank balances unchanged where the fix should not move them).
+- Map = Odoo: zero differences in ids, counts and totals for every journal and month.
+- The roll-forward lists every bank-account entry without a statement line.
+- Every Odoo-vs-bank difference is listed in both directions; none hidden or forced.
 
 ## References to load
 
 - `references/tie-out-method.md`: always, before step 3.
 - `references/classification-rules.md`: always, before step 4.
-- `references/schema-notes.md`: before writing any SQL or ORM read.
+- `references/schema-notes.md`: before writing any SQL or ORM read; it states what differs by version.
 - `references/workbook-layout.md`: before step 6.
-- `references/fix-scripts.md`: only when the user asks for fixes (step 7).
+- `references/fix-proposals.md`: at step 7, or when the user asks for corrections.
 
 ## Failure and escalation
 
 - Connector or database identity does not match production: stop and ask which database is meant.
 - Map = Odoo shows a difference: the map is wrong; fix it before reporting anything else.
-- A fix's self-check fails: it has rolled back; report the difference and do not retry with a looser check.
-- Evidence is missing or the user cannot supply it: deliver the map with the gaps marked and stop.
+- A bank file fails its roll-forward: report it as incomplete evidence and ask for a complete file.
+- The user asks to execute a correction: hand over the proposal and point to the separate approved procedure; do not execute it from this skill.

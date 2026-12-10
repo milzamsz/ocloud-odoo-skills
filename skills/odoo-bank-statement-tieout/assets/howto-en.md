@@ -20,11 +20,11 @@ Column "On statement file": Yes = the line is in the bank's file; No = the line 
 Links: Prod URL opens the entry on production; Local URL opens the local copy (same id, because the copy is a restore of the production dump).
 
 What Finance fills in: the DECISION column on every line that needs action.
-  Confirm = the draft or proposal is right. Change = partly right: write the change in Note (partner, account). Reject = wrong, the draft is deleted.
-  Drafts: invoice for money in, vendor bill for money out. Partner "<placeholder partner>" means the partner is unknown: set the right one in Odoo before you Confirm.
-  <Tax line: "No draft carries tax; the company is not tax-registered." or the confirmed tax rule.>
+  Confirm = the proposal is right. Change = partly right: write the change in Note (partner, account). Reject = wrong, the proposal is dropped.
+  Proposals for suspense lines: invoice for a confirmed sale, vendor bill for a confirmed purchase; transfers, refunds and loans get their own proposal. Partner "<placeholder partner>" means the partner is unknown: name the right one before you Confirm.
+  <Tax line: "No proposed document carries tax; the company is not tax-registered." or the confirmed tax rule.>
 
-Flow: Finance fills DECISION -> the accountant approves -> the owner gives the go for production -> only then are drafts posted and reconciled. This map posts nothing.
+Flow: Finance fills DECISION -> the accountant approves -> the owner authorizes production -> a separate, approved correction procedure carries out the confirmed proposals. This map changes nothing in Odoo.
 The map only reads data. Run it again after changes in Odoo; statuses and links are refreshed.
 
-Checks: the Summary sheet shows two layers. "Map = Odoo" must be all OK. "Odoo = bank files" lists every GAP between Odoo and the bank's files; a GAP is a finding to resolve, not an error in this workbook.
+Checks: the Summary sheet shows three groups. "Map = Odoo" must be all OK. "Roll-forward" lists bank entries without a statement line. "Odoo = bank files" lists every GAP in both directions (in Odoo but not in the bank file, in the bank file but not in Odoo); a GAP is a finding to resolve, not an error in this workbook.

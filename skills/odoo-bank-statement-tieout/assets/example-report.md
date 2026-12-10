@@ -1,35 +1,49 @@
 # Example tie-out report (synthetic)
 
-Synthetic data for illustration and the outcome evaluation; no real company. Shape of the short report the skill requires.
+Synthetic data; no real company. Shape of the short report the skill requires, built from the synthetic input kept with the repository's outcome evals.
 
-Database: `example_restore_20260101` (restore of the production dump of 1 Jan 2026). Period: Jan–Mar 2025, April as information.
+Database: `example_restore` (restore of a production dump, identity checked). Journal BNK1 (Bank A 001, USD, company currency). Period: Feb 2025. Opening balance 1,000.00 on both sides.
 
-## Lines by status (Jan–Mar)
+## Lines by status (posted; cancelled counted apart)
 
-| Journal | Lines | Matched | Partial | Transfer | Transfer open | Receipt unmatched | Suspense | Cancelled | Review |
+| Journal | Posted | Matched | Partial | Transfer | Transfer open | Receipt unmatched | Suspense | Review | Cancelled |
 |---|---|---|---|---|---|---|---|---|---|
-| BNK1 Bank A 001 | 62 | 48 | 1 | 4 | 1 | 3 | 4 | 1 | 0 |
-| BNK2 Bank A 002 | 51 | 40 | 0 | 4 | 1 | 0 | 6 | 0 | 0 |
-| WAL1 Wallet | 37 | 33 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| BNK1 | 10 | 6 | 0 | 0 | 0 | 2 | 1 | 1 | 1 |
 
-## Check layer 1: map = Odoo
+Review: line 110 (−150.00, open payable line, no bill linked).
 
-18 checks (3 journals × 3 months × count and sum): 18 OK, 0 DIFF.
+## 1. Map = Odoo
 
-## Check layer 2: Odoo = bank files
+Ids, counts and totals equal Odoo's statement-line population: 10 posted (sum 8,650.00), 1 cancelled (line 107). OK.
 
-| Journal | Month | Finding | Lines | Amount | Data needed |
-|---|---|---|---|---|---|
-| BNK1 | Feb | Lines in Odoo not on the bank file; label pattern "<code> - INV/..."; offset by a manual entry "receipts entered by hand" | 3 | +4,500.00 | none: Finance to confirm removal |
-| BNK1 | Feb | Month-end balance ties only because of the offset entry above | – | 0.00 | – |
-| BNK2 | Mar | Odoo month-end exceeds the bank by 1,200.00; two lines carry real bank references the March file lacks | 2 | +1,200.00 | the missing March rows from the bank |
+## 2. Roll-forward of the bank account
 
-## Proposed fixes (waiting for approval, nothing applied)
+Ledger movement 4,150.00 = posted statement lines 8,650.00 + entries without a statement line −4,500.00.
+Entry without a statement line: MISC/2025/02/0007 "Receipts entered by hand not on the bank", Dr outstanding receipts / Cr bank 4,500.00.
 
-1. Remove the 3 hand-typed BNK1 lines (unreconcile, draft, cancel) and cut the February offset entry by 4,500.00. Dry-run self-check: month-end balances unchanged; clearing account −4,500.00. Waits for: Finance's confirmation, owner's go, backup.
-2. Drafts for the 14 suspense lines (`ref = STL-<id>`, placeholder partner for 9, no tax). Waits for: DECISION column, accountant approval.
+## 3. Odoo = bank files
+
+Bank file roll-forward: 1,000.00 + 3,820.00 = 4,820.00, OK.
+
+| Direction | Lines / rows | Amount | Note |
+|---|---|---|---|
+| In Odoo, not on the bank file | statement lines 104, 105, 106 | +4,500.00 | labels "C-17 … C-19 - INV/…", no bank row; offset by MISC/2025/02/0007 |
+| On the bank file, not in Odoo | row 7, ref R-2009 | −80.00 | monthly account fee not imported |
+| Ambiguous | lines 108, 109 vs row 6 | +250.00 ×2 in Odoo, ×1 on file | same date and amount, no reference |
+| Month-end balance | Odoo 5,150.00 vs bank 4,820.00 | +330.00 | = 250.00 (second deposit) + 80.00 (fee); lines 104–106 and the offset net to zero |
+
+The cancelled line 107 (duplicate of 103) is excluded from matching.
+
+## Correction proposals (none executed)
+
+1. Lines 104–106: Finance confirms whether these receipts reached another account. If not on any account: undo their reconciliation, cancel the three entries, cancel MISC/2025/02/0007. Journal impact: bank −4,500.00 and +4,500.00 (net 0), outstanding receipts −4,500.00, invoices INV/2025/0013–0015 open again. Approvals: Finance, accountant, owner; simulate on a restore first.
+2. Row 7: add the missing fee line (bank charges expense, −80.00). Approval: accountant.
+3. Lines 108/109: ask the bank whether a second 250.00 deposit exists; no proposal until it answers.
+4. Line 111 (suspense, +900.00, "INCOMING TRANSFER 7781"): origin unknown; no invoice proposed until Finance confirms it is a new sale and not a transfer, refund or loan.
 
 ## Open questions
 
-1. Finance: are the 3 BNK1 February lines receipts that reached another account?
-2. Bank: please send the March rows for account 002 with references R-1001 and R-1002.
+1. Finance: did the receipts on lines 104–106 reach another account?
+2. Bank: is there a second 250.00 cash deposit on 14 Feb?
+3. Finance: what is transfer 7781 (line 111)?
+4. Accountant: which bill does line 110 pay?

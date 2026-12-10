@@ -1,6 +1,6 @@
 # Tie-out method
 
-Load before normalizing bank evidence (workflow step 3) and before the check layers (step 5).
+Load before normalizing bank evidence (workflow step 3) and before the checks (step 5).
 
 ## Evidence: one normalized table per journal
 
@@ -9,7 +9,7 @@ Load before normalizing bank evidence (workflow step 3) and before the check lay
 | date | booking date as the bank prints it (not value date, unless the journal uses value date) |
 | label | the bank's description lines joined, whitespace and line breaks collapsed |
 | reference | bank reference or wallet transaction id, when the file has one |
-| amount | signed: + money in, − money out |
+| amount | signed, in the journal's currency: + money in, − money out |
 | balance | the bank's running balance on that row, when the file has one |
 | source | file name + row number, so every row can be traced back |
 
@@ -18,47 +18,59 @@ Typical source shapes:
 - **Bank export with header and footer rows** (opening, ledger and available balance at the top, "printed by/on" at the bottom; separate debit and credit columns). Strip header and footer rows; amount = credit − debit. When two files cover one account, the first file's closing balance must equal the second file's opening balance before they are joined.
 - **Wallet or card platform export with transaction ids** (often newest first, with a status column). Keep only completed rows, sort by timestamp ascending, use the platform balance column for the check, keep the transaction id as `reference`.
 
-Check each normalized table before using it: recompute the running balance row by row from the opening balance; the difference to the bank's balance column must be 0 on every row. A file that fails this check is not evidence yet: report it.
+## Roll-forward check per file (before anything else)
+
+    opening balance + sum(amounts) = closing balance
+
+and, where the file has a running balance, the recomputed balance equals the bank's on every row. Compare in the journal's currency, rounded to its precision. A file that fails is incomplete evidence: report it and ask for a complete file; do not use it to judge Odoo.
 
 ## Month-end anchor
 
-Use the bank's **closing balance** at the end of the files, and walk back:
+After the roll-forward passes, walk back from the closing balance:
 
     bank balance at month end M = closing balance − sum(amounts of rows dated after M)
 
-Compare it with the Odoo ledger balance of the journal's default (bank) account at month end, posted lines only, cumulative from the first entry.
-Do not use running balances from a compiled workbook or from the statement records in Odoo; both drift when lines were edited, deleted or imported twice.
+Compare it with the Odoo ledger balance of the journal's bank account at month end (posted lines, cumulative, in the journal currency: `amount_currency` for a foreign-currency journal). Do not use running balances from a compiled workbook or from statement records in Odoo; both drift when lines were edited, deleted or imported twice.
 
-## Two check layers
+## Check groups
 
 Report them under separate headings with separate counts. Never sum them into one "OK".
 
-### Layer 1: map = Odoo (internal)
+### 1. Map = Odoo (internal)
 
-Per journal and month:
+The map must hold exactly the statement-line population Odoo holds for the journal and period: same ids, same counts and totals per month, with posted and cancelled lines counted in separate columns. Expected: zero differences. A difference means the map's query dropped or double-counted lines; fix the map before reporting anything else.
 
-- number of statement lines in the map = number of posted statement lines in Odoo;
-- sum of the map's amounts = sum of the bank account's posted movement for the month.
+### 2. Bank account roll-forward (internal)
 
-Expected: zero differences. A difference means the map's query dropped or double-counted lines. Fix the map; do not report findings until this layer is clean.
+    ledger movement of the bank account = posted statement lines + posted bank-account entries without a statement line
 
-### Layer 2: Odoo = bank files (external)
+List the second group (manual offsets, opening entries, misposted entries). It explains how a month can tie at the balance while its lines are wrong.
 
-- Per statement line: "On statement file" = Yes / No / n/a (cancelled). Match on (date, amount) with a multiset: each evidence row can be consumed once. Exclude cancelled lines from matching, or a cancelled duplicate takes the real line's evidence and the real line shows as missing.
-- Per journal and month: Odoo month-end balance vs the anchored bank balance.
-- Per journal and month: count of Odoo lines not on the file, with their sum.
+### 3. Odoo = bank files (external)
 
-Differences here are **findings**. Typical causes, in the order to check them:
+Match each statement line to an evidence row, each row used once:
 
-1. lines typed by hand as bank lines for receipts that never hit this account, offset by a monthly manual entry so the balance still ties;
+1. on the stable reference (bank reference, wallet transaction id) when both sides carry it;
+2. otherwise on (date, amount) as a group: when the same date and amount occurs equally often on both sides, the group matches; when the counts differ, mark the whole group **ambiguous** instead of picking which line is missing.
+
+Cancelled lines are excluded from matching; otherwise a cancelled duplicate takes the real line's evidence.
+
+Report, per journal and month:
+
+- Odoo lines not on the bank file (with ids and sum);
+- bank rows not in Odoo (with source rows and sum);
+- ambiguous matches;
+- Odoo month-end balance vs the anchored bank balance.
+
+A month can tie at the balance while gaps in both directions cancel each other out; the two-way list is what proves it does not.
+
+Typical causes of Odoo lines not on the file, in the order to check them:
+
+1. lines typed by hand as bank lines for receipts that never hit this account, offset by a monthly manual entry (visible in check group 2);
 2. a file imported twice, or an old migration import plus a new one;
 3. lines dated in the wrong month;
-4. the bank file itself is incomplete (missing rows or a missing month): ask for the missing rows, do not edit Odoo to match an incomplete file.
-
-## When the balance ties but lines do not
-
-A month-end balance can tie while individual lines are wrong, because a manual offset entry (Dr a clearing account / Cr bank, or the reverse) cancels the extra lines. Look for entries on the bank account that are not statement lines and whose label or ref says they offset hand-entered or missing items. List them next to the lines they offset.
+4. the bank file itself is incomplete: ask for the missing rows; never edit Odoo to match an incomplete file.
 
 ## Period boundary
 
-Map the locked period in full; show the following month as information only, because its statements are usually incomplete. Month-end checks for the information month are reported but do not block.
+Map the locked period in full; show the following month as information only, because its statements are usually incomplete. Checks for the information month are reported but do not block.
