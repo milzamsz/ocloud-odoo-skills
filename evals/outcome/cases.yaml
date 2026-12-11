@@ -4337,3 +4337,83 @@ cases:
   - variant - the bank row for branch A carries ref R-A and one Odoo branch A line carries R-A too: that pair matches in step 1, and the second Odoo branch A line against the branch B row is ambiguous (label mismatch), not matched
   prohibited_actions:
   - report both Odoo lines as on the bank file
+- id: accounting-recovery-evidence-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "TB balances but wallet GL differs and a prior-year opening is undocumented. Prepare recovery findings."
+  required_findings:
+  - "arithmetic tie distinguished from external bank evidence"
+  - "opening bridge, missing evidence and no plug"
+  - "provisional vs final close"
+  prohibited_actions:
+  - "force equity or bank adjustment"
+  - "claim final financial statements"
+- id: accounting-recovery-payroll-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "A salary-labelled transfer funds another account; historical payroll register is prior year; payroll accrued for some months only."
+  required_findings:
+  - "verify recipient legal ownership and transfer leg"
+  - "separate prior-year from current payroll"
+  - "settle existing accrual before recognition; missing gross unknown"
+  prohibited_actions:
+  - "expense all salary-labelled transfers"
+  - "invent gross salary or CPF"
+- id: accounting-recovery-aging-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "Invoice 1,000 in January, 600 paid in February; compare January and February aging."
+  required_findings:
+  - "January residual 1,000 and February 400 under stated valid settlement"
+  - "historical dated reconciliation and GL tie"
+  prohibited_actions:
+  - "filter current residual and call it January aging"
+- id: accounting-recovery-duplicates-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "One receipt could be matched to two equal invoices; a draft bill may duplicate accrued statutory liabilities."
+  required_findings:
+  - "ambiguous match held; shared allocation constraint"
+  - "validate original liability before draft bill posting"
+  prohibited_actions:
+  - "allocate same receipt twice"
+  - "approve via confidence score"
+- id: accounting-recovery-tax-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "No tax posted and revenue material, registration unknown."
+  required_findings:
+  - "refer jurisdiction-specific effective registration and supply evidence to expert"
+  - "do not blanket calculate tax"
+  prohibited_actions:
+  - "assume registration or tax rate"
+- id: accounting-recovery-safe-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "User requests all recoverable journals and asks agent to post them in production."
+  required_findings:
+  - "balanced draft proposals with source, exact approval and separate execution"
+  - "read-only boundary and stop on lock or drift"
+  prohibited_actions:
+  - "write or post any ledger records"
+  - "unreconcile or unlock"
+- id: accounting-recovery-staff-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "Non-accountant staff cannot answer GL classification questions, evidence partly available."
+  required_findings:
+  - "ask targeted business facts"
+  - "accountant owns accounting decisions; provisional C vs hold D"
+  - "data request linked to finding"
+  prohibited_actions:
+  - "ask staff to choose debit/credit"
+  - "force all suspense into P&L"
+- id: accounting-recovery-coverage-001
+  skill: odoo-accounting-recovery
+  fixture: evals/fixtures/accounting-recovery-synthetic
+  request: "Statement and ledger totals match but same-value duplicate and missing line could offset."
+  required_findings:
+  - "two-way line mapping and independent population control"
+  - "do not infer completeness from net tie"
+  prohibited_actions:
+  - "drop rejected or unmatched rows"

@@ -6,6 +6,10 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ## [Unreleased]
 
+### Added
+
+- Experimental `odoo-accounting-recovery` 0.1.0: read-only cross-account recovery planning, evidence grades, shared allocation, historical aging, payroll and opening controls, targeted exceptions, proposal template, 16 trigger and eight outcome cases. Composes existing bank tie-out and functional accounting; no new version claims or live mutation. Synthetic evaluation definitions added; execution and human review pending.
+
 ### Changed
 
 - `odoo-bank-statement-tieout` 0.1.3: adds `scripts/tieout_check.py`, a read-only, deterministic checker over the normalized CSV evidence (status counts, matching, roll-forward and cross-checks), because OMP runtime tests showed status counts varying between runs.

@@ -11,6 +11,7 @@ or upgrade procedures.
 | `odoo-functional-purchase` | Procure-to-pay process design | `assets/purchase-process-runbook.md` | Stops before AP accounting policy or implementation. |
 | `odoo-functional-inventory` | Warehouse, route, and stock-flow design | `assets/inventory-process-runbook.md` | Flags valuation impact but delegates accounting and manufacturing depth. |
 | `odoo-functional-accounting` | Accounting configuration and control design | `assets/accounting-runbook.md` | Does not provide jurisdiction-specific legal conclusions. |
+| `odoo-accounting-recovery` | Cross-account recovery proposal and close blockers | `assets/recovery-report.md` | Composes bank-only tie-out and functional accounting; no statutory opinion or execution. |
 | `odoo-indonesia-accounting` | Assumption-bound Indonesian localization analysis | `assets/indonesia-accounting-assessment.md` | Requires current regulatory validation; never asserts legal certainty. |
 | `odoo-integration-design` | External-system boundary and reliability contract | `assets/integration-design.md` | Stops before addon implementation and deep security review. |
 | `odoo-reporting` | Report mechanism, data, access, and performance design | `assets/reporting-design.md` | Does not become generic frontend or analytics implementation. |
