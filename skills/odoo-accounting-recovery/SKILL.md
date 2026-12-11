@@ -1,6 +1,6 @@
 ---
 name: odoo-accounting-recovery
-description: Use this skill to prepare a read-only, evidence-based reconstruction plan and correction workbench for incomplete or migrated Odoo books spanning multiple accounting areas, such as bank suspense, opening balances, AR/AP, payroll, tax exceptions and historical monthly close. Compose bank statement tie-out and functional accounting; do not use for a bank-only tie-out, ordinary accounting configuration, jurisdiction-specific advice, or execution of ledger changes.
+description: Use this skill when preparing a read-only, evidence-based reconstruction plan and correction workbench for incomplete or migrated Odoo books spanning multiple accounting areas, such as bank suspense, opening balances, AR/AP, payroll, tax exceptions and historical monthly close. Compose bank statement tie-out and functional accounting; do not use for a bank-only tie-out, ordinary accounting configuration, jurisdiction-specific advice, or execution of ledger changes.
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. Version-neutral advisory procedure; verify target version, edition and installed behavior. No Odoo runtime or model evaluation claim.
 metadata:
@@ -40,7 +40,7 @@ Prior-year opening, multiple clearing accounts, incomplete documents, payroll se
 9. Plan isolated rehearsal and production approval separately. Stop at proposal; no posting, reconciliation, create, delete, reset, SQL write, tax change or lock changes in any database. Release actions belong to approved execution procedures and named runtime capabilities, not this skill. Final close blocked by material evidence gaps or absent approval. Label provisional management reporting.
 
 ## Required output
-Use assets/recovery-report.md and references/workbench-contract.md. Deliver evidence register, baseline controls, findings with confidence/impact, workstream allocations, correction proposals, targeted questions, sequential close gates, known limitations, approvals and next owner. Use references/decision-rules.md for ambiguous cases. Client data and reports stay out of Git and public logs. Keep output in authorised restricted storage.
+Use [recovery report](assets/recovery-report.md) and [workbench contract](references/workbench-contract.md). Deliver evidence register, baseline controls, findings with confidence/impact, workstream allocations, correction proposals, targeted questions, sequential close gates, known limitations, approvals and next owner. Use [decision rules](references/decision-rules.md) for ambiguous cases. Client data and reports stay out of Git and public logs. Keep output in authorised restricted storage.
 
 ## Verification and escalation
 - Every number computed and traceable, every draft balanced; source coverage and populations bridged.
