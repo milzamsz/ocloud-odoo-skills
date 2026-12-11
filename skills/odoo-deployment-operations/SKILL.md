@@ -4,7 +4,7 @@ description: Use this skill when producing a read-only-first Odoo deployment, ba
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. Verified for Odoo 17.0, 18.0, 19.0, or 20.0 Community or Enterprise.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   author: OCloud
   status: experimental
   risk: read-only
@@ -45,6 +45,7 @@ Read-only inspection is the default. Before any mutation, obtain authorization t
 ## Safety rules
 
 - Never test restore or upgrade on the only database copy.
+- Rehearse the exact module-update command planned for the target (same `-u` module list) on a restored copy of that target. A passing `-u all` does not prove a narrower `-u` works: a production database can keep stale views from an older core, and a narrow update then fails validating an inherited view (`ParseError`, "... is not a valid action") that `-u all` would have rebuilt.
 - Never claim a backup is usable without restore evidence.
 - Keep database and filestore from the same recovery point.
 - Do not print credentials, tokens, private keys, session data, or unredacted configuration.
