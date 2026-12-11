@@ -1,0 +1,9 @@
+# Workbench and control contract
+
+Use a restricted spreadsheet/CSV set, not a second ledger. Canonical datasets: sources (hash, filename, origin, coverage, version); bank lines (source/row/transaction ID, company/journal/date/currency/signed amount, Odoo IDs); GL lines (move/line, posted state, account role, partner, date, debit/credit/residual, reconciliation IDs); documents (source, number, invoice/service date, gross/net/tax, entity/project, move ID); candidate allocations (stable ID, source/target, amount, rule/version, grade/confidence, alternatives); approval (exact action, source, amount/date/role, approver, hash); exception (factual question, priority, owner, due/status, evidence); month control (before/after expected, variance, reviewer). Keep raw signed amount and normalize explicitly; use Decimal. Null not zero.
+
+Allocation invariant: sum allocated <= available payment and document residual, same legal company and currency, compatible signs, no re-use across streams; exact ID first. Keep rejected/malformed rows in coverage totals. Separate document status from bank-file presence. Multiple candidates cannot become approved via score. Approval and execution are outside this skill. Store before/after proposal expectation; actual change IDs only if separately supplied by approved operator.
+
+Draft contract: entry ID, journal role, actual service/closing date, reference, account role, description, debit/credit, company/currency, source row/entry, reason, reversal/settlement, approval status, blocker. Check each entry balances, map real account codes separately, no duplicate proposed references. No Odoo import or mutation in this skill.
+
+Minimum close pack: opening + movement = ending by account; TB zero; independent bank bridge; historical AR/AP tie; clearing and payroll liability rollforward; project cutoff, tax decision and BS evidence; provisional vs final clearly labeled. All test evidence actual, not inferred.

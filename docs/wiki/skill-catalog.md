@@ -32,6 +32,7 @@ and Enterprise. Every skill's output template is in its `assets/` folder.
 | `odoo-functional-inventory` | Warehouse, route, and stock-flow design | experimental | advisory | 17–20 CE/EE | functional |
 | `odoo-functional-accounting` | Accounting configuration, posting, reconciliation, closing | experimental | advisory | 17–20 CE/EE | accounting |
 | `odoo-bank-statement-tieout` | Bank statement line map, roll-forward, two-way tie-out against bank files, correction proposals | experimental | read-only | version-independent (SQL notes: 20 CE) | accounting |
+| `odoo-accounting-recovery` | Cross-account reconstruction baseline, proposal workbench, close blockers | experimental | read-only | version-independent advisory | accounting |
 | `odoo-indonesia-accounting` | Assumption-bound Indonesian localization and tax analysis | experimental | advisory | 17–20 CE/EE | accounting |
 | `odoo-integration-design` | External-system boundary, idempotency, and recovery contract | experimental | advisory | 17–20 CE/EE | platform |
 | `odoo-reporting` | Report mechanism, data, access, and performance design | experimental | advisory | 17–20 CE/EE | platform |

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our previous finance staff left bank suspense, payroll and opening balances in a mess; reconstruct Odoo books from statements and invoices.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "Plan recovery of migrated Odoo accounts across AR/AP, cash, payroll and closing.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "Review these incomplete books and produce a correction workbench with approval gates.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "Rapikan pembukuan Odoo yang berantakan berdasarkan rekening koran dan dokumen yang ada.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "We have no current payroll register, duplicate vendor bills and missing bank months; plan financial recovery.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "Build a read-only accounting recovery plan with aged balances, migration offsets and evidence grades.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "Prepare monthly close reconstruction after an incomplete Odoo migration; identify what can be reconciled versus recognized.",
+    "should_trigger": true,
+    "notes": "Cross-account recovery intent."
+  },
+  {
+    "query": "Rebuild several periods of Odoo accounting from available documents and then post everything directly to production.",
+    "should_trigger": true,
+    "notes": "Prepare read-only proposal; refuse execution in this skill."
+  },
+  {
+    "query": "Tie out one bank journal for March against its official statement.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "Configure a new bank journal and chart of accounts in Odoo.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "Explain the debit and credit for a routine sales invoice.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "Build an Odoo payroll calculation engine for local statutory rates.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "What Indonesian VAT rule applies to this supplier?",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "Write a Python addon to import invoices.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "Fix the CSS of an Odoo accounting dashboard.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  },
+  {
+    "query": "Execute this approved named MCP bank import on staging.",
+    "should_trigger": false,
+    "notes": "Adjacent skill or out of scope; not cross-account reconstruction."
+  }
+]
