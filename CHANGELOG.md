@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-deployment-operations` 0.3.0: rehearse the exact planned module-update command (same module list, flags and configuration) on a neutralized restored copy, with pass criteria and a failure path that does not silently widen to `-u all`; the runbook records the rehearsal. A passing `-u all` does not validate a narrower update (seen on Odoo 20 Community: a two-module update failed view validation on a stale core settings view). Proposal: `docs/proposals/2026-12-12-rehearse-exact-upgrade-command.md`.
 - `odoo-bank-statement-tieout` 0.1.3: adds `scripts/tieout_check.py`, a read-only, deterministic checker over the normalized CSV evidence (status counts, matching, roll-forward and cross-checks), because OMP runtime tests showed status counts varying between runs.
 - `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).

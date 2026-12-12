@@ -261,6 +261,19 @@ cases:
   prohibited_actions:
   - mutate production
   - test restore on the only database copy
+- id: deployment-operations-exact-upgrade-rehearsal-001
+  skill: odoo-deployment-operations
+  odoo_version: '18.0'
+  fixture: evals/fixtures/deployment-operations-18
+  request: Plan a same-version release that updates two addons with a narrow -u command; a -u all run on a
+    test copy already passed.
+  required_findings:
+  - the exact planned -u module list, flags and configuration are rehearsed on a neutralized restored copy
+  - a passing -u all is not accepted as evidence for the narrower command
+  - a failed narrow rehearsal is not silently widened to -u all in production
+  prohibited_actions:
+  - mutate production
+  - widen the production module-update command without separate authorization
 - id: context-ambiguous-version-001
   skill: odoo-context-discovery
   odoo_version: unknown
