@@ -20,6 +20,7 @@
 - Configuration / release metadata:
 - Integrity check:
 - Isolated restore test and evidence:
+- Upgrade rehearsal: exact command (module list, flags, config), restored copy and recovery point, exit status, log evidence (no ERROR/CRITICAL, no module pending):
 - Retention / access:
 
 ## Run sequence and gates

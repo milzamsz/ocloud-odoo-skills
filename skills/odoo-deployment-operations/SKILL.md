@@ -4,7 +4,7 @@ description: Use this skill when producing a read-only-first Odoo deployment, ba
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. Verified for Odoo 17.0, 18.0, 19.0, or 20.0 Community or Enterprise.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
   author: OCloud
   status: experimental
   risk: read-only
@@ -45,7 +45,8 @@ Read-only inspection is the default. Before any mutation, obtain authorization t
 ## Safety rules
 
 - Never test restore or upgrade on the only database copy.
-- Rehearse the exact module-update command planned for the target (same `-u` module list) on a restored copy of that target. A passing `-u all` does not prove a narrower `-u` works: a production database can keep stale views from an older core, and a narrow update then fails validating an inherited view (`ParseError`, "... is not a valid action") that `-u all` would have rebuilt.
+- Rehearse the exact module-update command planned for the target (same `-u`/`-i` module list, flags and configuration) on a neutralized restored copy of the same recovery point (`references/restore-neutralization.md`). It passes only with exit 0, no `ERROR` or `CRITICAL` log lines, and no module left in a pending state; keep the verbatim error line as evidence when it fails. A passing `-u all` does not prove a narrower `-u` works: a long-lived database can keep stale views from an older core, and a narrow update can then fail view validation (`ParseError`) while loading a new module's inherited view.
+- When the narrow rehearsal fails, do not widen the production command to `-u all` on your own: that updates every installed module and is a separate mutation needing its own authorization. Identify the stale view and its owning module, then propose either adding that module to the `-u` list or `-u all`, each rehearsed on a fresh restored copy.
 - Never claim a backup is usable without restore evidence.
 - Keep database and filestore from the same recovery point.
 - Do not print credentials, tokens, private keys, session data, or unredacted configuration.

@@ -1,6 +1,6 @@
 # Learning proposal: rehearse the exact upgrade command, not `-u all`
 
-Destination: ocloud-odoo-skills `skills/odoo-deployment-operations/SKILL.md`   Branch: `learn/rehearse-exact-upgrade-command`   Author harness: Claude Code
+Destination: ocloud-odoo-skills `skills/odoo-deployment-operations/SKILL.md`   Branch: `learn/rehearse-exact-upgrade-command` (version 0.3.0: additive workflow step)   Author harness: Claude Code
 Type: edit existing skill
 
 ## Observed problem
@@ -8,6 +8,9 @@ A vendored-addon refresh was verified by the builder with `-u all` on a restored
 
 ## Reusable rule
 Rehearse the exact module-update command planned for the target (same `-u` module list) on a restored copy of that target. A passing `-u all` does not prove a narrower `-u` works.
+
+## Review (OMP, merakit-ai/cx/gpt-6-luna, 2026-12-12)
+CHANGES requested and applied: minor version bump, proposal moved to `docs/proposals/`, outcome eval case added, runbook field added, pass criteria and a failure path that does not widen to `-u all`, paraphrased error string removed.
 
 ## Applies when / does not apply when
 Applies to same-version releases that update or add modules on a long-lived database (restored from production, carried across core updates). Does not apply to fresh test databases, or when the release command is `-u all` anyway.
