@@ -4,7 +4,7 @@ description: Use this skill when designing an Odoo 17, 18, 19, or 20 Community o
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. Odoo 17, 18, 19, or 20 Community or Enterprise is the verified baseline.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   author: OCloud
   status: experimental
   risk: advisory
@@ -67,11 +67,19 @@ observable, recoverable, and explicit about data ownership.
    input validation, and safe error disclosure.
 6. Define an idempotency key, duplicate behavior, retryable versus terminal
    errors, bounded backoff, timeout, concurrency, ordering, dead-letter or
-   exception handling, replay rules, and reconciliation. When the external API
-   has no idempotency, such as a toggle or fire-and-forget command, read the
-   current state and skip when it is already the target, commit an audit record
-   before sending, send once, confirm by polling, block resends while a command
-   is unconfirmed, and never send from a cron, bulk action, or automatic retry.
+   exception handling, replay rules, and reconciliation. For a high-risk command
+   to a device or external system that has no idempotency, such as a toggle,
+   design a single sender per target:
+   - take an atomic, durable, exclusive pending claim per target before sending,
+     recheck the state under that claim, and skip when it is already the target;
+   - record the claim and the audit entry in a separately owned transaction on
+     committed inputs, never by committing the request transaction;
+   - send once, confirm by polling, and treat ambiguous outcomes (timeout, crash
+     after claiming, rollback) as pending until reconciled; when the status
+     cannot be queried, require manual resolution;
+   - never send it from a cron, bulk action, or automatic retry;
+   - test simultaneous submissions and replay after a timeout or rollback,
+     asserting at most one outbound call.
 7. Set performance controls: batch size, rate limits, queue/back-pressure
    threshold, indexed lookup keys, query budget, retention, and peak volume.
 8. Define logs, correlation IDs, metrics, alerts, ownership, support runbook,
