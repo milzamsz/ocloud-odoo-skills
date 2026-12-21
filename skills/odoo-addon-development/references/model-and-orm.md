@@ -39,22 +39,33 @@ these notes are OCloud-authored paraphrases, not copied source.
 
 ## Concurrency (verified on Odoo 20.0)
 
-Odoo opens cursors at REPEATABLE READ (`odoo/sql_db.py`,
-`ISOLATION_LEVEL_REPEATABLE_READ`); confirm on older targets.
+Odoo 20 opens cursors at REPEATABLE READ (`odoo/sql_db.py`,
+`ISOLATION_LEVEL_REPEATABLE_READ`); confirm the target version before relying
+on the rules below.
 
 - A transaction does not see rows another transaction commits after its first
   query. A guard that must see them, such as "a command for this record is
-  already running", reads in a fresh cursor (`self.env.registry.cursor()`) taken
-  after the row lock it relies on.
+  already running", reads in a fresh cursor (`self.env.registry.cursor()`) with
+  its own environment. That cursor sees committed state only, and must not depend
+  on rows the outer transaction holds locked.
+- For a simple uniqueness invariant prefer a unique constraint
+  (`models.Constraint` or a partial unique index).
 - `pg_advisory_xact_lock` only serializes: the waiting transaction keeps its old
-  snapshot and can still insert a duplicate. Update the guarded rows instead (a
-  no-op `UPDATE ... SET write_date = write_date`). The second transaction then
-  fails with a serialization error once the first commits, and the HTTP layer
-  retries the request with a fresh snapshot (`odoo/http/retrying.py`, up to five
-  tries). Outside HTTP, such as a cron or shell, the caller retries.
+  snapshot and can still insert a duplicate. When every contender updates the
+  same existing guard row (for example a no-op `UPDATE ... SET write_date =
+  write_date` on the target record) and rechecks its predicate afterwards, the
+  second transaction fails with a serialization error once the first commits. A
+  missing guard row protects nothing.
+- The HTTP layer retries a request after a serialization failure when the
+  request can be replayed (`odoo/http/retrying.py`, at most five attempts;
+  non-rewindable uploads are not retried). Outside it (cron, shell, queue jobs)
+  check the caller's retry policy and retry only replay-safe work. Never replay
+  an irreversible external call.
 - A record that must survive a later rollback or crash, such as an audit row
-  before an irreversible external call, is written in its own cursor and
-  committed there. Never commit the request cursor.
+  before an irreversible external call, is written in a separately owned cursor
+  context (`with self.env.registry.cursor() as cr:` commits it on success). It
+  holds only that record, built from committed inputs. Never commit the request
+  cursor.
 - Prove it with two real cursors on committed fixtures, one holding its snapshot
-  while the other commits. Unit tests inside the uncommitted test transaction
-  cannot show it.
+  while the other commits, including a missing guard row. Unit tests inside the
+  uncommitted test transaction cannot show it.
