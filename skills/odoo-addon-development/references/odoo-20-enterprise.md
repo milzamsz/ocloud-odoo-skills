@@ -71,8 +71,8 @@ database. The source facts apply to both editions.
 - OWL 3 exports no `useState`, `useRef` or `reactive`
   (`addons/web/static/lib/owl/owl.js`). Use `proxy()` for component state,
   `signal.ref()` for element refs (call it to get the element) and `useProps()`.
-  Drop `static props`/`defaultProps`: native OWL 3 ignores them with a console
-  warning, and Odoo's OWL 2 compatibility layer
+  Drop `static props`/`defaultProps`: native OWL 3 ignores them, and Odoo's
+  OWL 2 compatibility layer
   (`addons/web/static/src/owl2/owl3_compatibility_layer.js`) throws during
   construction when it wraps the component. Check the component in the target
   bundle.
