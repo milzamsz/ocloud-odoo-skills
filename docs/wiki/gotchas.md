@@ -37,10 +37,10 @@ Traps that earlier changes hit. Check this page before you finish.
 - OpenUpgrade 19→20 leaves wire transfer and COD providers without payment methods; checkout hides them. See the `odoo-version-upgrade` Odoo 20 reference.
 - Owl `t-inherit` xpaths fail only in the browser; install, upgrade, and view validation all pass.
 - `request.website`, `ir.config_parameter.get_param`, and raw `bytes` for binary fields are gone. Use `request.env.website`, typed getters, and `BinaryBytes`.
-- OWL 3 has no `useState` or `useRef`, templates need `this.`, and they cannot call `String()` or `JSON`. Install and tests pass; only the browser fails. See the `odoo-addon-development` Odoo 20 reference.
+- OWL 3 has no `useState` or `useRef`, templates need `this.`, and bare `String()` or `JSON` in a template resolve to context names and fail at render. Install and tests pass; only the browser fails. See the `odoo-addon-development` Odoo 20 reference.
 - `icon=` names outside the shipped Material Symbols subset render as broken glyphs.
-- Removing a field drops its column, and its obsolete view breaks other modules' view validation until the update ends. Handle both in a `pre-migrate` script.
-- Transactions are REPEATABLE READ: an advisory lock does not refresh the snapshot. See `model-and-orm.md` in `odoo-addon-development`.
+- Removing a stored field drops its column at the end of the update, and its obsolete view can break other modules' view validation until then. Copy data and remove an owned leaf view in a `pre-migrate` script; test on an old-state copy.
+- Odoo 20 cursors are REPEATABLE READ: an advisory lock does not refresh the snapshot. See `model-and-orm.md` in `odoo-addon-development`.
 
 ## Local Odoo environments
 
