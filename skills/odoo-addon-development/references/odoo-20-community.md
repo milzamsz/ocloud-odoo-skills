@@ -61,6 +61,37 @@ behavior.
 - Use `type='jsonrpc'` for JSON routes; `<list>` views; Hoot for browser tests; `Interaction` for public JavaScript.
 - Read `references/odoo-20.md` for the addon-shape notes.
 
+## Backend UI and upgrade traps (executed on Odoo 20.0 Community)
+
+Found while building a custom addon on Odoo 20.0 Community with the bundled OWL
+3.0.0-alpha.50, each reproduced and fixed. Install and Python tests passed every
+time; the failure showed only in the browser or when upgrading an existing
+database. The source facts apply to both editions.
+
+- OWL 3 exports no `useState`, `useRef` or `reactive`, and ignores `static props`
+  with a console warning (`addons/web/static/lib/owl/owl.js`). Use `proxy()` for
+  component state, `signal.ref()` for element refs (call it to get the element)
+  and `useProps()`.
+- Templates use `this.` for component members (`t-on-click="this.refresh"`,
+  `t-ref="this.mapRef"`, `t-out="this.state.count"`); `t-esc` is deprecated.
+  Only the compiler's reserved globals are reachable (`Math`, `Array`, `Object`,
+  `Date`, `RegExp`, `console`, `window`). `String(...)`, `Number(...)` or `JSON`
+  compile to `ctx.String` and fail at render with `ctx.String is not a function`;
+  convert values in the component.
+- `icon=` names on stat buttons come from the Material Symbols font, shipped as a
+  subset (`addons/web/static/src/libs/materialsymbols/*_subset.woff2`). A name
+  outside the subset, such as `lock_clock`, renders as broken glyphs. Use a name
+  core views already use and look at it in the browser.
+- Removing a stored field: the `ir.model.fields` cleanup at the end of the
+  update drops its column (`ir_model._drop_column`, `DROP COLUMN ... CASCADE`).
+  Copy data that must survive into an unmanaged column or table in a
+  `pre-migrate` script first.
+- Removing the view that shows that field: the obsolete view stays until the end
+  of the update and is still combined into the parent form, so validating another
+  module's inherited view fails with `Field "..." does not exist`. Delete the
+  view and its `ir.model.data` row in the owning module's `pre-migrate` script,
+  then test `-u` of every affected module on a copy of a database in the old state.
+
 ## Community boundary
 
 The Community snapshot contains no `web_enterprise`, `account_accountant`, or

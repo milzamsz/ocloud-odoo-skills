@@ -36,3 +36,25 @@ Verified official source paths in the Odoo 18 CE checkout:
 
 See the registered Odoo 18 developer documentation in the repository source registry (`odoo-18-developer`);
 these notes are OCloud-authored paraphrases, not copied source.
+
+## Concurrency (verified on Odoo 20.0)
+
+Odoo opens cursors at REPEATABLE READ (`odoo/sql_db.py`,
+`ISOLATION_LEVEL_REPEATABLE_READ`); confirm on older targets.
+
+- A transaction does not see rows another transaction commits after its first
+  query. A guard that must see them, such as "a command for this record is
+  already running", reads in a fresh cursor (`self.env.registry.cursor()`) taken
+  after the row lock it relies on.
+- `pg_advisory_xact_lock` only serializes: the waiting transaction keeps its old
+  snapshot and can still insert a duplicate. Update the guarded rows instead (a
+  no-op `UPDATE ... SET write_date = write_date`). The second transaction then
+  fails with a serialization error once the first commits, and the HTTP layer
+  retries the request with a fresh snapshot (`odoo/http/retrying.py`, up to five
+  tries). Outside HTTP, such as a cron or shell, the caller retries.
+- A record that must survive a later rollback or crash, such as an audit row
+  before an irreversible external call, is written in its own cursor and
+  committed there. Never commit the request cursor.
+- Prove it with two real cursors on committed fixtures, one holding its snapshot
+  while the other commits. Unit tests inside the uncommitted test transaction
+  cannot show it.
