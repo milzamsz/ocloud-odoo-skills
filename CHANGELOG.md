@@ -8,6 +8,9 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-addon-development` 1.1.1: Odoo 20 reference adds executed traps (OWL 3 API and template globals, the Material Symbols icon subset, field and view removal during upgrade); `model-and-orm.md` adds REPEATABLE READ concurrency rules (fresh cursor for cross-transaction guards, row update instead of an advisory lock, committed audit rows). From a custom fleet addon on Odoo 20.0 Community, each reproduced and fixed.
+- `odoo-integration-design` 0.2.0: step 6 adds a single-sender design for high-risk external commands without idempotency (exclusive pending claim per target with a recheck, claim and audit in a separately owned transaction, ambiguous outcomes stay pending until reconciled, no cron, bulk action or automatic retry, concurrency and replay tests). An evaluation case for it is a follow-up change.
+- Wiki gotchas: the four Odoo 20 traps above.
 - `odoo-bank-statement-tieout` 0.1.3: adds `scripts/tieout_check.py`, a read-only, deterministic checker over the normalized CSV evidence (status counts, matching, roll-forward and cross-checks), because OMP runtime tests showed status counts varying between runs.
 - `odoo-bank-statement-tieout` 0.1.2: the line status describes the Odoo side only; bank-file presence stays in its own column (an OMP runtime test classified reconciled lines missing from the bank file as Review).
 - `odoo-bank-statement-tieout`: compute counts, sums and balances with code and cross-check them before reporting (an OMP runtime test on the synthetic fixture got the posted total and status counts wrong by hand).

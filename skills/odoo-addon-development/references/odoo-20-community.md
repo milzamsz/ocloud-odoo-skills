@@ -61,6 +61,45 @@ behavior.
 - Use `type='jsonrpc'` for JSON routes; `<list>` views; Hoot for browser tests; `Interaction` for public JavaScript.
 - Read `references/odoo-20.md` for the addon-shape notes.
 
+## Backend UI and upgrade traps (executed on Odoo 20.0 Community)
+
+Found while building a custom addon on Odoo 20.0 Community with the bundled OWL
+3.0.0-alpha.50, each reproduced and fixed. Install and Python tests passed every
+time; the failure showed only in the browser or when upgrading an existing
+database. The source facts apply to both editions.
+
+- OWL 3 exports no `useState`, `useRef` or `reactive`
+  (`addons/web/static/lib/owl/owl.js`). Use `proxy()` for component state,
+  `signal.ref()` for element refs (call it to get the element) and `useProps()`.
+  Drop `static props`/`defaultProps`: native OWL 3 ignores them, and Odoo's
+  OWL 2 compatibility layer
+  (`addons/web/static/src/owl2/owl3_compatibility_layer.js`) throws during
+  construction when it wraps the component. Check the component in the target
+  bundle.
+- Templates use `this.` for component members (`t-on-click="this.refresh"`,
+  `t-ref="this.mapRef"`, `t-out="this.state.count"`); `t-esc` is deprecated.
+  In the default template context a bare identifier outside the compiler's
+  reserved words (`Math`, `Array`, `Object`, `Date`, `RegExp`, `console`,
+  `window`, …) resolves to a context name: `String(...)` becomes `ctx.String`
+  and failed at render with `ctx.String is not a function`; `Number` and `JSON`
+  fail the same way unless configured as globals. Convert values in the component.
+- `icon=` names on stat buttons come from the Material Symbols font, shipped as a
+  subset (`addons/web/static/src/libs/materialsymbols/*_subset.woff2`). A name
+  outside the subset, such as `lock_clock`, renders as broken glyphs. Use a name
+  core views already use and look at it in the browser.
+- Removing a stored field: during the module cleanup at the end of the update,
+  `ir.model.fields` removal drops the column of an eligible stored field on a
+  regular table (`ir_model._drop_column`, `DROP COLUMN ... CASCADE`). Data that
+  must survive is copied first, in a `pre-migrate` script, into an unmanaged
+  column or table; verify it on a copy of a database in the old state.
+- Removing the view that shows that field: the obsolete view stays until that
+  cleanup, so depending on load order it is still combined into the parent form
+  and validating another module's inherited view fails with
+  `Field "..." does not exist`. Before removal check child views, XML ID
+  ownership and module dependencies. When the obsolete view is a leaf owned by
+  the module, delete it and its `ir.model.data` row in that module's
+  `pre-migrate` script. Then test `-u` of every affected module on the old-state copy.
+
 ## Community boundary
 
 The Community snapshot contains no `web_enterprise`, `account_accountant`, or
