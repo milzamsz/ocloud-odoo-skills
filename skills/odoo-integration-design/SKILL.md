@@ -4,7 +4,7 @@ description: Use this skill when designing an Odoo 17, 18, 19, or 20 Community o
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. Odoo 17, 18, 19, or 20 Community or Enterprise is the verified baseline.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: OCloud
   status: experimental
   risk: advisory
@@ -67,7 +67,11 @@ observable, recoverable, and explicit about data ownership.
    input validation, and safe error disclosure.
 6. Define an idempotency key, duplicate behavior, retryable versus terminal
    errors, bounded backoff, timeout, concurrency, ordering, dead-letter or
-   exception handling, replay rules, and reconciliation.
+   exception handling, replay rules, and reconciliation. When the external API
+   has no idempotency, such as a toggle or fire-and-forget command, read the
+   current state and skip when it is already the target, commit an audit record
+   before sending, send once, confirm by polling, block resends while a command
+   is unconfirmed, and never send from a cron, bulk action, or automatic retry.
 7. Set performance controls: batch size, rate limits, queue/back-pressure
    threshold, indexed lookup keys, query budget, retention, and peak volume.
 8. Define logs, correlation IDs, metrics, alerts, ownership, support runbook,
