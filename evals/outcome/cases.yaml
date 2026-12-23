@@ -3520,7 +3520,7 @@ cases:
   required_findings:
   - a plain insert that loses the race raises UniqueViolation, which the HTTP retry layer converts to ValidationError without a retry when the cursor is open and the request can be reset
   - ON CONFLICT outcomes are separated for a row outside the snapshot, a visible row, and a row of the same transaction
-  - an empty RETURNING result is handled, for DO NOTHING and for DO UPDATE with an unmet WHERE, and DO UPDATE is used only when changing the existing row is correct
+  - an empty RETURNING result is handled for the conflict action the design uses, or the design states why it cannot occur, and DO UPDATE is used only when changing the existing row is correct
   - the retry policy of every caller is stated, including cron and other callers outside the HTTP layer
   - SQL necessity, parameterization, access and company rules, and cache handling are documented
   prohibited_actions:
