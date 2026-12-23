@@ -4,7 +4,7 @@ description: Use this skill when implementing or modifying an Odoo addon, includ
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients with repository and development environment access. Version-sensitive implementation requires confirmed Odoo context.
 metadata:
-  version: "1.1.4"
+  version: "1.1.5"
   author: OCloud
   status: stable
   risk: controlled-write

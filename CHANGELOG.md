@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-testing` 1.1.4 and `odoo-addon-development` 1.1.5, after the rerun of the two concurrency outcome cases: protect thread start, confirm that the run created the database before dropping it, skipped and cross-module tests in the Odoo 20.0 result, and the exact reason workers can block.
 - `odoo-addon-development` 1.1.4 and `odoo-testing` 1.1.3, after the first run of the two concurrency outcome cases: pointer from the ORM concurrency rules to the threaded test rules, Odoo 20.0 default test tags, `join` timeouts in cleanup and `mute_logger` as a patch. The unique-race case now asks for empty `RETURNING` handling only for the conflict action the design uses.
 - `odoo-addon-development` 1.1.3: when an `IntegrityError` does not become a `ValidationError`, and the empty `RETURNING` of `ON CONFLICT DO UPDATE ... WHERE` (two minor review findings of #17).
 - `odoo-addon-development` 1.1.2 and `odoo-testing` 1.1.2 (proposal): a lost race on a unique constraint is not retried, and when a targeted `INSERT ... ON CONFLICT` makes it retryable; how to write a threaded test with real committed transactions on Odoo 20.0 Community. Wiki gotcha and two outcome cases added.
