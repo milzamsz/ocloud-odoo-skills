@@ -16,11 +16,68 @@ only for risk the narrow test cannot observe.
 | Integration | adapter boundary with mocked remote | payload, retry, timeout, idempotency |
 | Upgrade | representative pre-upgrade data | post-upgrade invariants and reconciliation |
 | Query regression | `assertQueryCount` after warm-up | bounded query count for representative batch |
+| Concurrent transactions | parallel committed transactions, see below | final invariant holds; every worker finishes |
 
 Odoo 18 `TransactionCase` uses savepoints for methods and does not commit;
 shared records belong in `setUpClass`. Ordinary addon test cases receive
 `standard` and `at_install` tags. Reserve `post_install` for behavior that
 needs the installed registry or HTTP/UI, and tag it explicitly.
+
+## Concurrent transactions (verified on Odoo 20.0 Community)
+
+A `TransactionCase` runs in one uncommitted transaction, so it cannot show a
+race. The rules under test are in the Concurrency section of
+`odoo-addon-development/references/model-and-orm.md`.
+
+Setup:
+
+- These tests commit. Run them only on a disposable database created for the run,
+  never on a shared, customer or production database, and drop it afterwards.
+- Use unique keys per round. Register cleanup before starting workers if other
+  tests share the database: rollback does not remove committed fixtures or
+  worker-created records.
+- Exclude the class from ordinary runs with its own tag, for example
+  `@tagged("post_install", "-at_install", "-standard", "my_concurrency")`, and run
+  that tag explicitly. Report it separately: a green default run did not include it.
+- Install the addon first, then run the tag in a new process without `-i` or `-u`.
+  An installation in the same process can leave a registry reload signalled.
+  Do not overwrite `registry.registry_sequence` to silence it: that can hide a
+  registry that really is out of date.
+- Extend `BaseCase` and open real cursors with `Registry(get_db_name()).cursor()`,
+  one per worker thread. Do not enter `HttpCase` or registry test mode, which
+  route new cursors to the test's own transaction.
+- The runner holds `Registry._lock`, so workers can hang while opening an
+  environment. Replace it for the class with a scoped
+  `patch.object(Registry, "_lock", DummyRLock())` (`odoo.tests.common`), as Odoo's
+  own registry test mode does. Nothing else may load a registry or change modules
+  meanwhile.
+- Apply every `patch` once in the main thread, before the workers start and until
+  they have ended. Overlapping `patch` calls on the same model method from several
+  threads can restore in the wrong order and leave a mock behind, which then
+  breaks unrelated tests intermittently.
+
+Race:
+
+- Let each worker run one query to fix its snapshot, then wait on a
+  `threading.Barrier` with a timeout. Without it the workers may simply run one
+  after another.
+- Wrap only the job in `odoo.http.retrying.retrying` to test what a request does.
+  Keep the barrier outside that callable: a retry would wait for workers that have
+  already finished.
+- Also run one controlled stale-snapshot transaction without the retry and assert
+  the outcome the implementation should give, which proves the race was real:
+  `SerializationFailure` for a guard row or an `ON CONFLICT` insert,
+  `UniqueViolation` for a plain insert.
+- Abort the barrier when a worker fails, collect worker exceptions and raise them
+  in the main thread: an exception in a thread does not fail the test by itself.
+- Bound database waits as well as `join`. Run `SET LOCAL statement_timeout` at the
+  start of every attempt, so inside the retried callable too: the rollback before a
+  retry clears it.
+- A join timeout does not stop the thread, so fail the test, and do not restore
+  patches or clean up fixtures while a worker is alive. Give the whole test process
+  a time limit from outside, so a stuck worker cannot hang the run.
+- Repeat each race several rounds with new keys. Check what every worker returned,
+  then assert the final committed state from a fresh transaction.
 
 Verified official paths:
 
