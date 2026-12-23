@@ -4,7 +4,7 @@ Destination: `ocloud-odoo-skills`, `odoo-addon-development` and `odoo-testing`
 Branch: `proposal/odoo20-concurrency-tests`
 Author harness: Claude Code
 Type: edit existing skills
-Status: proposed, not reviewed
+Status: revised after review round 1, not approved
 
 ## Observed problem
 
@@ -41,8 +41,20 @@ where the `ValidationError` is the wanted result. Not checked on Odoo 17 to 19.
   | `ON CONFLICT DO NOTHING` | `SerializationFailure` |
   | `ON CONFLICT DO UPDATE` | `SerializationFailure` |
 
+  When the conflicting row is visible or was inserted by the same transaction,
+  neither form fails: `DO NOTHING RETURNING` gives no row and `DO UPDATE` changes
+  the existing row.
+
 - The test pattern runs in a custom numbering addon on Odoo 20.0 Community:
   `0 failed, 0 error(s) of 10 tests`.
+  That run installed the addon in the same process and aligned `registry_sequence`
+  by hand. The review showed that this can hide a stale registry, so the text
+  recommends a separate process instead (`odoo/service/server.py` runs post-install
+  tests of installed modules without an update).
+- That variant was then run: addon installed first, then the tag in a new process
+  without `-i` or `-u` and without touching `registry_sequence`:
+  `0 failed, 0 error(s) of 9 tests`, no registry reload in the log. The tenth test
+  of the first run belongs to a second addon and was not repeated.
 - Two overlapping `patch.object` calls stopped in start order leave a `MagicMock`
   on the class (reproduced in plain Python).
 
@@ -59,3 +71,10 @@ extended here. No threaded test guidance was found.
 
 Reviewer: a different harness (Codex). Check correctness against Odoo 20 source,
 safety of the raw SQL advice, duplication and portability. Milzam approves the merge.
+
+## Review record
+
+- Round 1, Codex, commit `eaa2e2a`: changes required (0 blocker, 3 major, 3 minor).
+  All six were checked and accepted: `ON CONFLICT` claim too broad, manual
+  `registry_sequence` change, barrier inside a retried callable, `IntegrityError`
+  conversion too absolute, cleanup of committed fixtures, missing outcome cases.
