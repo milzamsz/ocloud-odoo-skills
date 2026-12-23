@@ -56,13 +56,16 @@ on the rules below.
   user input.
 - When losing should be invisible (allocators, ledgers, get-or-create) and the
   ORM cannot express it, consider `INSERT ... ON CONFLICT` on that key, on a table
-  the addon owns. The outcome depends on the conflicting row:
+  the addon owns. For a single-row insert the outcome depends on the conflicting row:
   - committed by another transaction but outside the snapshot:
     `SerializationFailure`, which the retry layer below does retry;
-  - visible, or inserted by the same transaction: no error. `DO NOTHING` returns
-    no row from `RETURNING`, so handle the empty result; `DO UPDATE` changes the
-    existing row, so use it only when that change is correct, never just to
-    provoke a retry.
+  - visible, or inserted by an earlier statement of the same transaction: the
+    chosen action applies, without an error. `DO NOTHING` returns no row from
+    `RETURNING`, so handle the empty result; `DO UPDATE` changes the existing row,
+    so use it only when that change is correct, never just to provoke a retry.
+
+  Deduplicate the keys before a multi-row `DO UPDATE`: the same key twice in one
+  statement raises `CardinalityViolation`.
 
   Confirm that the caller retries the whole transaction. Document why SQL is
   needed, parameterize it, handle access, company rules, constraints, cache and

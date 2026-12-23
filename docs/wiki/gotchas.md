@@ -41,7 +41,7 @@ Traps that earlier changes hit. Check this page before you finish.
 - `icon=` names outside the shipped Material Symbols subset render as broken glyphs.
 - Removing a stored field drops its column at the end of the update, and its obsolete view can break other modules' view validation until then. Copy data and remove an owned leaf view in a `pre-migrate` script; test on an old-state copy.
 - Odoo 20 cursors are REPEATABLE READ: an advisory lock does not refresh the snapshot. See `model-and-orm.md` in `odoo-addon-development`.
-- A lost race on a unique constraint is not retried and reaches the user as a `ValidationError`. A targeted `INSERT ... ON CONFLICT` turns a conflict with a row outside the snapshot into a retried serialization failure; a visible conflict follows the chosen action without an error. Same section; testing it is in `test-seams.md` of `odoo-testing`.
+- Odoo 20.0: a lost race on a unique constraint is not retried; uncaught in a request with an open cursor, it becomes a `ValidationError`. A targeted `INSERT ... ON CONFLICT` against a committed row outside the snapshot raises a retryable `SerializationFailure` instead; a visible conflict follows the chosen action. Check the caller's retry policy. Same section; testing it is in `test-seams.md` of `odoo-testing`.
 
 ## Local Odoo environments
 

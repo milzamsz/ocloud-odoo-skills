@@ -64,14 +64,20 @@ Race:
 - Wrap only the job in `odoo.http.retrying.retrying` to test what a request does.
   Keep the barrier outside that callable: a retry would wait for workers that have
   already finished.
-- Also run one stale-snapshot transaction without the retry and assert the
-  `SerializationFailure`, which proves the race was real.
+- Also run one controlled stale-snapshot transaction without the retry and assert
+  the outcome the implementation should give, which proves the race was real:
+  `SerializationFailure` for a guard row or an `ON CONFLICT` insert,
+  `UniqueViolation` for a plain insert.
 - Abort the barrier when a worker fails, collect worker exceptions and raise them
   in the main thread: an exception in a thread does not fail the test by itself.
-- Bound database waits (`SET LOCAL statement_timeout`) as well as `join`. A join
-  timeout does not stop the thread, so fail the test, and do not restore patches or
-  clean up fixtures while a worker is alive.
-- Repeat each race several rounds and assert the final committed state.
+- Bound database waits as well as `join`. Run `SET LOCAL statement_timeout` at the
+  start of every attempt, so inside the retried callable too: the rollback before a
+  retry clears it.
+- A join timeout does not stop the thread, so fail the test, and do not restore
+  patches or clean up fixtures while a worker is alive. Give the whole test process
+  a time limit from outside, so a stuck worker cannot hang the run.
+- Repeat each race several rounds with new keys. Check what every worker returned,
+  then assert the final committed state from a fresh transaction.
 
 Verified official paths:
 

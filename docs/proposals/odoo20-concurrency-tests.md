@@ -4,7 +4,7 @@ Destination: `ocloud-odoo-skills`, `odoo-addon-development` and `odoo-testing`
 Branch: `proposal/odoo20-concurrency-tests`
 Author harness: Claude Code
 Type: edit existing skills
-Status: revised after review round 1, not approved
+Status: revised after review round 2; see the review record
 
 ## Observed problem
 
@@ -78,3 +78,8 @@ safety of the raw SQL advice, duplication and portability. Milzam approves the m
   All six were checked and accepted: `ON CONFLICT` claim too broad, manual
   `registry_sequence` change, barrier inside a retried callable, `IntegrityError`
   conversion too absolute, cleanup of committed fixtures, missing outcome cases.
+- Round 2, Codex, commit `7f4e775`: changes required (0 blocker, 1 major, 4 minor).
+  All five were accepted: statement timeout lost on retry, wiki wording, multi-row
+  `DO UPDATE`, expected error per strategy, allocator invariant in the outcome case.
+  Checked on PostgreSQL 17: `SET LOCAL` is cleared by rollback, and a repeated key in
+  one `DO UPDATE` statement raises `CardinalityViolation`.
