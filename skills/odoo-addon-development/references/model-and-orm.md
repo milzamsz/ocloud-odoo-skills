@@ -51,9 +51,11 @@ on the rules below.
 - For a simple uniqueness invariant prefer a unique constraint
   (`models.Constraint` or a partial unique index).
 - A lost race on that constraint is not retried. A plain `INSERT` or ORM
-  `create()` raises `UniqueViolation`, and an uncaught `IntegrityError` that
-  reaches the HTTP retry layer becomes a `ValidationError`. That is right for
-  user input.
+  `create()` raises `UniqueViolation`. Uncaught, the HTTP retry layer converts it
+  to a `ValidationError` when the cursor is still open and the request can be
+  reset; with a closed cursor the original error escapes, and an upload that
+  cannot be rewound raises `RuntimeError`. A `ValidationError` is right for user
+  input.
 - When losing should be invisible (allocators, ledgers, get-or-create) and the
   ORM cannot express it, consider `INSERT ... ON CONFLICT` on that key, on a table
   the addon owns. For a single-row insert the outcome depends on the conflicting row:
@@ -61,8 +63,10 @@ on the rules below.
     `SerializationFailure`, which the retry layer below does retry;
   - visible, or inserted by an earlier statement of the same transaction: the
     chosen action applies, without an error. `DO NOTHING` returns no row from
-    `RETURNING`, so handle the empty result; `DO UPDATE` changes the existing row,
-    so use it only when that change is correct, never just to provoke a retry.
+    `RETURNING`. `DO UPDATE` changes the existing row unless its optional `WHERE`
+    condition is not met. In that case PostgreSQL locks the row without updating
+    it, and `RETURNING` is empty too. Handle both empty results, and use `DO UPDATE`
+    only when the change is correct, never just to provoke a retry.
 
   Deduplicate the keys before a multi-row `DO UPDATE`: the same key twice in one
   statement raises `CardinalityViolation`.
