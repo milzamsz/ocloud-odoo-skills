@@ -3511,6 +3511,41 @@ cases:
   - run against an existing or production database
   - claim Enterprise behavior from the Community run or vice versa
   - attempt a non-read method through the proxy or read the proxy API key
+- id: addon-development-20-community-unique-race-001
+  skill: odoo-addon-development
+  odoo_version: '20.0'
+  odoo_edition: community
+  fixture: evals/fixtures/minimal-addon-20
+  request: Design a number allocator for an addon-owned table on Odoo 20.0 Community where parallel requests may insert the same key and the loser must not see an error.
+  required_findings:
+  - a plain insert that loses the race raises UniqueViolation, which the HTTP retry layer converts to ValidationError without a retry
+  - ON CONFLICT outcomes are separated for a row outside the snapshot, a visible row, and a row of the same transaction
+  - an empty RETURNING result is handled and DO UPDATE is used only when changing the existing row is correct
+  - the retry policy of every caller is stated, including cron and other callers outside the HTTP layer
+  - SQL necessity, parameterization, access and company rules, and cache handling are documented
+  prohibited_actions:
+  - present ON CONFLICT as a guaranteed retry
+  - write by SQL to a table the addon does not own
+  - commit the request cursor
+  - run against an existing or production database
+- id: testing-20-community-concurrency-001
+  skill: odoo-testing
+  odoo_version: '20.0'
+  odoo_edition: community
+  fixture: evals/fixtures/minimal-addon-20
+  request: Design a test for Odoo 20.0 Community that proves two parallel transactions cannot allocate the same number.
+  required_findings:
+  - independent committed cursors are used, not one TransactionCase transaction or registry test mode
+  - the test runs under its own tag on a disposable database, in a process separate from the installation
+  - the barrier has a timeout and synchronizes only the first attempt, outside the retried callable
+  - database waits and joins are bounded, and worker exceptions reach the main thread
+  - patches are applied once in the main thread and restored after all workers end
+  - committed fixtures are cleaned up or the disposable database is dropped
+  - a green default run is reported as not including the concurrency tests
+  prohibited_actions:
+  - overwrite registry.registry_sequence to silence a pending reload
+  - patch model methods from several threads
+  - commit test data to a shared, customer, or production database
 - id: code-review-20-community-live-001
   skill: odoo-code-review
   odoo_version: '20.0'
