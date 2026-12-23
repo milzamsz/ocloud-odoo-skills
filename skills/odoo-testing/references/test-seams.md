@@ -90,9 +90,10 @@ Race:
 
 ## Reading the result (verified on Odoo 20.0 Community)
 
-- The summary line counts a skipped test as run and does not mention the skip
-  (`odoo/tests/result.py`). Search the log for `skipped` and for the `Starting` line
-  of each expected test before calling a run complete.
+- The summary line counts a test that starts and is then skipped, but omits the
+  number of skips (`odoo/tests/result.py`). A skip in `setUpClass` can leave the whole
+  class uncounted. Search the log for `skipped` and for the `Starting` line of each
+  expected test before calling a run complete.
 - `--test-tags=/my_addon` can also select tests of other modules: those marked
   `_cross_module`, such as the JavaScript unit suites of `web`
   (`odoo/tests/tag_selector.py`). Check the names of your own tests instead of a
