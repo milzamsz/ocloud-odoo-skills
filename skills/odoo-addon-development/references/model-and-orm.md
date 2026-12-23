@@ -90,6 +90,9 @@ on the rules below.
   context (`with self.env.registry.cursor() as cr:` commits it on success). It
   holds only that record, built from committed inputs. Never commit the request
   cursor.
+- Before writing a test with threads, read "Concurrent transactions" in
+  `odoo-testing/references/test-seams.md`. Without its lock patch, own tag and
+  separate process, workers block before they reach the code under test.
 - Prove it with two real cursors on committed fixtures, one holding its snapshot
   while the other commits, including a missing guard row. Unit tests inside the
   uncommitted test transaction cannot show it.
