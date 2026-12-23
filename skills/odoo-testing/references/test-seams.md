@@ -21,7 +21,9 @@ only for risk the narrow test cannot observe.
 Odoo 18 `TransactionCase` uses savepoints for methods and does not commit;
 shared records belong in `setUpClass`. Ordinary addon test cases receive
 `standard` and `at_install` tags. Reserve `post_install` for behavior that
-needs the installed registry or HTTP/UI, and tag it explicitly.
+needs the installed registry or HTTP/UI, and tag it explicitly. In Odoo 20.0 the
+defaults are `standard` and `post_install` instead (`BaseCase.__init_subclass__` in
+`odoo/tests/common.py`).
 
 ## Concurrent transactions (verified on Odoo 20.0 Community)
 
@@ -54,7 +56,9 @@ Setup:
 - Apply every `patch` once in the main thread, before the workers start and until
   they have ended. Overlapping `patch` calls on the same model method from several
   threads can restore in the wrong order and leave a mock behind, which then
-  breaks unrelated tests intermittently.
+  breaks unrelated tests intermittently. `mute_logger` counts as a patch: it
+  changes the logger for the whole process, so leave it only after the check that
+  no worker is alive.
 
 Race:
 
@@ -73,9 +77,10 @@ Race:
 - Bound database waits as well as `join`. Run `SET LOCAL statement_timeout` at the
   start of every attempt, so inside the retried callable too: the rollback before a
   retry clears it.
-- A join timeout does not stop the thread, so fail the test, and do not restore
-  patches or clean up fixtures while a worker is alive. Give the whole test process
-  a time limit from outside, so a stuck worker cannot hang the run.
+- Give every `join` a timeout, in cleanup code too. It does not stop the thread, so
+  fail the test, and do not restore patches or clean up fixtures while a worker is
+  alive: leave them and let the run end. Give the whole test process a time limit
+  from outside, so a stuck worker cannot hang the run.
 - Repeat each race several rounds with new keys. Check what every worker returned,
   then assert the final committed state from a fresh transaction.
 
