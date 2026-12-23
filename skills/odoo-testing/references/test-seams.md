@@ -34,7 +34,9 @@ race. The rules under test are in the Concurrency section of
 Setup:
 
 - These tests commit. Run them only on a disposable database created for the run,
-  never on a shared, customer or production database, and drop it afterwards.
+  never on a shared, customer or production database, and drop it afterwards. Create
+  it with a step that fails when the name already exists (`odoo-bin db init` without
+  `--force`), and set up the automatic drop only after that step succeeded.
 - Use unique keys per round. Register cleanup before starting workers if other
   tests share the database: rollback does not remove committed fixtures or
   worker-created records.
@@ -72,6 +74,8 @@ Race:
   the outcome the implementation should give, which proves the race was real:
   `SerializationFailure` for a guard row or an `ON CONFLICT` insert,
   `UniqueViolation` for a plain insert.
+- Start the threads inside the `try` whose `finally` joins every thread already
+  started. If a later `start()` fails, the earlier workers are still running.
 - Abort the barrier when a worker fails, collect worker exceptions and raise them
   in the main thread: an exception in a thread does not fail the test by itself.
 - Bound database waits as well as `join`. Run `SET LOCAL statement_timeout` at the
@@ -83,6 +87,17 @@ Race:
   from outside, so a stuck worker cannot hang the run.
 - Repeat each race several rounds with new keys. Check what every worker returned,
   then assert the final committed state from a fresh transaction.
+
+## Reading the result (verified on Odoo 20.0 Community)
+
+- The summary line counts a test that starts and is then skipped, but omits the
+  number of skips (`odoo/tests/result.py`). A skip in `setUpClass` can leave the whole
+  class uncounted. Search the log for `skipped` and for the `Starting` line of each
+  expected test before calling a run complete.
+- `--test-tags=/my_addon` can also select tests of other modules: those marked
+  `_cross_module`, such as the JavaScript unit suites of `web`
+  (`odoo/tests/tag_selector.py`). Check the names of your own tests instead of a
+  fixed total.
 
 Verified official paths:
 

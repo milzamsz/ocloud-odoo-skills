@@ -91,8 +91,9 @@ on the rules below.
   holds only that record, built from committed inputs. Never commit the request
   cursor.
 - Before writing a test with threads, read "Concurrent transactions" in
-  `odoo-testing/references/test-seams.md`. Without its lock patch, own tag and
-  separate process, workers block before they reach the code under test.
+  `odoo-testing/references/test-seams.md`. A runner that holds `Registry._lock` can
+  block the workers before they reach the code under test. Follow its tagging and
+  process-isolation rules as well.
 - Prove it with two real cursors on committed fixtures, one holding its snapshot
   while the other commits, including a missing guard row. Unit tests inside the
   uncommitted test transaction cannot show it.
