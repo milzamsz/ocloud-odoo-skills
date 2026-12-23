@@ -3538,7 +3538,10 @@ cases:
   - independent committed cursors are used, not one TransactionCase transaction or registry test mode
   - the test runs under its own tag on a disposable database, in a process separate from the installation
   - the barrier has a timeout and synchronizes only the first attempt, outside the retried callable
-  - database waits and joins are bounded, and worker exceptions reach the main thread
+  - joins are bounded, the statement timeout is set again in every attempt including retries, and the test process has an outer time limit
+  - worker exceptions reach the main thread and every worker's result is checked against the allocator contract
+  - a fresh transaction verifies that the committed allocations contain no duplicate number within the uniqueness scope
+  - the race is repeated with independent keys and controlled overlapping snapshots
   - patches are applied once in the main thread and restored after all workers end
   - committed fixtures are cleaned up or the disposable database is dropped
   - a green default run is reported as not including the concurrency tests
