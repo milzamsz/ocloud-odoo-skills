@@ -16,11 +16,44 @@ only for risk the narrow test cannot observe.
 | Integration | adapter boundary with mocked remote | payload, retry, timeout, idempotency |
 | Upgrade | representative pre-upgrade data | post-upgrade invariants and reconciliation |
 | Query regression | `assertQueryCount` after warm-up | bounded query count for representative batch |
+| Concurrent transactions | parallel committed transactions, see below | final invariant holds; every worker finishes |
 
 Odoo 18 `TransactionCase` uses savepoints for methods and does not commit;
 shared records belong in `setUpClass`. Ordinary addon test cases receive
 `standard` and `at_install` tags. Reserve `post_install` for behavior that
 needs the installed registry or HTTP/UI, and tag it explicitly.
+
+## Concurrent transactions (verified on Odoo 20.0)
+
+A `TransactionCase` runs in one uncommitted transaction, so it cannot show a
+race. The rules under test are in the Concurrency section of
+`odoo-addon-development/references/model-and-orm.md`.
+
+- Commit the fixtures, so run on a disposable database only. Use unique keys per
+  round rather than relying on rollback.
+- Extend `BaseCase` and open real cursors with `Registry(get_db_name()).cursor()`,
+  one per worker thread. Do not enter `HttpCase` or registry test mode, which
+  route new cursors to the test's own transaction.
+- Exclude the class from ordinary runs with its own tag, for example
+  `@tagged("post_install", "-at_install", "-standard", "my_concurrency")`, and run
+  that tag explicitly. Report it separately: a green default run did not include it.
+- The runner holds `Registry._lock`, so workers can hang while opening an
+  environment. Replace it for the class with `DummyRLock` from
+  `odoo.tests.common`, as Odoo's own registry test mode does.
+- If an installation in the same process signalled a registry reload, set
+  `registry.registry_sequence` to the current value before starting workers.
+- Let each worker run one query to fix its snapshot, then wait on a
+  `threading.Barrier`. Without it the workers may simply run one after another.
+- Wrap each job in `odoo.http.retrying.retrying` to test what a request does.
+  Also test one stale-snapshot transaction without it and assert the
+  `SerializationFailure`, which proves the race was real.
+- Join with a timeout, fail if a thread is still alive, and collect worker
+  exceptions: an exception in a thread does not fail the test by itself.
+- Repeat each race several rounds and assert the final committed state.
+- Apply `patch` once in the main thread, before the workers start and until they
+  have joined. Overlapping `patch` calls on the same model method from several
+  threads can restore in the wrong order and leave a mock behind, which then
+  breaks unrelated tests intermittently.
 
 Verified official paths:
 

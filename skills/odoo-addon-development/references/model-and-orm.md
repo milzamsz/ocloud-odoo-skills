@@ -50,6 +50,15 @@ on the rules below.
   on rows the outer transaction holds locked.
 - For a simple uniqueness invariant prefer a unique constraint
   (`models.Constraint` or a partial unique index).
+- A lost race on that constraint is not retried. When a concurrent transaction
+  has inserted the same key, a plain `INSERT` or ORM `create()` raises
+  `UniqueViolation`, and the retry layer below turns every `IntegrityError` into a
+  `ValidationError` for the user. That is right for user input. If losing the race
+  should be invisible (allocators, ledgers, get-or-create), use `INSERT ... ON
+  CONFLICT` on that key: at REPEATABLE READ a conflict with a row outside the
+  snapshot raises `SerializationFailure` instead, which is retried. Use this raw
+  SQL only on a table the addon owns, parameterized, with access checks,
+  constraints, cache and computed fields handled explicitly.
 - `pg_advisory_xact_lock` only serializes: the waiting transaction keeps its old
   snapshot and can still insert a duplicate. When every contender updates the
   same existing guard row (for example a no-op `UPDATE ... SET write_date =

@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-addon-development` 1.1.2 and `odoo-testing` 1.1.2 (proposal): a lost race on a unique constraint is not retried, while `INSERT ... ON CONFLICT` turns it into a retried serialization failure; how to write a threaded test with real committed transactions on Odoo 20.0. Wiki gotcha added.
 - `odoo-addon-development` 1.1.1: Odoo 20 reference adds executed traps (OWL 3 API and template globals, the Material Symbols icon subset, field and view removal during upgrade); `model-and-orm.md` adds REPEATABLE READ concurrency rules (fresh cursor for cross-transaction guards, row update instead of an advisory lock, committed audit rows). From a custom fleet addon on Odoo 20.0 Community, each reproduced and fixed.
 - `odoo-integration-design` 0.2.0: step 6 adds a single-sender design for high-risk external commands without idempotency (exclusive pending claim per target with a recheck, claim and audit in a separately owned transaction, ambiguous outcomes stay pending until reconciled, no cron, bulk action or automatic retry, concurrency and replay tests). An evaluation case for it is a follow-up change.
 - Wiki gotchas: the four Odoo 20 traps above.
