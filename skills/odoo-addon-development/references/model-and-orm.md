@@ -65,8 +65,8 @@ on the rules below.
     chosen action applies, without an error. `DO NOTHING` returns no row from
     `RETURNING`. `DO UPDATE` changes the existing row unless its optional `WHERE`
     condition is not met. In that case PostgreSQL locks the row without updating
-    it, and `RETURNING` is empty too. Handle both empty results, and use `DO UPDATE` only when the change is correct, never just
-    to provoke a retry.
+    it, and `RETURNING` is empty too. Handle both empty results, and use `DO UPDATE`
+    only when the change is correct, never just to provoke a retry.
 
   Deduplicate the keys before a multi-row `DO UPDATE`: the same key twice in one
   statement raises `CardinalityViolation`.
