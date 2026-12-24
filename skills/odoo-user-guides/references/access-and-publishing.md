@@ -18,6 +18,15 @@ Odoo sign-in in short: Odoo sends a signed ticket that expires within a minute a
 - Set the host to refuse requests when the check cannot run, for example after a free daily quota.
 - Protected answers are never stored in a shared cache. After adding protection, purge the cache of the docs address and remove old public deployments; preview addresses stay reachable otherwise.
 
+## Switch from one sign-in to another
+
+1. Install and configure the Odoo side first; the site keeps the old sign-in meanwhile.
+2. Store the secret in both places from a private file and compare a short fingerprint of both. Only then delete the file.
+3. Publish, then test a valid and a forged ticket against the live site.
+4. Remove the old password and the old deployments last: they stay readable with the old password at their own preview address.
+
+A deploy to production ships everything on the branch. Read what else it contains; when another feature waits for a condition, release only the sign-in from the version that runs now.
+
 ## Move addresses
 
 Redirect old addresses to the new ones and test them signed in and signed out. Change the page that opens after sign-in too.

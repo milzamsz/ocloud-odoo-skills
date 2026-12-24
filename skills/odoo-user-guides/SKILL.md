@@ -63,6 +63,7 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 - Standard Odoo help first: link to the official documentation for a standard task the customer has not changed, unless staff need it in their own language.
 - A guide for the customer's modules, rules and exceptions is worth more than one more article about standard screens.
 - Moved or renamed articles keep a redirect from the old address.
+- For readers in a second language, keep one source language. The translation has the same articles, steps and images, checked by a test, and explains local terms such as tax and social security names.
 - When the guide and the screen disagree, the screen wins. When the screen and the agreed process disagree, report it as a finding; do not document a workaround as the rule.
 - Text you could not test is marked as not tested in the handover.
 
