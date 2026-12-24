@@ -38,10 +38,10 @@ Redirect old addresses to the new ones and test them signed in and signed out. C
 
 ## Publish
 
-1. Confirm which branch the project publishes from. Merge there first, or say clearly that another branch is live.
-2. With stacked pull requests, look at that branch after merging: a pull request can be "merged" into another branch. The difference with the tested commit must be empty.
-3. On a new host, or when the sign-in changes, first test with a build without customer content, or on a local or isolated copy with the same access settings: request pages, images and the search index without a session.
-4. Agree with the owner what happens when the check after publishing fails: which version comes back, or that the site is taken offline.
-5. Publish, then request every file of the build without a session and count the answers. All must be refused or sent to the sign-in.
-6. Try a wrong password, or a portal user, and one real sign-in by a staff member.
+1. Confirm which branch the project publishes from, and whether merging into it publishes by itself.
+2. Before that merge, on a new host or when the sign-in changes: test with a build without customer content, or on a local or isolated copy with the same access settings. Request pages, images and the search index without a session.
+3. Before that merge, agree with the owner what happens when the check after publishing fails: which version comes back, or that the site is taken offline.
+4. Merge, then publish from that branch, or say clearly that another branch is live. With stacked pull requests, look at the branch after merging: a pull request can be "merged" into another one. The difference with the tested commit must be empty.
+5. Protected guide: request every published file without a session and count the answers. All must be refused or sent to the sign-in. Then try a wrong password or a portal user, and one real sign-in by a staff member.
+6. Guide approved as public: check instead that only the approved content is there.
 7. When automatic checks did not run, say so and give the local results. Never report them as passed.
