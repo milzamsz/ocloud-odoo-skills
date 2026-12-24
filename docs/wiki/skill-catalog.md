@@ -43,6 +43,7 @@ and Enterprise. Every skill's output template is in its `assets/` folder.
 | `odoo-website-portal` | Website, portal, and public-route design | experimental | advisory | 17–20 CE/EE | platform |
 | `odoo-dynamic-dashboard` | Installable data XML for the NexGen dynamic dashboard addon, with a validator script | experimental | advisory | 20 CE | platform |
 | `odoo-process-flowchart` | Interactive swimlane process map (HTML) and chapter PNGs, with build and check scripts | experimental | read-only | version-independent | platform |
+| `odoo-user-guides` | Staff guide site of a customer's Odoo: articles, section maps, numbered screenshots, access, publishing | experimental | advisory | version-independent | platform |
 
 ## Phase 3: controlled live integration
 

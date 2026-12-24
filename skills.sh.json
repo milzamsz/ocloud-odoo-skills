@@ -18,6 +18,7 @@
         "odoo-oca-development",
         "odoo-data-model-diagram",
         "odoo-process-flowchart",
+        "odoo-user-guides",
         "odoo-code-tracing"
       ]
     },

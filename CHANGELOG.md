@@ -21,6 +21,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Added
 
+- New experimental skill `odoo-user-guides` (0.1.0, advisory, version-independent): the staff guide of a customer's Odoo as a documentation site. Procedure from two customer guides on Odoo 20.0 Community: extend what exists, compare text with production, section maps from the articles, scripted screenshots numbered like the steps, access and publishing checks. One outcome case and 18 trigger prompts; no model run yet.
 - New experimental skill `odoo-bank-statement-tieout` (0.1.0, read-only, version-independent;
   schema notes checked on Odoo 20.0 Community with 17-19 differences named). It maps every bank
   statement line to the Odoo transaction behind it, runs three separate check groups (map = Odoo,

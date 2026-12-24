@@ -1,0 +1,98 @@
+---
+name: odoo-user-guides
+description: Use this skill when writing, updating or publishing the end-user guide of a customer's Odoo as a documentation site - step-by-step articles per department for staff, a process map per section, numbered screenshots from sample data, sign-in protection, and corrections after a go-live or upgrade changed what users see. Do not use it for a single swimlane map or video chapter cards, developer or API documentation, an addon README, a functional design, or pages of the customer's public Odoo website.
+license: MIT
+compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; it was worked out on Odoo 20.0 Community. Screenshots need a browser automation tool such as Playwright, and publishing needs a static host that can require sign-in.
+metadata:
+  version: "0.1.0"
+  author: OCloud
+  status: experimental
+  risk: advisory
+  odoo:
+    versions: []
+    editions: []
+  hermes:
+    tags: [odoo, documentation, user-guide, training, screenshots]
+---
+
+# Odoo User Guides
+
+## Purpose
+
+Give the customer's staff a guide that matches the Odoo they open every day: one task per article, buttons named as on their screen, pictures numbered like the steps, and readable only by the people who should read it.
+
+## Use when
+
+- staff need working instructions for their own Odoo, per department;
+- an existing guide must be brought up to date after a go-live, an upgrade, a new module or a changed address;
+- a guide needs process maps, numbered screenshots or a sign-in.
+
+## Do not use when
+
+- one process map or cards for a video are enough: `odoo-process-flowchart`;
+- the process itself is not agreed: `odoo-solution-design` or the matching `odoo-functional-*` skill;
+- the page belongs to the customer's own website or portal: `odoo-website-portal`;
+- a sign-in addon or another module must be built or deployed: `odoo-addon-development`, `odoo-deployment-operations`.
+
+## Required inputs
+
+- Odoo version, edition and installed modules (`odoo-context-discovery`), and which address staff use for production.
+- Who reads the guide: departments, portal users, outside parties with an internal account.
+- The existing guide, if any: repository, branch that is live, open pull requests, how readers sign in.
+- A sample database, or permission to use a neutralized copy, for screenshots.
+- Host, account and domain, chosen by the customer or owner.
+
+## Preconditions
+
+- The repository of an existing guide is clean and nobody else is working in it.
+- Refreshing a shared development database from production replaces its data: that needs the owner's yes, a backup and neutralization, and is a separate procedure (`odoo-deployment-operations`).
+
+## Workflow
+
+1. **Look for what exists.** Check the repository, the live site and earlier decisions before starting from a template. OCloud projects start from `ocloud-docs-template` and follow its README; an existing guide gets the missing parts of it, not a rewrite.
+2. **Compare the text with production.** Search the guide for addresses, "not yet live", "being prepared" and dates, and test each claim against the running system. Name buttons, menus and icons from the screen in the language staff use, not from memory or Odoo's own manual: themes and translations change them.
+3. **Outline by department, one task per article.** Numbered steps, then the exceptions people really meet, then what happens next. Say plainly when a feature is not in use yet or a decision is open.
+4. **Draw the maps from the articles.** One map per section, seven steps or fewer, lanes by role (or by phase when one role does everything), each box linked to its article. One map on the home page shows how the sections connect. Do not add a step that no article or source supports.
+5. **Take the screenshots.** Follow `references/screenshots.md`.
+6. **Protect the site.** Follow `references/access-and-publishing.md`. Keep an access method the owner already chose; propose a change, do not make it.
+7. **Check, then publish** with the owner's approval, and test the live address again.
+8. **Hand over.** List what the customer must review, which screens have no guide yet, and who updates the guide after the next upgrade.
+
+## Decision rules
+
+- Standard Odoo help first: link to the official documentation for a standard task the customer has not changed, unless staff need it in their own language.
+- A guide for the customer's modules, rules and exceptions is worth more than one more article about standard screens.
+- Moved or renamed articles keep a redirect from the old address.
+- When the guide and the screen disagree, the screen wins. When the screen and the agreed process disagree, report it as a finding; do not document a workaround as the rule.
+- Text you could not test is marked as not tested in the handover.
+
+## Safety rules
+
+- Never take screenshots from production, and never press buttons on a copy that is not neutralized.
+- No real names, identity numbers, phone numbers, bank accounts, purchase prices, margins, recipes or company totals. Every reader sees every page, so hide what Odoo hides from some of them.
+- Passwords and shared secrets go from file or prompt to the host's secret store. They never appear in the repository, the output or a pull request.
+- Publishing, DNS changes, database refreshes and production deploys each need approval.
+
+## Required output
+
+- the guide in its repository, with maps, images and tests;
+- the published address, or a pull request when publishing is not approved;
+- a short report: what changed, exact check results, corrections to outdated text, findings about the ERP, what is not covered or not tested.
+
+## Verification
+
+- Links, build and unit tests pass; the site is checked in a browser on a laptop and a phone width, in light and dark.
+- Every image was looked at after the last capture, and its numbers equal the steps of its article.
+- Without signing in, every published file is refused, including images, the search index, old addresses and preview addresses.
+- The published version equals the tested commit on the main branch.
+
+## References to load
+
+- `references/screenshots.md` before the first capture.
+- `references/access-and-publishing.md` before choosing the sign-in, moving addresses or publishing.
+
+## Failure and escalation
+
+- No safe database for screenshots: publish the text without images and say so.
+- The guide turns out to be publicly readable: close access first, then tell the owner what was open and since when.
+- A step in the guide does not work in Odoo: stop documenting it and report it with the exact screen and message.
