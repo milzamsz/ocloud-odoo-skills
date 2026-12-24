@@ -1,0 +1,21 @@
+[
+  {"query": "Create the user guide for our client's Odoo: step-by-step articles for warehouse, sales and finance staff on a documentation site.", "should_trigger": true, "notes": "Core request."},
+  {"query": "Buatkan panduan pengguna Odoo untuk staf gudang dan kasir, lengkap dengan gambar bernomor.", "should_trigger": true, "notes": "Indonesian: staff guide with numbered images."},
+  {"query": "We went live with Odoo last week and the user docs still tell people to sign in on the staging address. Bring the guide up to date.", "should_trigger": true, "notes": "Outdated guide after go-live."},
+  {"query": "Retake all screenshots of our Odoo user manual after the upgrade and number them like the steps.", "should_trigger": true, "notes": "Screenshots of an existing guide."},
+  {"query": "Our Odoo documentation site is public. Only employees with an Odoo account should be able to read it.", "should_trigger": true, "notes": "Access for a guide site."},
+  {"query": "Add a manufacturing section to our Odoo staff guide, with a process map at the top like the other sections.", "should_trigger": true, "notes": "New section with map in an existing guide."},
+  {"query": "Dokumentasi Odoo klien mau dipindah ke domain docs sendiri dan alamat lama harus tetap jalan.", "should_trigger": true, "notes": "Indonesian: moving a guide with redirects."},
+  {"query": "Write training material our cashiers can follow for opening and closing a POS session in our Odoo, as pages they can look up later.", "should_trigger": true, "notes": "End-user working instructions."},
+  {"query": "Set up the same kind of Odoo help site for our second customer.", "should_trigger": true, "notes": "Repeat for another customer."},
+  {"query": "Make an interactive swimlane map of the purchase approval process with one PNG per chapter for a video.", "should_trigger": false, "notes": "Single process map: odoo-process-flowchart."},
+  {"query": "Write the README of our custom addon with configuration and usage sections.", "should_trigger": false, "notes": "Addon documentation: odoo-addon-development or odoo-oca-development."},
+  {"query": "Change the About Us page on our Odoo website and add a contact form.", "should_trigger": false, "notes": "Customer website: odoo-website-portal."},
+  {"query": "Document the external API of our Odoo module for the integration partner.", "should_trigger": false, "notes": "Developer documentation."},
+  {"query": "Design how partial deliveries should work before we train the warehouse.", "should_trigger": false, "notes": "Process design: odoo-functional-inventory."},
+  {"query": "Write the runbook for backing up and restoring our Odoo production database.", "should_trigger": false, "notes": "Operations: odoo-deployment-operations."},
+  {"query": "Build an Odoo addon that signs users in to an external site with their Odoo account.", "should_trigger": false, "notes": "Addon development."},
+  {"query": "Create a PDF report layout for the delivery slip.", "should_trigger": false, "notes": "Reporting."},
+  {"query": "Write a step-by-step staff guide with numbered screenshots for our SAP Business One warehouse team.", "should_trigger": false, "notes": "Staff guide for another ERP."},
+  {"query": "Set up a documentation site for our Rust library with API pages.", "should_trigger": false, "notes": "Generic web and developer docs, not Odoo users."}
+]

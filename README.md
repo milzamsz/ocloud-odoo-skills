@@ -75,6 +75,7 @@ OCloud Odoo Skills creates a controlled layer that is:
 | `odoo-data-model-diagram` | Produce bounded logical Odoo ORM DBML diagrams from source and read-only metadata. |
 | `odoo-dynamic-dashboard` | Generate validated, installable dashboard XML for the NexGen `dynamic_dashboard_ai_nexgen` addon on Odoo 20 Community. |
 | `odoo-process-flowchart` | Map an agreed Odoo process as an interactive swimlane page with exception cases and one PNG per chapter. |
+| `odoo-user-guides` | Write, update and publish the staff guide of a customer's Odoo: articles, process maps, numbered screenshots and sign-in (experimental). |
 | `odoo-code-tracing` | Trace a bounded Odoo execution path and report source-evidenced side effects and security boundaries (18/19 Community, 20 Community/Enterprise; experimental). |
 | `odoo-website-portal` | Design website pages, portal documents, and public routes with verified access, template, and asset boundaries (17 to 20; experimental). |
 
