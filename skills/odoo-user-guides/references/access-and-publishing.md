@@ -6,11 +6,16 @@
 |---|---|---|
 | Shared password | few readers, no change in Odoo | nobody can be removed alone; change it when someone leaves |
 | Odoo sign-in (OCloud: addon `oc_docs_access`) | staff already work in Odoo | needs a module in production; every internal user passes, including outside parties with an internal account |
-| Public | text without customer rules or data | screenshots and exceptions usually rule it out |
+| Public, only with the owner's approval | text without customer rules or data | check the whole content first; screenshots and exceptions usually rule it out |
 
-An internal account is not the same as "may read everything". List the internal users who belong to a partner, bank or agency before choosing the Odoo sign-in, and ask the owner.
+An internal account is not the same as "may read everything". Ask the owner to check, in private, which internal accounts belong to a partner, bank or agency before choosing the Odoo sign-in. Report only the kind of account, how many, and the decision; no names in the repository, a pull request or the report.
 
-Odoo sign-in in short: Odoo sends a signed ticket that expires within a minute and is tied to the visitor's browser, and the site starts its own session. The site never sees a password, portal users are refused, and a neutralized copy loses the secret.
+Before using an Odoo sign-in, prove on a test system that the implementation at hand does all of this; keep the old sign-in until it does:
+
+- a signed ticket that expires within minutes, works in one browser only, and is refused when forged;
+- the site never receives the password;
+- portal and public users are refused;
+- a neutralized copy of the database loses the secret, so it cannot sign tickets for the real site.
 
 ## Close every path
 
@@ -33,8 +38,10 @@ Redirect old addresses to the new ones and test them signed in and signed out. C
 
 ## Publish
 
-1. Merge first, then publish from the main branch, or say clearly that a branch is live.
-2. With stacked pull requests, look at the main branch after merging: a pull request can be "merged" into another branch. The difference between main and the tested commit must be empty.
-3. Publish, then request every file of the build without a session and count the answers. All must be refused or sent to the sign-in.
-4. Try a wrong password, or a portal user, and one real sign-in by a staff member.
-5. When automatic checks did not run, say so and give the local results. Never report them as passed.
+1. Confirm which branch the project publishes from. Merge there first, or say clearly that another branch is live.
+2. With stacked pull requests, look at that branch after merging: a pull request can be "merged" into another branch. The difference with the tested commit must be empty.
+3. On a new host, or when the sign-in changes, first test with a build without customer content, or on a local or isolated copy with the same access settings: request pages, images and the search index without a session.
+4. Agree with the owner what happens when the check after publishing fails: which version comes back, or that the site is taken offline.
+5. Publish, then request every file of the build without a session and count the answers. All must be refused or sent to the sign-in.
+6. Try a wrong password, or a portal user, and one real sign-in by a staff member.
+7. When automatic checks did not run, say so and give the local results. Never report them as passed.

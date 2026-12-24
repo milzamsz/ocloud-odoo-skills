@@ -49,8 +49,8 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 
 ## Workflow
 
-1. **Look for what exists.** Check the repository, the live site and earlier decisions before starting from a template. OCloud projects start from `ocloud-docs-template` and follow its README; an existing guide gets the missing parts of it, not a rewrite.
-2. **Compare the text with production.** Search the guide for addresses, "not yet live", "being prepared" and dates, and test each claim against the running system. Name buttons, menus and icons from the screen in the language staff use, not from memory or Odoo's own manual: themes and translations change them.
+1. **Look for what exists.** Check the repository, the live site and earlier decisions before starting from a template. Start from the site template the organisation already has (OCloud: `ocloud-docs-template`, follow its README); an existing guide gets the missing parts, not a rewrite.
+2. **Compare the text with production.** Search the guide for addresses, "not yet live", "being prepared" and dates, and check each claim against the running system by looking only. Try steps that create, confirm, send or delete something on the sample database, never on production. Name buttons, menus and icons from the screen in the language staff use, not from memory or Odoo's own manual: themes and translations change them.
 3. **Outline by department, one task per article.** Numbered steps, then the exceptions people really meet, then what happens next. Say plainly when a feature is not in use yet or a decision is open.
 4. **Draw the maps from the articles.** One map per section, seven steps or fewer, lanes by role (or by phase when one role does everything), each box linked to its article. One map on the home page shows how the sections connect. Do not add a step that no article or source supports.
 5. **Take the screenshots.** Follow `references/screenshots.md`.
@@ -84,8 +84,8 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 
 - Links, build and unit tests pass; the site is checked in a browser on a laptop and a phone width, in light and dark.
 - Every image was looked at after the last capture, and its numbers equal the steps of its article.
-- Without signing in, every published file is refused, including images, the search index, old addresses and preview addresses.
-- The published version equals the tested commit on the main branch.
+- Without signing in, every published file is refused, including images, the search index, old addresses and preview addresses. Only a guide the owner approved as public is exempt; then the whole content was checked for customer data before publishing.
+- The published version equals the tested commit on the branch the project publishes from.
 
 ## References to load
 
@@ -95,5 +95,5 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 ## Failure and escalation
 
 - No safe database for screenshots: publish the text without images and say so.
-- The guide turns out to be publicly readable: close access first, then tell the owner what was open and since when.
+- The guide turns out to be publicly readable: stop publishing, tell the owner at once what is open and since when, and propose the exact change that closes it. Make that change only with the owner's yes or an emergency procedure already approved.
 - A step in the guide does not work in Odoo: stop documenting it and report it with the exact screen and message.

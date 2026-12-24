@@ -7,7 +7,7 @@ Use one of these, in this order:
 1. A throwaway database with made-up data, filled through the real screens and imports. Best when records hold personal data.
 2. A neutralized copy of production, with documents made for a sample customer. Needed when the customer's own settings and products must be visible.
 
-Check for the neutralization banner in the script and stop without it: capturing presses real buttons. A copy that was made by hand is often not neutralized; look for active mail servers and scheduled jobs before trusting it.
+Capturing presses real buttons, so the copy must be proven isolated first. The neutralization banner alone is not proof. Check outgoing and incoming mail servers, scheduled jobs, payment and delivery providers, messaging, webhooks and the keys of every custom integration, and record the result. The script also stops when the banner is missing. If one point cannot be proven, use sample data or stop.
 
 Run the code version that matches the database. Bind a local server to `127.0.0.1` and stop it afterwards.
 
