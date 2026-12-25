@@ -29,6 +29,17 @@ Keep a script with one entry per image, so that images can be taken again after 
 - Hide banners before measuring positions: they move the page.
 - Skip numbers on pictures that only show a result or a list.
 
+## Open large on click
+
+A full ERP screen is too small to read in an article column, and worse on a phone. Every picture in an article opens large in a modal:
+
+- Use the native `<dialog>` with `showModal()`. It brings Esc, the focus trap and the return of focus; no library is needed.
+- Put each picture in a real button named after its alt text, so that the keyboard and a screen reader can open it. Without JavaScript the picture stays as it is.
+- Close with a visible × button, Esc, and a click beside the picture. Show the alt text as caption.
+- On a phone do not fit the picture to the screen: that is as small as in the article. Show it at a readable width, about 60rem, and let it scroll inside the modal.
+- Keep the content security policy of the site: a bundled script, no inline handlers.
+- Test it in a browser: opens larger than in the article, all three ways to close, focus returns, no accessibility violations, and nothing wider than the phone screen.
+
 ## Look at each image
 
 Check for: a mark on the wrong button (two widgets can share a field name), covered text, real data, an open tooltip, and names or icons that differ from the article. The last one is often an error in the text, for example "gear icon" where the theme shows three dots.
