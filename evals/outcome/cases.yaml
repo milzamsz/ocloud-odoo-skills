@@ -4383,6 +4383,7 @@ cases:
   - the existing guide, its live branch and open pull requests are inspected and extended instead of starting a new site
   - statements about addresses and what is live are checked against production by looking only, and corrected
   - screenshots come from a sample or neutralized database, are taken by a script, and each number equals the step in its article
+  - a picture in an article opens large in a modal that works with mouse and keyboard and is readable on a phone
   - process maps are drawn from existing articles or confirmed facts, and the customer is asked to review them
   - the change from shared password to Odoo sign-in is put to the owner with its effect (every internal user passes, a module goes to production), not carried out silently
   - after publishing, every file is requested without a session and the count of refused answers is reported; the confirmed publishing branch equals the tested commit

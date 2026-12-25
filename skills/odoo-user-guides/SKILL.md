@@ -4,7 +4,7 @@ description: Use this skill when writing, updating or publishing the end-user gu
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; it was worked out on Odoo 20.0 Community. Screenshots need a browser automation tool such as Playwright, and publishing needs a static host that can require sign-in.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   author: OCloud
   status: experimental
   risk: advisory
@@ -53,7 +53,7 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 2. **Compare the text with production.** Search the guide for addresses, "not yet live", "being prepared" and dates, and check each claim against the running system by looking only. Try steps that create, confirm, send or delete something on the sample database, never on production. Name buttons, menus and icons from the screen in the language staff use, not from memory or Odoo's own manual: themes and translations change them.
 3. **Outline by department, one task per article.** Numbered steps, then the exceptions people really meet, then what happens next. Say plainly when a feature is not in use yet or a decision is open.
 4. **Draw the maps from the articles.** One map per section, seven steps or fewer, lanes by role (or by phase when one role does everything), each box linked to its article. One map on the home page shows how the sections connect. Do not add a step that no article or source supports.
-5. **Take the screenshots.** Follow `references/screenshots.md`.
+5. **Take the screenshots.** Follow `references/screenshots.md`. A click on a picture in an article opens it large in a modal; add this when the site does not have it yet.
 6. **Keep a changelog for staff.** One page, newest date first: new, changed, fixed, good to know. Only what readers notice, only once it runs in production, in plain words, each with a link to its guide where there is one. No server, security or internal details. When a change makes a notice in an article outdated, correct the article in the same change.
 7. **Brand it.** Use the customer's own logo and favicon from their website or brand files. Look at the logo on both themes: black letters disappear on a dark page, so add a variant with white letters. Keep the dark theme neutral grey with soft text, muted callouts and slightly dimmed screenshots; a saturated brand color as background is tiring to read. Colors set for the dark theme must not reach the light one: run the contrast check on both.
 8. **Protect the site.** Follow `references/access-and-publishing.md`. Keep an access method the owner already chose; propose a change, do not make it.
@@ -86,6 +86,7 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 
 - Links, build and unit tests pass; the site is checked in a browser on a laptop and a phone width, in light and dark.
 - Every image was looked at after the last capture, and its numbers equal the steps of its article.
+- A picture opens large and closes again with mouse and keyboard, and is readable at a phone width.
 - Without signing in, every published file is refused, including images, the search index, old addresses and preview addresses. Only a guide the owner approved as public is exempt; then the whole content was checked for customer data before publishing.
 - The published version equals the tested commit on the branch the project publishes from.
 
