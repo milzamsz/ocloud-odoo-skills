@@ -21,6 +21,12 @@ Traps that earlier changes hit. Check this page before you finish.
   Odoo 17 to 20 mutation contract cells. The shared contract decides support.
 - **Counts appear in several places.** These are `README.md`, `MANIFEST.md`,
   `CHANGELOG.md`, and this wiki. Recount from the tree instead of copying a number.
+- **A server round trip proves the data, not the widget.** When a stored Odoo value looks
+  wrong only after reload in the browser, a passing Python test that writes and reads the
+  field shows the server is fine; it does not reproduce the client path. Check the RPC
+  response in the browser (`read` / `web_search_read` payload) before blaming the server or
+  writing a server fix. Source: a customer purchase order analytic header (Odoo 20 CE) that round-tripped
+  correctly on a disposable DB while the widget showed blank. Unproven: the client cause.
 - **Separate change types.** `AGENTS.md` asks for bug fixes, behavior changes,
   reference updates, evaluation changes, version support, and formatting in
   separate changes.
