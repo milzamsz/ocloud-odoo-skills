@@ -1,10 +1,10 @@
 ---
 name: odoo-user-guides
-description: Use this skill when writing, updating or publishing the end-user guide of a customer's Odoo as a documentation site - step-by-step articles per department for staff, a process map per section, numbered screenshots from sample data, sign-in protection, and corrections after a go-live or upgrade changed what users see. Do not use it for a single swimlane map or video chapter cards, developer or API documentation, an addon README, a functional design, or pages of the customer's public Odoo website.
+description: Use this skill when writing, updating or publishing the end-user guide of a customer's Odoo as a documentation site (docs site) - step-by-step articles per department for staff, a process map per section, numbered screenshots from sample data, sign-in protection, a changelog for staff, the customer's logo and themes, and corrections after a go-live or upgrade changed what users see. Do not use it for a single swimlane map or video chapter cards, developer or API documentation, an addon README, a functional design, or pages of the customer's public Odoo website.
 license: MIT
 compatibility: Hermes Agent and Agent Skills compatible clients. The procedure is version-independent; it was worked out on Odoo 20.0 Community. Screenshots need a browser automation tool such as Playwright, and publishing needs a static host that can require sign-in.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: OCloud
   status: experimental
   risk: advisory
@@ -54,9 +54,11 @@ Give the customer's staff a guide that matches the Odoo they open every day: one
 3. **Outline by department, one task per article.** Numbered steps, then the exceptions people really meet, then what happens next. Say plainly when a feature is not in use yet or a decision is open.
 4. **Draw the maps from the articles.** One map per section, seven steps or fewer, lanes by role (or by phase when one role does everything), each box linked to its article. One map on the home page shows how the sections connect. Do not add a step that no article or source supports.
 5. **Take the screenshots.** Follow `references/screenshots.md`.
-6. **Protect the site.** Follow `references/access-and-publishing.md`. Keep an access method the owner already chose; propose a change, do not make it.
-7. **Check, then publish** with the owner's approval, and test the live address again.
-8. **Hand over.** List what the customer must review, which screens have no guide yet, and who updates the guide after the next upgrade.
+6. **Keep a changelog for staff.** One page, newest date first: new, changed, fixed, good to know. Only what readers notice, only once it runs in production, in plain words, each with a link to its guide where there is one. No server, security or internal details. When a change makes a notice in an article outdated, correct the article in the same change.
+7. **Brand it.** Use the customer's own logo and favicon from their website or brand files. Look at the logo on both themes: black letters disappear on a dark page, so add a variant with white letters. Keep the dark theme neutral grey with soft text, muted callouts and slightly dimmed screenshots; a saturated brand color as background is tiring to read. Colors set for the dark theme must not reach the light one: run the contrast check on both.
+8. **Protect the site.** Follow `references/access-and-publishing.md`. Keep an access method the owner already chose; propose a change, do not make it.
+9. **Check, then publish** with the owner's approval, and test the live address again.
+10. **Hand over.** List what the customer must review, which screens have no guide yet, and who updates the guide and its changelog after the next upgrade.
 
 ## Decision rules
 
