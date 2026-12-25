@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-user-guides` 0.2.0: a changelog page for staff, and branding (logo variant for the dark theme, neutral dark theme, contrast check on both). From a customer guide where staff changes had no page, the black logo was unreadable on dark, and the owner found a navy dark theme tiring. Two trigger prompts added.
 - `odoo-testing` 1.1.4 and `odoo-addon-development` 1.1.5, after the rerun of the two concurrency outcome cases: protect thread start, confirm that the run created the database before dropping it, skipped and cross-module tests in the Odoo 20.0 result, and the exact reason workers can block.
 - `odoo-addon-development` 1.1.4 and `odoo-testing` 1.1.3, after the first run of the two concurrency outcome cases: pointer from the ORM concurrency rules to the threaded test rules, Odoo 20.0 default test tags, `join` timeouts in cleanup and `mute_logger` as a patch. The unique-race case now asks for empty `RETURNING` handling only for the conflict action the design uses.
 - `odoo-addon-development` 1.1.3: when an `IntegrityError` does not become a `ValidationError`, and the empty `RETURNING` of `ON CONFLICT DO UPDATE ... WHERE` (two minor review findings of #17).
