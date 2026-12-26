@@ -36,6 +36,12 @@ A deploy to production ships everything on the branch. Read what else it contain
 
 Redirect old addresses to the new ones and test them signed in and signed out. Change the page that opens after sign-in too.
 
+Each language gets addresses in its own words, for example `/panduan/gudang/` and `/en/guide/warehouse/`. Changing only the first part looks unfinished.
+
+- Some site generators pair translations by file name and lose the menu when the names differ. Then keep the file names and rename the finished build from one list of names, before the search index is made.
+- Let the build stop when a page is missing from that list, and generate the redirects from the same list.
+- Request every old and new address, with and without the final slash. Each must end on the right page in the right language; the search index, sitemap and language menu must show only new addresses.
+
 ## Publish
 
 1. Confirm which branch the project publishes from, and whether merging into it publishes by itself.

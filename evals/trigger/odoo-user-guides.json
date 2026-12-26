@@ -10,6 +10,8 @@
   {"query": "Set up the same kind of Odoo help site for our second customer.", "should_trigger": true, "notes": "Repeat for another customer."},
   {"query": "Pakai logo klien di situs docs Odoo mereka dan tambahkan tab changelog dengan tautan ke panduannya.", "should_trigger": true, "notes": "Indonesian: branding and changelog of a guide site."},
   {"query": "The dark mode of our Odoo docs site is tiring to read, make it better.", "should_trigger": true, "notes": "Theme of a guide site."},
+  {"query": "The English pages of our Odoo user guide still have Indonesian words in the URL, fix that without breaking old links.", "should_trigger": true, "notes": "Addresses of a translated guide site."},
+  {"query": "Tambahkan di panduan staf cara membuka dokumentasi dari menu profil di Odoo, dengan gambar.", "should_trigger": true, "notes": "Indonesian: article with picture in an existing guide."},
   {"query": "Make an interactive swimlane map of the purchase approval process with one PNG per chapter for a video.", "should_trigger": false, "notes": "Single process map: odoo-process-flowchart."},
   {"query": "Write the README of our custom addon with configuration and usage sections.", "should_trigger": false, "notes": "Addon documentation: odoo-addon-development or odoo-oca-development."},
   {"query": "Change the About Us page on our Odoo website and add a contact form.", "should_trigger": false, "notes": "Customer website: odoo-website-portal."},
