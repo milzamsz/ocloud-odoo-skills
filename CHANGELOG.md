@@ -8,6 +8,7 @@ The format follows Keep a Changelog principles and the project uses semantic ver
 
 ### Changed
 
+- `odoo-user-guides` 0.4.0: the staff changelog leaves out cosmetic and unused items, a translated guide gets addresses in its own language with generated redirects, and the guide is linked from the profile menu in Odoo. Two trigger prompts added.
 - `odoo-user-guides` 0.3.0: pictures in an article open large in a modal (native `<dialog>`, keyboard, readable width on a phone), with a check. From a customer guide on Odoo 18.0 where full-screen pictures were too small in the article and the owner asked for it.
 - `odoo-user-guides` 0.2.0: a changelog page for staff, and branding (logo variant for the dark theme, neutral dark theme, contrast check on both). From a customer guide where staff changes had no page, the black logo was unreadable on dark, and the owner found a navy dark theme tiring. Two trigger prompts added.
 - `odoo-testing` 1.1.4 and `odoo-addon-development` 1.1.5, after the rerun of the two concurrency outcome cases: protect thread start, confirm that the run created the database before dropping it, skipped and cross-module tests in the Odoo 20.0 result, and the exact reason workers can block.
